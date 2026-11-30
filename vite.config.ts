@@ -28,25 +28,11 @@ export default defineConfig({
     VitePWA({
       registerType: 'prompt',
       injectRegister: false,
-      includeAssets: ['favicon.svg', 'icons/*.png'],
-      manifest: {
-        id: './app/',
-        name: 'FoundyCanvas',
-        short_name: 'FoundyCanvas',
-        description: 'From thought to action. A local-first visual workspace by DevFoundy.',
-        start_url: './app/',
-        scope: './',
-        display: 'standalone',
-        background_color: '#101010',
-        theme_color: '#101010',
-        icons: [
-          { src: 'icons/icon-192.png', sizes: '192x192', type: 'image/png' },
-          { src: 'icons/icon-512.png', sizes: '512x512', type: 'image/png' },
-          { src: 'icons/icon-maskable-512.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' },
-        ],
-      },
+      includeAssets: ['favicon.svg', 'icons/*.png', 'manifest.webmanifest'],
+      // The manifest is a static file in public/ so both pages can link it with the right relative path.
+      manifest: false,
       workbox: {
-        globPatterns: ['**/*.{js,css,html,svg,png,woff2}'],
+        globPatterns: ['**/*.{js,css,html,svg,png,woff2,webmanifest}'],
         navigateFallback: null,
         cleanupOutdatedCaches: true,
       },

@@ -19,7 +19,7 @@
     "noEmit": true,
     "useDefineForClassFields": true,
     "allowImportingTsExtensions": false,
-    "types": ["vite/client", "vite-plugin-pwa/react", "node"],
+    "types": ["vite/client", "node"],
     "baseUrl": ".",
     "paths": { "@/*": ["src/*"] }
   },
