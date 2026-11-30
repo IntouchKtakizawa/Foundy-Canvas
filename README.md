@@ -7,6 +7,8 @@
 <p align="center"><strong>From thought to action.</strong><br/>
 A free, open-source, local-first visual workspace for ideas, mind maps and project plans — by DevFoundy.</p>
 
+<p align="center"><a href="https://intouchktakizawa.github.io/Foundy-Canvas/app/"><strong>Open FoundyCanvas →</strong></a> · <a href="https://intouchktakizawa.github.io/Foundy-Canvas/">Website</a></p>
+
 <p align="center">
   <img src="docs/screenshots/canvas-dark.png" alt="FoundyCanvas canvas view with a product roadmap mind map, task nodes and the details panel" width="900" />
 </p>
@@ -77,6 +79,8 @@ Open <http://localhost:5173/app/> for the app, or <http://localhost:5173/> for t
 | `npm run check`     | Type-check, lint, unit tests and build in one go.                                                           |
 
 ### Deployment
+
+The live site is published to GitHub Pages with `npm run deploy:gh-pages` (builds, tests, and pushes `dist/` to the `gh-pages` branch).
 
 The build in `dist/` is fully static and uses relative paths, so it can be served from a domain root or a sub-path (for example GitHub Pages) without configuration. The landing page is `index.html`; the app lives at `app/` and uses hash-based routing, so no server rewrites are needed.
 
