@@ -7,7 +7,7 @@ import { useUI } from '@/stores/uiStore';
 import { autosaver } from '@/storage/autosave';
 import { loadDocument } from '@/storage/repository';
 import { describeStorageError } from '@/storage/db';
-import { markOpened } from '@/services/library';
+import { nowISO } from '@/domain/time';
 import { CanvasView } from '@/canvas/CanvasView';
 import { revealNode } from '@/canvas/canvasActions';
 import { EmptyState } from '@/components/ui/controls';
@@ -48,8 +48,9 @@ export default function WorkspacePage() {
         useUI.getState().setFocusNode(null);
         useDocument.getState().load(doc);
         autosaver.track();
+        // Recorded on the in-memory project so autosave (which writes this record) keeps it.
+        useDocument.getState().updateProject({ lastOpenedAt: nowISO() });
         setState({ status: 'ready' });
-        void markOpened(projectId);
       } catch (e) {
         if (!cancelled) setState({ status: 'error', message: describeStorageError(e) });
       }

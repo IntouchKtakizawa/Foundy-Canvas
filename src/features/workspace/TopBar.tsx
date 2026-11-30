@@ -226,7 +226,7 @@ function ProjectTitle({ name, onRename }: { name: string; onRename: (name: strin
           e.currentTarget.blur();
         }
       }}
-      className="min-w-0 max-w-[40vw] truncate rounded-md border border-transparent bg-transparent px-1.5 py-1 text-sm font-semibold text-fg hover:border-line focus:border-accent focus:outline-none focus-visible:outline-none"
+      className="min-w-[5.5rem] max-w-[40vw] truncate rounded-md border border-transparent bg-transparent px-1.5 py-1 text-sm font-semibold text-fg hover:border-line focus:border-accent focus:outline-none focus-visible:outline-none"
     />
   );
 }

@@ -112,6 +112,9 @@ function PaletteBody({ close }: { close: () => void }) {
   const listRef = useRef<HTMLDivElement>(null);
   const projectsQuery = useLiveQuery(() => db.projects.toArray(), []);
   const projects = useMemo(() => projectsQuery ?? [], [projectsQuery]);
+  // Nodes of every project, so search works from anywhere (the open project uses live store data instead).
+  const storedNodesQuery = useLiveQuery(() => db.nodes.toArray(), []);
+  const storedNodes = useMemo(() => storedNodesQuery ?? [], [storedNodesQuery]);
   const doc = useDocument((s) => s.project);
   const nodes = useDocument((s) => s.nodes);
   const setTheme = usePreferences((s) => s.set);
@@ -176,6 +179,21 @@ function PaletteBody({ close }: { close: () => void }) {
         });
       }
     }
+    const projectNames = new Map(projects.filter((p) => !p.archived).map((p) => [p.id, p.name]));
+    for (const n of storedNodes) {
+      if (n.projectId === doc?.id) continue;
+      const projectName = projectNames.get(n.projectId);
+      const title = n.kind === 'sticky' ? n.description.split('\n')[0]?.slice(0, 80) ?? '' : n.title;
+      if (!projectName || !title.trim()) continue;
+      out.push({
+        id: `node:${n.id}`,
+        kind: 'node',
+        title,
+        subtitle: projectName,
+        icon: n.kind === 'task' ? <SquareCheckBig /> : n.kind === 'sticky' ? <StickyNote /> : n.kind === 'text' ? <Type /> : <Lightbulb />,
+        run: () => navigate(`/p/${n.projectId}?node=${n.id}`),
+      });
+    }
     for (const p of projects) {
       if (p.id === doc?.id) continue;
       out.push({
@@ -201,7 +219,7 @@ function PaletteBody({ close }: { close: () => void }) {
       });
     }
     return out;
-  }, [doc, nodes, projects, navigate, runImport, setTheme]);
+  }, [doc, nodes, projects, storedNodes, navigate, runImport, setTheme]);
 
   const results = useMemo(() => {
     const pool = filter === 'all' ? items : items.filter((i) => i.kind === filter);

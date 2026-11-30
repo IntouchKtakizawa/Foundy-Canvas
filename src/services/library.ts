@@ -1,7 +1,6 @@
 import type { CustomTemplate, Folder, ID, Project, ProjectDocument } from '@/types/domain';
 import { createFolder, createProject } from '@/domain/factories';
 import { duplicateDocument } from '@/domain/subgraph';
-import { nowISO } from '@/domain/time';
 import * as repo from '@/storage/repository';
 import type { ParsedImport } from './projectFile';
 import { BUILT_IN_TEMPLATES } from '@/templates/builtins';
@@ -63,10 +62,6 @@ export async function setArchived(id: ID, archived: boolean): Promise<void> {
 
 export async function moveToFolder(id: ID, folderId: ID | null): Promise<void> {
   await repo.updateProject(id, { folderId }, false);
-}
-
-export async function markOpened(id: ID): Promise<void> {
-  await repo.updateProject(id, { lastOpenedAt: nowISO() }, false);
 }
 
 export async function duplicateProject(id: ID): Promise<Project | null> {
