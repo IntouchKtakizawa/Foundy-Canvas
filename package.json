@@ -2,7 +2,7 @@
   "name": "foundycanvas",
   "private": true,
   "version": "0.1.0",
-  "description": "FoundyCanvas — a free, open-source, local-first visual thinking and project planning workspace by DevFoundy. From thought to action.",
+  "description": "FoundyCanvas \u2014 a free, open-source, local-first visual thinking and project planning workspace by DevFoundy. From thought to action.",
   "type": "module",
   "license": "MIT",
   "repository": {
@@ -21,7 +21,8 @@
     "test:watch": "vitest",
     "test:e2e": "playwright test",
     "icons": "node scripts/generate-icons.mjs",
-    "check": "npm run typecheck && npm run lint && npm run test && npm run build"
+    "check": "npm run typecheck && npm run lint && npm run test && npm run build",
+    "deploy:gh-pages": "bash scripts/deploy-gh-pages.sh"
   },
   "dependencies": {
     "@dnd-kit/core": "^6.3.1",
