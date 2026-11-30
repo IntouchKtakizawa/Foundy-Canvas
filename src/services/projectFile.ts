@@ -348,3 +348,14 @@ export function asNewWorkspace(doc: ProjectDocument, nameSuffix = ''): ProjectDo
     edges,
   };
 }
+
+/** Validate nodes/edges arriving from the clipboard with the same rules as file imports. */
+export function sanitizeFragment(rawNodes: unknown, rawEdges: unknown): { nodes: CanvasNode[]; edges: CanvasEdge[] } {
+  if (!Array.isArray(rawNodes)) return { nodes: [], edges: [] };
+  const { doc } = normaliseDocument(
+    { id: 'clipboard', name: 'clipboard' },
+    rawNodes.slice(0, 2000),
+    Array.isArray(rawEdges) ? rawEdges.slice(0, 5000) : [],
+  );
+  return { nodes: doc.nodes, edges: doc.edges };
+}

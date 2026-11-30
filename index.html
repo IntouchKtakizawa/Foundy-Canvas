@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#101010" />
+    <title>FoundyCanvas — From thought to action</title>
+    <meta
+      name="description"
+      content="FoundyCanvas is a free, open-source, local-first visual workspace. Brainstorm on an infinite canvas, branch ideas into mind maps and turn them into tasks — no account required."
+    />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <script type="module" src="./src/landing/landing.ts"></script>
+  </head>
+  <body class="bg-canvas text-fg">
+    <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-50 focus:rounded-md focus:bg-elevated focus:px-3 focus:py-2">Skip to content</a>
+
+    <header class="sticky top-0 z-30 border-b border-line bg-canvas/90 backdrop-blur">
+      <div class="mx-auto flex h-14 max-w-6xl items-center gap-6 px-4 md:px-6">
+        <a href="./" class="flex items-center gap-2" aria-label="FoundyCanvas home">
+          <img src="./favicon.svg" width="26" height="26" alt="" />
+          <span class="text-[15px] font-semibold tracking-tight">FoundyCanvas</span>
+        </a>
+        <nav aria-label="Main" class="hidden items-center gap-5 text-sm text-muted md:flex">
+          <a href="#features" class="hover:text-fg">Features</a>
+          <a href="#privacy" class="hover:text-fg">Privacy</a>
+          <a href="#open-source" class="hover:text-fg">Open source</a>
+          <a href="#faq" class="hover:text-fg">FAQ</a>
+        </nav>
+        <div class="ml-auto flex items-center gap-2">
+          <a href="https://github.com/IntouchKtakizawa/Foundy-Canvas" class="hidden h-8 items-center rounded-md px-3 text-sm text-muted hover:bg-hover hover:text-fg sm:inline-flex" rel="noopener noreferrer">GitHub</a>
+          <a href="./app/" class="inline-flex h-8 items-center rounded-md bg-accent-fill px-3 text-sm font-medium text-accent-on hover:bg-accent-fill/90">Open FoundyCanvas</a>
+        </div>
+      </div>
+    </header>
+
+    <main id="main">
+      <section class="mx-auto grid max-w-6xl items-center gap-12 px-4 py-16 md:px-6 md:py-24 lg:grid-cols-[1fr_1.1fr]">
+        <div>
+          <p class="mb-4 inline-flex items-center gap-2 rounded-full border border-line px-3 py-1 text-xs text-muted">
+            <span class="h-1.5 w-1.5 rounded-full bg-accent"></span> Free &amp; open source · v0.1
+          </p>
+          <h1 class="text-4xl font-semibold leading-[1.1] tracking-tight md:text-5xl">Your ideas deserve more than a list.</h1>
+          <p class="mt-5 max-w-xl text-lg text-muted">
+            Connect your thoughts, organize your projects and turn ideas into action — all in one visual workspace.
+          </p>
+          <div class="mt-8 flex flex-wrap gap-3">
+            <a href="./app/" class="inline-flex h-10 items-center rounded-md bg-accent-fill px-4 text-sm font-medium text-accent-on shadow-sm hover:bg-accent-fill/90">Open FoundyCanvas</a>
+            <a href="https://github.com/IntouchKtakizawa/Foundy-Canvas" rel="noopener noreferrer" class="inline-flex h-10 items-center rounded-md border border-line px-4 text-sm font-medium hover:bg-hover">View on GitHub</a>
+          </div>
+          <p class="mt-4 text-sm text-subtle">No account. No subscription. Your work stays in your browser.</p>
+        </div>
+
+        <!-- Preview built from the same components and styles the app uses. -->
+        <div class="relative overflow-hidden rounded-xl border border-line bg-surface shadow-pop" aria-label="Preview of a FoundyCanvas workspace" role="img">
+          <div class="flex h-9 items-center gap-2 border-b border-line px-3 text-xs text-muted">
+            <span class="font-semibold text-fg">Launch plan</span>
+            <span class="ml-auto flex rounded-md border border-line bg-canvas p-0.5">
+              <span class="rounded bg-elevated px-2 py-0.5 text-fg shadow-sm">Canvas</span>
+              <span class="px-2 py-0.5">Board</span>
+              <span class="px-2 py-0.5">List</span>
+            </span>
+          </div>
+          <div class="relative h-[320px]" style="background-image: radial-gradient(rgb(var(--fc-grid) / var(--fc-grid-alpha)) 1px, transparent 1px); background-size: 20px 20px">
+            <svg class="absolute inset-0 h-full w-full" aria-hidden="true">
+              <path d="M178 160 C 215 160, 215 82, 252 82" stroke="rgb(var(--fc-subtle))" stroke-width="2" fill="none" />
+              <path d="M178 160 C 215 160, 215 160, 252 160" stroke="rgb(var(--fc-subtle))" stroke-width="2" fill="none" />
+              <path d="M178 160 C 215 160, 215 240, 252 240" stroke="rgb(var(--fc-subtle))" stroke-width="2" fill="none" />
+              <path d="M392 82 C 420 82, 420 70, 446 70" stroke="#3b82f6" stroke-width="1.6" stroke-dasharray="6 5" fill="none" />
+            </svg>
+            <div class="absolute left-[28px] top-[134px] rounded-lg border-2 bg-elevated px-4 py-3 text-sm font-semibold shadow-node" style="border-color: #f97316">Launch the app</div>
+            <div class="absolute left-[252px] top-[62px] w-[140px] rounded-lg border border-line-strong bg-elevated px-3 py-2 text-xs font-medium shadow-node" style="border-left: 3px solid #3b82f6">Research users</div>
+            <div class="absolute left-[252px] top-[140px] w-[140px] rounded-lg border border-line-strong bg-elevated px-3 py-2 text-xs font-medium shadow-node" style="border-left: 3px solid #8b5cf6">Design onboarding</div>
+            <div class="absolute left-[252px] top-[212px] w-[190px] rounded-lg border border-line-strong bg-elevated px-3 py-2 shadow-node">
+              <div class="flex items-center gap-2 text-xs font-medium"><span class="flex h-3.5 w-3.5 items-center justify-center rounded border border-success bg-success text-[9px] text-white">✓</span><span class="text-muted line-through">Write launch post</span></div>
+              <div class="mt-1.5 flex gap-2 text-[10px]"><span class="text-success">Completed</span><span class="text-warning">High</span></div>
+            </div>
+            <div class="absolute left-[446px] top-[48px] hidden w-[150px] rounded-lg border border-line-strong bg-elevated px-3 py-2 shadow-node sm:block">
+              <div class="flex items-center gap-2 text-xs font-medium"><span class="h-3.5 w-3.5 rounded border border-line-strong"></span>Interview 5 people</div>
+              <div class="mt-1.5 flex gap-2 text-[10px]"><span class="text-info">In progress</span><span class="text-muted">Tomorrow</span></div>
+            </div>
+            <div class="absolute bottom-4 right-4 hidden w-[160px] rotate-1 rounded-md p-3 text-xs leading-relaxed shadow-node sm:block" style="background: color-mix(in srgb, #f59e0b var(--fc-sticky-mix), var(--fc-sticky-base))">Ship small, learn fast. Review every Friday.</div>
+          </div>
+        </div>
+      </section>
+
+      <section id="features" class="border-t border-line bg-surface/50">
+        <div class="mx-auto max-w-6xl px-4 py-16 md:px-6">
+          <h2 class="text-2xl font-semibold tracking-tight">Capture, connect, plan, execute.</h2>
+          <p class="mt-2 max-w-2xl text-muted">FoundyCanvas is built around one idea: brainstorming and planning should happen in the same place.</p>
+          <div class="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            <article class="rounded-lg border border-line bg-elevated p-5"><h3 class="font-semibold">Infinite canvas</h3><p class="mt-2 text-sm text-muted">Pan, zoom and arrange ideas, tasks, sticky notes and text freely. Connect anything to anything with labelled relationships.</p></article>
+            <article class="rounded-lg border border-line bg-elevated p-5"><h3 class="font-semibold">Mind maps at typing speed</h3><p class="mt-2 text-sm text-muted">Tab for a child, Enter for a sibling. Collapse branches and tidy them with horizontal, vertical or radial auto layout.</p></article>
+            <article class="rounded-lg border border-line bg-elevated p-5"><h3 class="font-semibold">Ideas become tasks</h3><p class="mt-2 text-sm text-muted">Convert an idea — or a whole branch — into tasks with status, priority, dates, subtasks and dependencies.</p></article>
+            <article class="rounded-lg border border-line bg-elevated p-5"><h3 class="font-semibold">One plan, three views</h3><p class="mt-2 text-sm text-muted">The canvas, Kanban board and task list all read the same data. Move a card and the canvas updates instantly.</p></article>
+            <article class="rounded-lg border border-line bg-elevated p-5"><h3 class="font-semibold">Autosave &amp; undo</h3><p class="mt-2 text-sm text-muted">Every change is saved to your browser automatically, and almost everything can be undone.</p></article>
+            <article class="rounded-lg border border-line bg-elevated p-5"><h3 class="font-semibold">Open formats</h3><p class="mt-2 text-sm text-muted">Export to a .foundycanvas file, JSON, Markdown, CSV, PNG or SVG. Import projects, backups and Markdown outlines.</p></article>
+          </div>
+        </div>
+      </section>
+
+      <section id="privacy" class="border-t border-line">
+        <div class="mx-auto grid max-w-6xl gap-10 px-4 py-16 md:grid-cols-2 md:px-6">
+          <div>
+            <h2 class="text-2xl font-semibold tracking-tight">Private by default</h2>
+            <p class="mt-3 text-muted">FoundyCanvas runs entirely in your browser. Projects are stored locally with IndexedDB and never sent to a server — there isn't one.</p>
+          </div>
+          <ul class="space-y-3 text-sm">
+            <li class="flex gap-3"><span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-accent"></span>No account, no sign-in, no subscription.</li>
+            <li class="flex gap-3"><span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-accent"></span>No analytics, trackers or advertising.</li>
+            <li class="flex gap-3"><span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-accent"></span>Works offline once loaded, and can be installed as an app.</li>
+            <li class="flex gap-3"><span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-accent"></span>Browser storage isn't a cloud backup — export backups from Settings whenever you like.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section id="open-source" class="border-t border-line bg-surface/50">
+        <div class="mx-auto max-w-6xl px-4 py-16 md:px-6">
+          <h2 class="text-2xl font-semibold tracking-tight">Open source, MIT licensed</h2>
+          <p class="mt-3 max-w-2xl text-muted">FoundyCanvas is developed in the open by DevFoundy. Read the code, report issues, suggest features or contribute on GitHub.</p>
+          <a href="https://github.com/IntouchKtakizawa/Foundy-Canvas" rel="noopener noreferrer" class="mt-6 inline-flex h-10 items-center rounded-md border border-line bg-elevated px-4 text-sm font-medium hover:bg-hover">View the repository</a>
+        </div>
+      </section>
+
+      <section id="faq" class="border-t border-line">
+        <div class="mx-auto max-w-3xl px-4 py-16 md:px-6">
+          <h2 class="text-2xl font-semibold tracking-tight">Questions</h2>
+          <div class="mt-6 divide-y divide-line rounded-lg border border-line bg-elevated">
+            <details class="group p-4"><summary class="cursor-pointer font-medium">Is FoundyCanvas really free?</summary><p class="mt-2 text-sm text-muted">Yes. It's open source under the MIT license, with no paid tier and no subscription.</p></details>
+            <details class="group p-4"><summary class="cursor-pointer font-medium">Where is my data stored?</summary><p class="mt-2 text-sm text-muted">In your browser's IndexedDB on this device. Nothing is uploaded. Clearing site data removes it, so export backups regularly.</p></details>
+            <details class="group p-4"><summary class="cursor-pointer font-medium">Can I use it on my phone or tablet?</summary><p class="mt-2 text-sm text-muted">Yes — the canvas supports touch panning and pinch-to-zoom, and the board and list views work well on small screens. It is designed desktop-first.</p></details>
+            <details class="group p-4"><summary class="cursor-pointer font-medium">Does it use AI?</summary><p class="mt-2 text-sm text-muted">No. Everything works without AI. Any future AI feature will be optional, previewed before it changes anything, and will never send your work anywhere without your explicit consent.</p></details>
+            <details class="group p-4"><summary class="cursor-pointer font-medium">Can I collaborate with others?</summary><p class="mt-2 text-sm text-muted">Not yet. Today you can share work by exporting a .foundycanvas file that others can import. Collaboration is on the long-term roadmap.</p></details>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="border-t border-line">
+      <div class="mx-auto flex max-w-6xl flex-wrap items-center gap-4 px-4 py-8 text-sm text-muted md:px-6">
+        <span>© <span id="year">2026</span> DevFoundy · FoundyCanvas — From thought to action.</span>
+        <a href="https://github.com/IntouchKtakizawa/Foundy-Canvas" rel="noopener noreferrer" class="ml-auto hover:text-fg">GitHub</a>
+        <a href="./app/" class="hover:text-fg">Open the app</a>
+      </div>
+    </footer>
+  </body>
+</html>

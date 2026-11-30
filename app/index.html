@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#101010" />
+    <meta name="description" content="FoundyCanvas — a free, local-first visual workspace for ideas, mind maps and project plans. By DevFoundy." />
+    <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+    <link rel="apple-touch-icon" href="../icons/icon-192.png" />
+    <title>FoundyCanvas</title>
+    <script>
+      // Apply the saved theme before first paint to avoid a light/dark flash.
+      (function () {
+        try {
+          var saved = JSON.parse(localStorage.getItem('foundycanvas:theme') || '{}');
+          var theme = saved.theme || 'system';
+          var dark = theme === 'dark' || (theme === 'system' && window.matchMedia('(prefers-color-scheme: dark)').matches);
+          if (dark) document.documentElement.classList.add('dark');
+          if (saved.accent) document.documentElement.dataset.accent = saved.accent;
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <noscript>FoundyCanvas needs JavaScript to run. All of your data stays in this browser.</noscript>
+    <script type="module" src="../src/main.tsx"></script>
+  </body>
+</html>

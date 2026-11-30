@@ -1,0 +1,272 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/*
+ * DevFoundy design tokens. Colours are RGB triples so Tailwind can apply alpha
+ * (e.g. bg-accent/15). Light is the default; `.dark` on <html> switches theme.
+ */
+:root {
+  --fc-bg: 250 250 250;
+  --fc-surface: 240 240 240;
+  --fc-elevated: 255 255 255;
+  --fc-border: 224 224 224;
+  --fc-border-strong: 200 200 200;
+  --fc-fg: 23 23 23;
+  --fc-muted: 100 100 100;
+  --fc-subtle: 115 115 115;
+  --fc-hover: 232 232 232;
+  --fc-accent: 234 88 12;
+  --fc-accent-fill: 194 65 12;
+  --fc-on-accent: 255 255 255;
+  --fc-accent-text: 194 65 12;
+  --fc-accent-soft: 234 88 12;
+  --fc-danger: 220 38 38;
+  --fc-success: 22 163 74;
+  --fc-warning: 180 120 4;
+  --fc-info: 37 99 235;
+  --fc-grid: 0 0 0;
+  --fc-grid-alpha: 0.16;
+  --fc-sticky-base: #ffffff;
+  --fc-sticky-mix: 26%;
+  color-scheme: light;
+}
+
+.dark {
+  --fc-bg: 16 16 16;
+  --fc-surface: 24 24 24;
+  --fc-elevated: 34 34 34;
+  --fc-border: 48 48 48;
+  --fc-border-strong: 68 68 68;
+  --fc-fg: 245 245 245;
+  --fc-muted: 163 163 163;
+  --fc-subtle: 128 128 128;
+  --fc-hover: 42 42 42;
+  --fc-accent: 249 115 22;
+  --fc-accent-fill: 249 115 22;
+  --fc-on-accent: 16 16 16;
+  --fc-accent-text: 251 146 60;
+  --fc-accent-soft: 249 115 22;
+  --fc-danger: 248 113 113;
+  --fc-success: 74 222 128;
+  --fc-warning: 250 204 21;
+  --fc-info: 96 165 250;
+  --fc-grid: 255 255 255;
+  --fc-grid-alpha: 0.13;
+  --fc-sticky-base: #1d1d1d;
+  --fc-sticky-mix: 30%;
+  color-scheme: dark;
+}
+
+/* Accent variants (Settings → Appearance). */
+[data-accent='blue'] { --fc-accent: 37 99 235; --fc-accent-fill: 29 78 216; --fc-accent-text: 29 78 216; --fc-accent-soft: 37 99 235; }
+.dark[data-accent='blue'] { --fc-accent: 96 165 250; --fc-accent-fill: 96 165 250; --fc-on-accent: 16 16 16; --fc-accent-text: 147 197 253; --fc-accent-soft: 96 165 250; }
+[data-accent='violet'] { --fc-accent: 124 58 237; --fc-accent-fill: 109 40 217; --fc-accent-text: 109 40 217; --fc-accent-soft: 124 58 237; }
+.dark[data-accent='violet'] { --fc-accent: 167 139 250; --fc-accent-fill: 167 139 250; --fc-on-accent: 16 16 16; --fc-accent-text: 196 181 253; --fc-accent-soft: 167 139 250; }
+[data-accent='green'] { --fc-accent: 22 163 74; --fc-accent-fill: 21 128 61; --fc-accent-text: 21 128 61; --fc-accent-soft: 22 163 74; }
+.dark[data-accent='green'] { --fc-accent: 74 222 128; --fc-accent-fill: 74 222 128; --fc-on-accent: 16 16 16; --fc-accent-text: 134 239 172; --fc-accent-soft: 74 222 128; }
+[data-accent='rose'] { --fc-accent: 225 29 72; --fc-accent-fill: 190 18 60; --fc-accent-text: 190 18 60; --fc-accent-soft: 225 29 72; }
+.dark[data-accent='rose'] { --fc-accent: 251 113 133; --fc-accent-fill: 251 113 133; --fc-on-accent: 16 16 16; --fc-accent-text: 253 164 175; --fc-accent-soft: 251 113 133; }
+
+/* Node colour palette (shared by ideas, stickies and connections). */
+.nc-neutral { --nc: 120 120 120; }
+.nc-orange { --nc: 249 115 22; }
+.nc-amber { --nc: 245 158 11; }
+.nc-lime { --nc: 132 204 22; }
+.nc-green { --nc: 34 197 94; }
+.nc-teal { --nc: 20 184 166; }
+.nc-sky { --nc: 14 165 233; }
+.nc-blue { --nc: 59 130 246; }
+.nc-violet { --nc: 139 92 246; }
+.nc-pink { --nc: 236 72 153; }
+.nc-rose { --nc: 244 63 94; }
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+  body {
+    @apply bg-canvas text-fg antialiased;
+    font-family: 'Inter Variable', Inter, ui-sans-serif, system-ui, sans-serif;
+    font-feature-settings: 'cv11', 'ss01';
+    font-size: 14px;
+    overscroll-behavior: none;
+  }
+  html[data-density='compact'] body {
+    font-size: 13px;
+  }
+  :focus-visible {
+    outline: 2px solid rgb(var(--fc-accent));
+    outline-offset: 2px;
+  }
+  ::selection {
+    background: rgb(var(--fc-accent) / 0.25);
+  }
+  input,
+  textarea,
+  select,
+  button {
+    font: inherit;
+    color: inherit;
+  }
+  input[type='date']::-webkit-calendar-picker-indicator {
+    opacity: 0.6;
+    cursor: pointer;
+  }
+  .dark input[type='date']::-webkit-calendar-picker-indicator {
+    filter: invert(1);
+  }
+}
+
+@layer components {
+  .fc-input {
+    @apply h-8 w-full rounded-md border border-line bg-elevated px-2.5 text-sm text-fg placeholder:text-subtle transition-colors hover:border-line-strong focus:border-accent focus:outline-none focus-visible:outline-none focus:ring-2 focus:ring-accent/25;
+  }
+  .fc-textarea {
+    @apply w-full resize-none rounded-md border border-line bg-elevated px-2.5 py-2 text-sm text-fg placeholder:text-subtle transition-colors hover:border-line-strong focus:border-accent focus:outline-none focus-visible:outline-none focus:ring-2 focus:ring-accent/25;
+  }
+  .fc-label {
+    @apply mb-1 block text-2xs font-medium uppercase tracking-wide text-muted;
+  }
+  .fc-menu {
+    @apply z-50 min-w-[200px] overflow-hidden rounded-lg border border-line bg-elevated p-1 text-sm text-fg shadow-pop;
+    animation: pop-in 120ms cubic-bezier(0.2, 0.9, 0.3, 1);
+  }
+  .fc-menu-item {
+    @apply flex h-8 cursor-default select-none items-center gap-2 rounded-md px-2 outline-none data-[disabled]:pointer-events-none data-[highlighted]:bg-hover data-[disabled]:opacity-40;
+  }
+  .fc-menu-sep {
+    @apply my-1 h-px bg-line;
+  }
+  .fc-menu-label {
+    @apply px-2 pb-1 pt-1.5 text-2xs font-medium uppercase tracking-wide text-muted;
+  }
+  .fc-panel {
+    @apply rounded-lg border border-line bg-elevated shadow-pop;
+  }
+  .fc-kbd {
+    @apply inline-flex h-5 min-w-5 items-center justify-center rounded border border-line bg-surface px-1 font-sans text-2xs font-medium text-muted;
+  }
+}
+
+@layer utilities {
+  .scrollbar-thin {
+    scrollbar-width: thin;
+    scrollbar-color: rgb(var(--fc-border-strong)) transparent;
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* React Flow                                                          */
+/* ------------------------------------------------------------------ */
+
+.react-flow {
+  --xy-background-color: transparent;
+  --xy-edge-stroke: rgb(var(--fc-subtle));
+  --xy-edge-stroke-selected: rgb(var(--fc-accent));
+  --xy-connectionline-stroke: rgb(var(--fc-accent));
+  --xy-selection-background-color: rgb(var(--fc-accent) / 0.08);
+  --xy-selection-border: 1px solid rgb(var(--fc-accent) / 0.6);
+  --xy-minimap-background-color: rgb(var(--fc-elevated));
+  --xy-minimap-mask-background-color: rgb(var(--fc-bg) / 0.6);
+  --xy-minimap-node-background-color: rgb(var(--fc-border-strong));
+}
+
+.react-flow__pane.fc-tool-hand {
+  cursor: grab;
+}
+.react-flow__pane.fc-tool-hand.dragging {
+  cursor: grabbing;
+}
+
+.react-flow__node {
+  /* Nodes draw their own chrome; React Flow's wrapper stays invisible. */
+  border-radius: 8px;
+}
+.react-flow__node:focus-visible {
+  outline: 2px solid rgb(var(--fc-accent));
+  outline-offset: 3px;
+}
+
+.react-flow__handle {
+  width: 10px;
+  height: 10px;
+  border: 2px solid rgb(var(--fc-elevated));
+  background: rgb(var(--fc-accent));
+  opacity: 0;
+  transition: opacity 120ms ease;
+}
+.react-flow__node:hover .react-flow__handle,
+.react-flow__node.selected .react-flow__handle,
+.react-flow.fc-connecting .react-flow__handle {
+  opacity: 1;
+}
+.react-flow__handle.connectingto,
+.react-flow__handle.valid {
+  transform: translate(-50%, -50%) scale(1.3);
+}
+.react-flow__handle-top.connectingto,
+.react-flow__handle-bottom.connectingto,
+.react-flow__handle-left.connectingto,
+.react-flow__handle-right.connectingto {
+  transform: none;
+}
+
+.react-flow__edge .fc-edge-path {
+  transition: stroke 120ms ease;
+}
+.react-flow__edge.selected .fc-edge-path,
+.react-flow__edge:focus-visible .fc-edge-path {
+  stroke: rgb(var(--fc-accent)) !important;
+}
+.react-flow__edge:focus-visible {
+  outline: none;
+}
+
+.react-flow__minimap {
+  border: 1px solid rgb(var(--fc-border));
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.react-flow__resize-control.handle {
+  width: 8px;
+  height: 8px;
+  border-radius: 2px;
+  border: 1px solid rgb(var(--fc-accent));
+  background: rgb(var(--fc-elevated));
+}
+.react-flow__resize-control.line {
+  border-color: rgb(var(--fc-accent) / 0.5);
+}
+
+/* Focus mode: dim everything outside the focused branch. */
+.react-flow__node.fc-dimmed,
+.react-flow__edge.fc-dimmed {
+  opacity: 0.12;
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 1ms !important;
+    transition-duration: 1ms !important;
+  }
+}
+html[data-motion='reduce'] *,
+html[data-motion='reduce'] *::before,
+html[data-motion='reduce'] *::after {
+  animation-duration: 1ms !important;
+  transition-duration: 1ms !important;
+}
+
+/* Exported images: hide interactive chrome. */
+.fc-exporting .react-flow__handle,
+.fc-exporting .react-flow__resize-control,
+.fc-exporting .fc-node-affordance {
+  display: none !important;
+}
