@@ -50,7 +50,7 @@ There is no account, no server, no analytics and no AI dependency. Everything is
 
 ## Getting started
 
-Requirements: **Node.js 20+** (developed with Node 26) and npm.
+Requirements: **Node.js 20.19+ or 22.12+** (required by Vite 8; developed with Node 26) and npm.
 
 ```bash
 git clone https://github.com/IntouchKtakizawa/Foundy-Canvas.git

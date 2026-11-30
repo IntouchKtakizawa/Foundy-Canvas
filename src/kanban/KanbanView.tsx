@@ -11,6 +11,8 @@ import {
   useSensor,
   useSensors,
   type DragEndEvent,
+  type Announcements,
+  type KeyboardCoordinateGetter,
   type DragStartEvent,
 } from '@dnd-kit/core';
 import { CalendarDays, Check, Link2, ListChecks, Plus } from 'lucide-react';
@@ -41,6 +43,24 @@ const SORTS = [
   { value: 'title' as const, label: 'Title' },
 ];
 
+const COLUMN_STEP = 284; // column width (272) + gap (12)
+const CARD_STEP = 72;
+
+const columnCoordinates: KeyboardCoordinateGetter = (event, { currentCoordinates }) => {
+  switch (event.code) {
+    case 'ArrowRight':
+      return { ...currentCoordinates, x: currentCoordinates.x + COLUMN_STEP };
+    case 'ArrowLeft':
+      return { ...currentCoordinates, x: currentCoordinates.x - COLUMN_STEP };
+    case 'ArrowDown':
+      return { ...currentCoordinates, y: currentCoordinates.y + CARD_STEP };
+    case 'ArrowUp':
+      return { ...currentCoordinates, y: currentCoordinates.y - CARD_STEP };
+    default:
+      return undefined;
+  }
+};
+
 export default function KanbanView() {
   const [prefs, update] = useTaskPrefs('kanban');
   const all = useAllTasks();
@@ -67,7 +87,8 @@ export default function KanbanView() {
   const sensors = useSensors(
     useSensor(PointerSensor, { activationConstraint: { distance: 5 } }),
     useSensor(TouchSensor, { activationConstraint: { delay: 180, tolerance: 6 } }),
-    useSensor(KeyboardSensor),
+    // Arrow keys jump a whole column (or roughly one card) instead of dnd-kit's default 25 px steps.
+    useSensor(KeyboardSensor, { coordinateGetter: columnCoordinates }),
   );
 
   const onDragStart = (e: DragStartEvent) => setActiveId(String(e.active.id));
@@ -103,6 +124,31 @@ export default function KanbanView() {
 
   const active = activeId ? (nodes[activeId] as TaskNode | undefined) : undefined;
 
+  // Screen-reader announcements use task titles and column names instead of internal ids.
+  const describe = (id: string | number | undefined | null) => {
+    if (id === undefined || id === null) return 'nowhere';
+    const key = String(id);
+    if (key.startsWith('col:')) return `the ${STATUS_LABELS[key.slice(4) as TaskStatus]} column`;
+    const n = useDocument.getState().nodes[key];
+    return n
+      ? `“${n.title || 'Untitled task'}” in ${STATUS_LABELS[(n as TaskNode).task.status]}`
+      : 'a task';
+  };
+  const title = (id: string | number) =>
+    useDocument.getState().nodes[String(id)]?.title || 'Untitled task';
+  const announcements: Announcements = {
+    onDragStart: ({ active: a }) =>
+      `Picked up task “${title(a.id)}”. Use the arrow keys to move between columns.`,
+    // Hovering over its own starting place isn't news; keep the pick-up instructions audible.
+    onDragOver: ({ active: a, over }) =>
+      over && over.id !== a.id ? `Task “${title(a.id)}” is over ${describe(over.id)}.` : undefined,
+    onDragEnd: ({ active: a, over }) =>
+      over
+        ? `Task “${title(a.id)}” was dropped on ${describe(over.id)}.`
+        : `Task “${title(a.id)}” was dropped.`,
+    onDragCancel: ({ active: a }) => `Moving “${title(a.id)}” was cancelled.`,
+  };
+
   if (all.length === 0) {
     return (
       <div className="flex h-full flex-col">
@@ -127,6 +173,13 @@ export default function KanbanView() {
       <DndContext
         sensors={sensors}
         collisionDetection={closestCorners}
+        accessibility={{
+          announcements,
+          screenReaderInstructions: {
+            draggable:
+              'To move a task, press Space, use the arrow keys to choose a column, then press Space again. Press Escape to cancel.',
+          },
+        }}
         // A narrow edge zone: the default (20% of the board) scrolls away from the column you're aiming at.
         autoScroll={{ threshold: { x: 0.06, y: 0.1 }, acceleration: 6 }}
         onDragStart={onDragStart}

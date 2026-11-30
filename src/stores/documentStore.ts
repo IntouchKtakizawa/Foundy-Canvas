@@ -65,6 +65,8 @@ export interface DocumentState {
   ) => void;
   /** Push a history checkpoint before a continuous interaction (drag, resize). */
   checkpoint: (label: string) => void;
+  /** Drop the last checkpoint if the interaction changed nothing (e.g. a click with a tiny jitter). */
+  discardEmptyCheckpoint: () => void;
   undo: () => void;
   redo: () => void;
 
@@ -77,6 +79,7 @@ export interface DocumentState {
     opts?: { edit?: boolean },
   ) => ID;
   updateNode: (id: ID, patch: Partial<CanvasNode>, coalesceKey?: string) => void;
+  setNodesColor: (ids: ID[], color: CanvasNode['color']) => void;
   updateTask: (
     id: ID,
     patch: Partial<TaskFields> | ((t: TaskFields) => TaskFields),
@@ -217,6 +220,12 @@ export const useDocument = create<DocumentState>((set, get) => {
       });
     },
 
+    discardEmptyCheckpoint: () => {
+      const s = get();
+      const last = s.past[s.past.length - 1];
+      if (last && last.nodes === s.nodes && last.edges === s.edges) set({ past: s.past.slice(0, -1) });
+    },
+
     undo: () => {
       const s = get();
       const prev = s.past[s.past.length - 1];
@@ -297,6 +306,20 @@ export const useDocument = create<DocumentState>((set, get) => {
         },
         coalesceKey ? `${coalesceKey}:${id}` : undefined,
       ),
+
+    setNodesColor: (ids, color) =>
+      commit('Change colour', ({ nodes, edges }) => {
+        // Always start from the live records so concurrent changes (e.g. positions) are kept.
+        const next = { ...nodes };
+        let changed = false;
+        for (const id of ids) {
+          const n = next[id];
+          if (!n || n.color === color) continue;
+          next[id] = touch(n, { color });
+          changed = true;
+        }
+        return changed ? { nodes: next, edges } : undefined;
+      }),
 
     updateTask: (id, patch, coalesceKey) =>
       commit(

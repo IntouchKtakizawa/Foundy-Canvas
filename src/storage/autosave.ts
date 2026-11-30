@@ -60,6 +60,7 @@ class Autosaver {
     });
     if (typeof window !== 'undefined') {
       window.addEventListener('pagehide', this.flushNow);
+      window.addEventListener('beforeunload', this.onBeforeUnload);
       document.addEventListener('visibilitychange', this.onVisibility);
     }
   }
@@ -69,6 +70,7 @@ class Autosaver {
     this.unsubscribe = null;
     if (typeof window !== 'undefined') {
       window.removeEventListener('pagehide', this.flushNow);
+      window.removeEventListener('beforeunload', this.onBeforeUnload);
       document.removeEventListener('visibilitychange', this.onVisibility);
     }
   }
@@ -97,6 +99,18 @@ class Autosaver {
 
   private onVisibility = () => {
     if (document.visibilityState === 'hidden') void this.flush();
+  };
+
+  /**
+   * IndexedDB writes started during unload aren't guaranteed to finish. If anything is still
+   * pending, start saving and ask the browser to confirm leaving; staying gives the save time
+   * to complete (the save indicator then shows "Saved").
+   */
+  private onBeforeUnload = (e: BeforeUnloadEvent) => {
+    if (!this.hasPendingChanges()) return;
+    void this.flush();
+    e.preventDefault();
+    e.returnValue = '';
   };
 
   private flushNow = () => {

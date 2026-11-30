@@ -142,6 +142,8 @@ export function CanvasView() {
             onConnect={onConnect}
             onNodeDragStart={() => useDocument.getState().checkpoint('Move')}
             onSelectionDragStart={() => useDocument.getState().checkpoint('Move')}
+              onNodeDragStop={() => useDocument.getState().discardEmptyCheckpoint()}
+              onSelectionDragStop={() => useDocument.getState().discardEmptyCheckpoint()}
             onNodeDoubleClick={(_, n) => !locked && useDocument.getState().setEditing(n.id)}
             onMoveEnd={onMoveEnd}
             defaultViewport={viewport ?? { x: 0, y: 0, zoom: 1 }}

@@ -19,7 +19,10 @@ export function UpdatePrompt() {
     const root = new URL('../', window.location.href);
     const workbox = new Workbox(new URL('sw.js', root).href, { scope: root.pathname });
     workbox.addEventListener('waiting', () => setNeedRefresh(true));
-    workbox.addEventListener('controlling', () => window.location.reload());
+    // Another tab accepted the update: save this tab's pending work before reloading it.
+    workbox.addEventListener('controlling', () => {
+      void autosaver.flush().finally(() => window.location.reload());
+    });
     void workbox.register().catch(() => undefined);
     wb.current = workbox;
   }, []);

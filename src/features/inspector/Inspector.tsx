@@ -740,11 +740,7 @@ function MultiInspector({ ids }: { ids: ID[] }) {
         <ColorSwatches
           value={items.every((n) => n.color === items[0]?.color) ? items[0]!.color : 'neutral'}
           onChange={(color) =>
-            s.commit('Change colour', ({ nodes: all, edges }) => {
-              const next = { ...all };
-              for (const n of items) next[n.id] = { ...n, color };
-              return { nodes: next, edges };
-            })
+            s.setNodesColor(ids, color)
           }
         />
       </Section>

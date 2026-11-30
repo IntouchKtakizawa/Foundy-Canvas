@@ -23,6 +23,7 @@ import { db } from '@/storage/db';
 import type { Folder, Project } from '@/types/domain';
 import { usePreferences } from '@/stores/preferencesStore';
 import { useUI } from '@/stores/uiStore';
+import { useDocument } from '@/stores/documentStore';
 import { cn } from '@/utilities/cn';
 import { MOD } from '@/utilities/platform';
 import { IconButton } from '@/components/ui/Button';
@@ -350,6 +351,9 @@ function FolderTree({
         danger
         onConfirm={async () => {
           await library.deleteFolder(folder.id);
+          // The open project's in-memory record is what autosave writes, so update it too.
+          const open = useDocument.getState().project;
+          if (open?.folderId === folder.id) useDocument.getState().updateProject({ folderId: null });
           toast.info('Folder deleted', 'Its projects were moved to the top level.');
         }}
       />

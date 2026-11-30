@@ -110,4 +110,25 @@ describe('document store', () => {
     store().addChild(id);
     expect(store().nodes[id]!.collapsed).toBe(false);
   });
+
+  it('changing colour of several nodes keeps positions moved since the panel rendered', () => {
+    const a = rootId();
+    const b = store().addNode('idea', { x: 300, y: 0 });
+    store().checkpoint('Move');
+    store().setPositions({ [a]: { x: 999, y: 999 }, [b]: { x: 500, y: 500 } });
+    store().setNodesColor([a, b], 'blue');
+    expect(store().nodes[a]).toMatchObject({ color: 'blue', position: { x: 999, y: 999 } });
+    expect(store().nodes[b]).toMatchObject({ color: 'blue', position: { x: 500, y: 500 } });
+  });
+
+  it('drops a drag checkpoint when nothing actually moved', () => {
+    const before = store().past.length;
+    store().checkpoint('Move');
+    store().discardEmptyCheckpoint();
+    expect(store().past.length).toBe(before);
+    store().checkpoint('Move');
+    store().setPositions({ [rootId()]: { x: 10, y: 10 } });
+    store().discardEmptyCheckpoint();
+    expect(store().past.length).toBe(before + 1);
+  });
 });

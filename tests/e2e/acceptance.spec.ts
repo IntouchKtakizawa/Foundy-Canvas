@@ -169,3 +169,24 @@ test('templates create real, editable content', async ({ page }) => {
     .evaluateAll((els) => els.map((e) => (e as HTMLInputElement).value));
   expect(titles).toContain('Implement');
 });
+
+test('board cards can be moved with the keyboard only', async ({ page }) => {
+  await page.goto('app/#/templates');
+  await page
+    .locator('article', { hasText: 'Release checklist' })
+    .getByRole('button', { name: 'Use template' })
+    .click();
+  await page.getByRole('tab', { name: 'Board view' }).click();
+  const todo = page.getByRole('region', { name: /^To do column/ });
+  const inProgress = page.getByRole('region', { name: /^In progress column/ });
+  const card = todo.locator('[aria-roledescription^="Draggable"]', { hasText: 'Code freeze' });
+  await card.focus();
+  await page.keyboard.press('Space');
+  const live = page.locator('[id^="DndLiveRegion"]');
+  await expect(live).toContainText('Picked up task “Code freeze”');
+  await page.keyboard.press('ArrowRight');
+  await expect(live).toContainText('over the In progress column');
+  await page.keyboard.press('Space');
+  await expect(inProgress).toContainText('Code freeze');
+  await expect(live).toContainText('dropped on the In progress column');
+});

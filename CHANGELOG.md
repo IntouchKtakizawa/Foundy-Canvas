@@ -26,6 +26,6 @@ First public foundation release.
 - **Settings**: theme, accent colour, density, motion, grid, scroll behaviour, default connection style, mind-map direction, snap, minimap, default task status / priority, date format, data management, about.
 - **PWA**: web manifest, original icons, service worker caching the app shell, update prompt that saves work before reloading.
 - **Landing page** with product introduction, accurate preview, privacy and open-source information and FAQ.
-- **Tests**: 35 unit tests (domain logic, store, persistence, file formats) and 3 Playwright end-to-end tests including the full 16-step acceptance workflow.
+- **Tests**: 37 unit tests (domain logic, store, persistence, file formats) and 4 Playwright end-to-end tests including the full 16-step acceptance workflow and keyboard-only board moves.
 
 [0.1.0]: https://github.com/IntouchKtakizawa/Foundy-Canvas
