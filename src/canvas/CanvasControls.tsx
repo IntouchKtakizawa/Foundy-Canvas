@@ -22,7 +22,13 @@ export function CanvasControls() {
       aria-label="Zoom and view controls"
       className="pointer-events-auto absolute bottom-3 left-3 z-10 flex items-center gap-0.5 rounded-lg border border-line bg-elevated/95 p-1 shadow-pop backdrop-blur-sm"
     >
-      <IconButton label="Zoom out" shortcut="Mod+-" size="sm" tooltipSide="top" onClick={() => zoomBy('out')}>
+      <IconButton
+        label="Zoom out"
+        shortcut="Mod+-"
+        size="sm"
+        tooltipSide="top"
+        onClick={() => zoomBy('out')}
+      >
         <Minus size={15} />
       </IconButton>
       <button
@@ -33,14 +39,32 @@ export function CanvasControls() {
       >
         {Math.round(zoom * 100)}%
       </button>
-      <IconButton label="Zoom in" shortcut="Mod+=" size="sm" tooltipSide="top" onClick={() => zoomBy('in')}>
+      <IconButton
+        label="Zoom in"
+        shortcut="Mod+="
+        size="sm"
+        tooltipSide="top"
+        onClick={() => zoomBy('in')}
+      >
         <Plus size={15} />
       </IconButton>
       <div className="mx-0.5 h-4 w-px bg-line" aria-hidden />
-      <IconButton label="Fit to view" shortcut="Shift+1" size="sm" tooltipSide="top" onClick={() => fitView()}>
+      <IconButton
+        label="Fit to view"
+        shortcut="Shift+1"
+        size="sm"
+        tooltipSide="top"
+        onClick={() => fitView()}
+      >
         <Maximize size={14} />
       </IconButton>
-      <IconButton label={minimap ? 'Hide minimap' : 'Show minimap'} size="sm" tooltipSide="top" active={minimap} onClick={() => setMinimap(!minimap)}>
+      <IconButton
+        label={minimap ? 'Hide minimap' : 'Show minimap'}
+        size="sm"
+        tooltipSide="top"
+        active={minimap}
+        onClick={() => setMinimap(!minimap)}
+      >
         <MapIcon size={14} />
       </IconButton>
       <IconButton
@@ -68,7 +92,12 @@ function CanvasSettings() {
         </IconButton>
       </Popover.Trigger>
       <Popover.Portal>
-        <Popover.Content side="top" align="start" sideOffset={8} className="fc-panel z-50 w-72 p-3 animate-pop-in">
+        <Popover.Content
+          side="top"
+          align="start"
+          sideOffset={8}
+          className="fc-panel z-50 w-72 p-3 animate-pop-in"
+        >
           <h3 className="mb-2 text-xs font-semibold text-fg">Canvas</h3>
           <div className="space-y-3">
             <div>
@@ -98,7 +127,11 @@ function CanvasSettings() {
                 ]}
               />
             </div>
-            <Switch checked={prefs.snapToGrid} onChange={(v) => set('snapToGrid', v)} label="Snap to grid" />
+            <Switch
+              checked={prefs.snapToGrid}
+              onChange={(v) => set('snapToGrid', v)}
+              label="Snap to grid"
+            />
           </div>
         </Popover.Content>
       </Popover.Portal>

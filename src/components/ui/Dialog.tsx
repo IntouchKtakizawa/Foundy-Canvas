@@ -116,7 +116,12 @@ export function ConfirmDialog({
           <span className="mb-1.5 block text-sm text-muted">
             Type <strong className="font-semibold text-fg">{requireText}</strong> to confirm.
           </span>
-          <input className="fc-input" value={typed} onChange={(e) => setTyped(e.target.value)} autoFocus />
+          <input
+            className="fc-input"
+            value={typed}
+            onChange={(e) => setTyped(e.target.value)}
+            autoFocus
+          />
         </label>
       )}
     </Dialog>

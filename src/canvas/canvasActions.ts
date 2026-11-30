@@ -16,14 +16,21 @@ export function setFlowInstance(inst: ReactFlowInstance | null) {
 
 export const getFlowInstance = () => instance;
 
-const duration = () => (document.documentElement.dataset.motion === 'reduce' || matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 220);
+const duration = () =>
+  document.documentElement.dataset.motion === 'reduce' ||
+  matchMedia('(prefers-reduced-motion: reduce)').matches
+    ? 0
+    : 220;
 
 /** Centre of the visible canvas in flow coordinates (where keyboard-created nodes appear). */
 export function viewportCenter(): { x: number; y: number } {
   const el = document.querySelector('.react-flow');
   if (!instance || !el) return { x: 0, y: 0 };
   const rect = el.getBoundingClientRect();
-  return instance.screenToFlowPosition({ x: rect.left + rect.width / 2, y: rect.top + rect.height / 2 });
+  return instance.screenToFlowPosition({
+    x: rect.left + rect.width / 2,
+    y: rect.top + rect.height / 2,
+  });
 }
 
 /** Add a node centred at the viewport centre (nudged so repeated adds don't stack exactly). */
@@ -33,7 +40,9 @@ export function addNodeAtCenter(kind: NodeKind, opts: { edit?: boolean } = { edi
   const size = estimatedSize({ kind, width: null, height: null });
   let pos = { x: c.x - size.width / 2, y: c.y - size.height / 2 };
   const taken = (p: { x: number; y: number }) =>
-    Object.values(s.nodes).some((n) => Math.abs(n.position.x - p.x) < 12 && Math.abs(n.position.y - p.y) < 12);
+    Object.values(s.nodes).some(
+      (n) => Math.abs(n.position.x - p.x) < 12 && Math.abs(n.position.y - p.y) < 12,
+    );
   let guard = 0;
   while (taken(pos) && guard++ < 20) pos = { x: pos.x + 24, y: pos.y + 24 };
   const id = s.addNode(kind, pos, {}, opts);
@@ -52,7 +61,9 @@ export function fitView(ids?: ID[]) {
 
 export function zoomBy(direction: 'in' | 'out') {
   if (!instance) return;
-  void (direction === 'in' ? instance.zoomIn({ duration: duration() }) : instance.zoomOut({ duration: duration() }));
+  void (direction === 'in'
+    ? instance.zoomIn({ duration: duration() })
+    : instance.zoomOut({ duration: duration() }));
 }
 
 export function zoomTo(level: number) {
@@ -74,4 +85,3 @@ export function revealNode(id: ID) {
   }
   focusNodeElement(id);
 }
-

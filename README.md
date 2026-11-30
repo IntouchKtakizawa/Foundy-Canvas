@@ -30,18 +30,18 @@ There is no account, no server, no analytics and no AI dependency. Everything is
 
 ## Features (v0.1.0)
 
-| Area | What works today |
-| --- | --- |
-| **Canvas** | Infinite pan/zoom (mouse, trackpad, touch), select & hand tools, `Space`+drag panning, rubber-band multi-select, drag, copy/cut/paste (plain text pastes as ideas), duplicate, delete, snap to grid, minimap, fit view, canvas lock, context menus, keyboard navigation between nodes, align & distribute. |
-| **Nodes** | Ideas (colour, icon, tags, description), tasks, resizable sticky notes, free text labels. |
-| **Connections** | Curved / straight / elbow lines, arrows (none / one-way / both), dashed, colour, labels, semantic relationships (related, depends on, leads to, part of, blocks, references, custom). Duplicate and circular-dependency connections are refused. |
-| **Mind mapping** | Central idea, `Tab`/`Enter` branching, collapse/expand branches, focus on a branch, horizontal / vertical / radial auto layout (always undoable). |
-| **Planning** | Convert idea ↔ task (no data lost), statuses (Backlog → Blocked), priorities, start & due dates, progress (manual or from subtasks), subtasks, dependencies with "waiting on" indicators that are kept separate from the manual *Blocked* status, overdue markers. |
-| **Views** | Canvas, Kanban board (drag & drop with mouse, touch and keyboard; quick add; filter & sort), task list (inline editing, sortable columns, bulk actions). Filters are remembered per project and per view. |
-| **Projects** | Dashboard with real progress and upcoming deadlines, recent & favourite projects, folders, rename, duplicate, archive/restore, delete with confirmation, 16 built-in templates, save any project as a custom template, clearly labelled sample project. |
-| **Data** | IndexedDB autosave with save status, undo/redo history, reload recovery, versioned `.foundycanvas` format with validation, full backup & restore, storage usage, persistent-storage request, clear-all with typed confirmation. |
-| **Interface** | Light / dark / system theme, five accent colours, density, reduced motion, command palette (`⌘/Ctrl K`) with fuzzy search across projects, nodes, commands and templates, distraction-free mode, keyboard-shortcut reference, responsive layout with a bottom-sheet inspector on phones. |
-| **Offline** | Installable PWA; the app shell is cached by a service worker and updates are offered, never forced. |
+| Area             | What works today                                                                                                                                                                                                                                                                                           |
+| ---------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Canvas**       | Infinite pan/zoom (mouse, trackpad, touch), select & hand tools, `Space`+drag panning, rubber-band multi-select, drag, copy/cut/paste (plain text pastes as ideas), duplicate, delete, snap to grid, minimap, fit view, canvas lock, context menus, keyboard navigation between nodes, align & distribute. |
+| **Nodes**        | Ideas (colour, icon, tags, description), tasks, resizable sticky notes, free text labels.                                                                                                                                                                                                                  |
+| **Connections**  | Curved / straight / elbow lines, arrows (none / one-way / both), dashed, colour, labels, semantic relationships (related, depends on, leads to, part of, blocks, references, custom). Duplicate and circular-dependency connections are refused.                                                           |
+| **Mind mapping** | Central idea, `Tab`/`Enter` branching, collapse/expand branches, focus on a branch, horizontal / vertical / radial auto layout (always undoable).                                                                                                                                                          |
+| **Planning**     | Convert idea ↔ task (no data lost), statuses (Backlog → Blocked), priorities, start & due dates, progress (manual or from subtasks), subtasks, dependencies with "waiting on" indicators that are kept separate from the manual _Blocked_ status, overdue markers.                                         |
+| **Views**        | Canvas, Kanban board (drag & drop with mouse, touch and keyboard; quick add; filter & sort), task list (inline editing, sortable columns, bulk actions). Filters are remembered per project and per view.                                                                                                  |
+| **Projects**     | Dashboard with real progress and upcoming deadlines, recent & favourite projects, folders, rename, duplicate, archive/restore, delete with confirmation, 16 built-in templates, save any project as a custom template, clearly labelled sample project.                                                    |
+| **Data**         | IndexedDB autosave with save status, undo/redo history, reload recovery, versioned `.foundycanvas` format with validation, full backup & restore, storage usage, persistent-storage request, clear-all with typed confirmation.                                                                            |
+| **Interface**    | Light / dark / system theme, five accent colours, density, reduced motion, command palette (`⌘/Ctrl K`) with fuzzy search across projects, nodes, commands and templates, distraction-free mode, keyboard-shortcut reference, responsive layout with a bottom-sheet inspector on phones.                   |
+| **Offline**      | Installable PWA; the app shell is cached by a service worker and updates are offered, never forced.                                                                                                                                                                                                        |
 
 <p>
   <img src="docs/screenshots/board-dark.png" alt="Kanban board view" width="440" />
@@ -63,18 +63,18 @@ Open <http://localhost:5173/app/> for the app, or <http://localhost:5173/> for t
 
 ### Scripts
 
-| Command | Purpose |
-| --- | --- |
-| `npm run dev` | Development server with hot reload. |
-| `npm run build` | Type-check, then build the production bundle into `dist/`. |
-| `npm run preview` | Serve the production build locally (port 4173). |
-| `npm run typecheck` | TypeScript in strict mode, no emit. |
-| `npm run lint` | ESLint. |
-| `npm run format` | Prettier. |
-| `npm test` | Unit tests (Vitest). |
-| `npm run test:e2e` | End-to-end tests (Playwright; builds and serves the app). Run `npx playwright install chromium` once first. |
-| `npm run icons` | Regenerate the PNG app icons from the SVG mark. |
-| `npm run check` | Type-check, lint, unit tests and build in one go. |
+| Command             | Purpose                                                                                                     |
+| ------------------- | ----------------------------------------------------------------------------------------------------------- |
+| `npm run dev`       | Development server with hot reload.                                                                         |
+| `npm run build`     | Type-check, then build the production bundle into `dist/`.                                                  |
+| `npm run preview`   | Serve the production build locally (port 4173).                                                             |
+| `npm run typecheck` | TypeScript in strict mode, no emit.                                                                         |
+| `npm run lint`      | ESLint.                                                                                                     |
+| `npm run format`    | Prettier.                                                                                                   |
+| `npm test`          | Unit tests (Vitest).                                                                                        |
+| `npm run test:e2e`  | End-to-end tests (Playwright; builds and serves the app). Run `npx playwright install chromium` once first. |
+| `npm run icons`     | Regenerate the PNG app icons from the SVG mark.                                                             |
+| `npm run check`     | Type-check, lint, unit tests and build in one go.                                                           |
 
 ### Deployment
 
@@ -90,7 +90,7 @@ See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) and [docs/DATA_MODEL.md](docs/D
 
 - No account, sign-in, advertising, analytics or trackers.
 - Your projects are stored only in this browser's IndexedDB. Nothing is uploaded; exports go straight to your downloads.
-- Browser storage is **not a cloud backup**. Clearing site data or uninstalling the browser removes it. Use *Settings → Data → Export all projects* regularly.
+- Browser storage is **not a cloud backup**. Clearing site data or uninstalling the browser removes it. Use _Settings → Data → Export all projects_ regularly.
 - Imported files are validated; text is always rendered as text, never as HTML.
 
 ## Documentation

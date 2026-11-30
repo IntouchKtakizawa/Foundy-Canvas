@@ -8,7 +8,9 @@ import { isEditableTarget } from './platform';
 export function focusNodeElement(id: string) {
   setTimeout(() => {
     if (isEditableTarget(document.activeElement)) return;
-    const el = document.querySelector<HTMLElement>(`.react-flow__node[data-id="${CSS.escape(id)}"]`);
+    const el = document.querySelector<HTMLElement>(
+      `.react-flow__node[data-id="${CSS.escape(id)}"]`,
+    );
     el?.focus({ preventScroll: true });
   }, 0);
 }

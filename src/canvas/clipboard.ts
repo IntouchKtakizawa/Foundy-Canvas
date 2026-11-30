@@ -62,12 +62,21 @@ export function pasteFromEvent(e: ClipboardEvent): boolean {
     const ids: string[] = [];
     useDocument.getState().checkpoint('Paste text');
     lines.forEach((line, i) => {
-      const id = useDocument.getState().addNode('idea', { x: center.x - 90, y: center.y - 22 + i * 60 }, { title: line.slice(0, 500) });
+      const id = useDocument
+        .getState()
+        .addNode(
+          'idea',
+          { x: center.x - 90, y: center.y - 22 + i * 60 },
+          { title: line.slice(0, 500) },
+        );
       ids.push(id);
     });
     // Collapse the per-line history entries into the single checkpoint above.
     const st = useDocument.getState();
-    useDocument.setState({ past: st.past.slice(0, st.past.length - lines.length), selection: { nodes: ids, edges: [] } });
+    useDocument.setState({
+      past: st.past.slice(0, st.past.length - lines.length),
+      selection: { nodes: ids, edges: [] },
+    });
     return true;
   }
   return false;

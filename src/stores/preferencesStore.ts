@@ -63,7 +63,10 @@ interface PreferencesState {
 let saveTimer: ReturnType<typeof setTimeout> | undefined;
 function persist(prefs: Preferences) {
   try {
-    localStorage.setItem(THEME_MIRROR_KEY, JSON.stringify({ theme: prefs.theme, accent: prefs.accent }));
+    localStorage.setItem(
+      THEME_MIRROR_KEY,
+      JSON.stringify({ theme: prefs.theme, accent: prefs.accent }),
+    );
   } catch {
     /* localStorage can be unavailable; IndexedDB remains the source of truth */
   }
@@ -90,7 +93,10 @@ export const usePreferences = create<PreferencesState>((set, get) => ({
     persist(prefs);
   },
   reset: () => {
-    const keepLayout = { sidebarWidth: get().prefs.sidebarWidth, sidebarCollapsed: get().prefs.sidebarCollapsed };
+    const keepLayout = {
+      sidebarWidth: get().prefs.sidebarWidth,
+      sidebarCollapsed: get().prefs.sidebarCollapsed,
+    };
     const prefs = { ...DEFAULT_PREFERENCES, ...keepLayout };
     set({ prefs });
     persist(prefs);

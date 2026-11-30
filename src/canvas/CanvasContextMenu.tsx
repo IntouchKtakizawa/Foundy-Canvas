@@ -24,11 +24,32 @@ import { shortcutLabel } from '@/utilities/platform';
 import { cn } from '@/utilities/cn';
 import { fitView } from './canvasActions';
 
-type Target = { kind: 'pane'; flow: { x: number; y: number } } | { kind: 'node'; id: ID } | { kind: 'edge'; id: ID };
+type Target =
+  | { kind: 'pane'; flow: { x: number; y: number } }
+  | { kind: 'node'; id: ID }
+  | { kind: 'edge'; id: ID };
 
-function Item({ icon, children, shortcut, onSelect, danger, disabled }: { icon?: ReactNode; children: ReactNode; shortcut?: string; onSelect: () => void; danger?: boolean; disabled?: boolean }) {
+function Item({
+  icon,
+  children,
+  shortcut,
+  onSelect,
+  danger,
+  disabled,
+}: {
+  icon?: ReactNode;
+  children: ReactNode;
+  shortcut?: string;
+  onSelect: () => void;
+  danger?: boolean;
+  disabled?: boolean;
+}) {
   return (
-    <CM.Item className={cn('fc-menu-item', danger && 'text-danger')} onSelect={onSelect} disabled={disabled}>
+    <CM.Item
+      className={cn('fc-menu-item', danger && 'text-danger')}
+      onSelect={onSelect}
+      disabled={disabled}
+    >
       <span className="flex w-4 justify-center text-muted [&>svg]:h-4 [&>svg]:w-4">{icon}</span>
       <span className="flex-1">{children}</span>
       {shortcut && <span className="text-xs text-muted">{shortcutLabel(shortcut)}</span>}
@@ -99,7 +120,12 @@ function PaneMenu({ at, locked }: { at: { x: number; y: number }; locked: boolea
         Add text here
       </Item>
       <Sep />
-      <Item icon={<Network />} shortcut="Mod+Shift+L" onSelect={() => autoLayout(layout)} disabled={locked}>
+      <Item
+        icon={<Network />}
+        shortcut="Mod+Shift+L"
+        onSelect={() => autoLayout(layout)}
+        disabled={locked}
+      >
         Auto layout all
       </Item>
       <Item icon={<Maximize />} shortcut="Shift+1" onSelect={() => fitView()}>
@@ -125,12 +151,22 @@ function NodeMenu({ id, locked }: { id: ID; locked: boolean }) {
             Edit text
           </Item>
           {(node.kind === 'idea' || node.kind === 'task') && (
-            <Item icon={<GitBranchPlus />} shortcut="Tab" onSelect={() => s.addChild(id)} disabled={locked}>
+            <Item
+              icon={<GitBranchPlus />}
+              shortcut="Tab"
+              onSelect={() => s.addChild(id)}
+              disabled={locked}
+            >
               Add child
             </Item>
           )}
           {hasChildren && (
-            <Item icon={<ChevronsDownUp />} shortcut="C" onSelect={() => s.toggleCollapse(id)} disabled={locked}>
+            <Item
+              icon={<ChevronsDownUp />}
+              shortcut="C"
+              onSelect={() => s.toggleCollapse(id)}
+              disabled={locked}
+            >
               {node.collapsed ? 'Expand branch' : 'Collapse branch'}
             </Item>
           )}
@@ -143,7 +179,11 @@ function NodeMenu({ id, locked }: { id: ID; locked: boolean }) {
         </>
       )}
       {node.kind !== 'task' ? (
-        <Item icon={<SquareCheckBig />} onSelect={() => s.convertNodesToTasks(ids)} disabled={locked}>
+        <Item
+          icon={<SquareCheckBig />}
+          onSelect={() => s.convertNodesToTasks(ids)}
+          disabled={locked}
+        >
           {multi ? 'Convert to tasks' : 'Convert to task'}
         </Item>
       ) : (
@@ -152,19 +192,34 @@ function NodeMenu({ id, locked }: { id: ID; locked: boolean }) {
         </Item>
       )}
       {!multi && hasChildren && (
-        <Item icon={<SquareCheckBig />} onSelect={() => s.convertBranchToTasks(id)} disabled={locked}>
+        <Item
+          icon={<SquareCheckBig />}
+          onSelect={() => s.convertBranchToTasks(id)}
+          disabled={locked}
+        >
           Convert branch to tasks
         </Item>
       )}
       <Sep />
-      <Item icon={<CopyPlus />} shortcut="Mod+D" onSelect={() => s.duplicate(ids)} disabled={locked}>
+      <Item
+        icon={<CopyPlus />}
+        shortcut="Mod+D"
+        onSelect={() => s.duplicate(ids)}
+        disabled={locked}
+      >
         Duplicate
       </Item>
       <Item icon={<Maximize />} shortcut="Shift+2" onSelect={() => fitView(ids)}>
         Zoom to selection
       </Item>
       <Sep />
-      <Item icon={<Trash2 />} shortcut="Delete" danger onSelect={() => s.deleteElements(ids, [])} disabled={locked}>
+      <Item
+        icon={<Trash2 />}
+        shortcut="Delete"
+        danger
+        onSelect={() => s.deleteElements(ids, [])}
+        disabled={locked}
+      >
         Delete
       </Item>
     </>
@@ -179,7 +234,13 @@ function EdgeMenu({ id, locked }: { id: ID; locked: boolean }) {
       <Item icon={<Pencil />} onSelect={() => setInspectorOpen(true)}>
         Edit connection
       </Item>
-      <Item icon={<Trash2 />} shortcut="Delete" danger onSelect={() => deleteElements([], [id])} disabled={locked}>
+      <Item
+        icon={<Trash2 />}
+        shortcut="Delete"
+        danger
+        onSelect={() => deleteElements([], [id])}
+        disabled={locked}
+      >
         Delete connection
       </Item>
     </>

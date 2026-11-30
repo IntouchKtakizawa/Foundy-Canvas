@@ -213,7 +213,10 @@ function FocusBanner() {
     <div className="pointer-events-auto absolute left-1/2 top-16 z-10 flex -translate-x-1/2 items-center gap-2 rounded-full border border-line bg-elevated px-3 py-1.5 text-xs shadow-pop">
       <span className="text-muted">Focusing on</span>
       <span className="max-w-[200px] truncate font-medium text-fg">{title || 'branch'}</span>
-      <button className="rounded px-1.5 py-0.5 font-medium text-accent-text hover:bg-hover" onClick={() => setFocusNode(null)}>
+      <button
+        className="rounded px-1.5 py-0.5 font-medium text-accent-text hover:bg-hover"
+        onClick={() => setFocusNode(null)}
+      >
         Show all
       </button>
     </div>
@@ -228,7 +231,8 @@ function EmptyCanvas() {
         <MousePointerClick size={22} className="mx-auto mb-3 text-subtle" aria-hidden />
         <h2 className="text-sm font-semibold text-fg">Start with a central idea</h2>
         <p className="mt-1 text-sm text-muted">
-          Then press <Kbd>Tab</Kbd> to branch and <Kbd>Enter</Kbd> for a sibling. Double-click anywhere to add more.
+          Then press <Kbd>Tab</Kbd> to branch and <Kbd>Enter</Kbd> for a sibling. Double-click
+          anywhere to add more.
         </p>
         <Button
           variant="primary"

@@ -26,7 +26,14 @@ import {
   Type,
   X,
 } from 'lucide-react';
-import type { CanvasEdge, CanvasNode, EdgeDirection, EdgeShape, ID, Relationship } from '@/types/domain';
+import type {
+  CanvasEdge,
+  CanvasNode,
+  EdgeDirection,
+  EdgeShape,
+  ID,
+  Relationship,
+} from '@/types/domain';
 import { RELATIONSHIPS, TASK_PRIORITIES, TASK_STATUSES } from '@/types/domain';
 import { useContentNodes, useDocument } from '@/stores/documentStore';
 import { useUI } from '@/stores/uiStore';
@@ -105,7 +112,11 @@ export function Inspector() {
           <div className="flex justify-center pt-2">
             <div className="h-1 w-10 rounded-full bg-line-strong" aria-hidden />
           </div>
-          <button aria-label="Close details" onClick={() => setOpen(false)} className="absolute right-2 top-2 rounded-md p-1.5 text-muted hover:bg-hover">
+          <button
+            aria-label="Close details"
+            onClick={() => setOpen(false)}
+            className="absolute right-2 top-2 rounded-md p-1.5 text-muted hover:bg-hover"
+          >
             <X size={16} />
           </button>
           <div className="scrollbar-thin max-h-[calc(62vh-12px)] overflow-y-auto pb-6">{body}</div>
@@ -139,10 +150,22 @@ function Header({ node }: { node: CanvasNode }) {
           <MapPin size={14} />
         </IconButton>
       )}
-      <IconButton label="Duplicate" shortcut="Mod+D" size="sm" disabled={locked} onClick={() => duplicate([node.id])}>
+      <IconButton
+        label="Duplicate"
+        shortcut="Mod+D"
+        size="sm"
+        disabled={locked}
+        onClick={() => duplicate([node.id])}
+      >
         <CopyPlus size={14} />
       </IconButton>
-      <IconButton label="Delete" shortcut="Delete" size="sm" disabled={locked} onClick={() => deleteElements([node.id], [])}>
+      <IconButton
+        label="Delete"
+        shortcut="Delete"
+        size="sm"
+        disabled={locked}
+        onClick={() => deleteElements([node.id], [])}
+      >
         <Trash2 size={14} />
       </IconButton>
     </div>
@@ -179,15 +202,33 @@ function NodeInspector({ id }: { id: ID }) {
           />
         )}
         {node.kind === 'sticky' && (
-          <AutoTextarea ariaLabel="Note text" value={node.description} placeholder="Write a note…" minRows={4} onChange={(v) => upd({ description: v.slice(0, 5000) }, 'description')} />
+          <AutoTextarea
+            ariaLabel="Note text"
+            value={node.description}
+            placeholder="Write a note…"
+            minRows={4}
+            onChange={(v) => upd({ description: v.slice(0, 5000) }, 'description')}
+          />
         )}
       </div>
 
-      {isTask(node) && <TaskSection node={node} prereqs={prereqs.get(id) ?? []} dependents={[...prereqs].filter(([, ps]) => ps.includes(id)).map(([d]) => d)} />}
+      {isTask(node) && (
+        <TaskSection
+          node={node}
+          prereqs={prereqs.get(id) ?? []}
+          dependents={[...prereqs].filter(([, ps]) => ps.includes(id)).map(([d]) => d)}
+        />
+      )}
 
       {node.kind !== 'sticky' && node.kind !== 'text' && (
         <Section title="Description">
-          <AutoTextarea ariaLabel="Description" value={node.description} placeholder="Add details, notes or links…" minRows={3} onChange={(v) => upd({ description: v.slice(0, 20000) }, 'description')} />
+          <AutoTextarea
+            ariaLabel="Description"
+            value={node.description}
+            placeholder="Add details, notes or links…"
+            minRows={3}
+            onChange={(v) => upd({ description: v.slice(0, 20000) }, 'description')}
+          />
         </Section>
       )}
 
@@ -221,7 +262,11 @@ function NodeInspector({ id }: { id: ID }) {
               </Button>
             )}
             {childCount > 0 && (
-              <Button size="sm" icon={<Network size={14} />} onClick={() => s.autoLayout(defaultLayout, [id])}>
+              <Button
+                size="sm"
+                icon={<Network size={14} />}
+                onClick={() => s.autoLayout(defaultLayout, [id])}
+              >
                 Tidy branch
               </Button>
             )}
@@ -233,7 +278,12 @@ function NodeInspector({ id }: { id: ID }) {
           </div>
           {node.kind === 'idea' ? (
             <div className="flex flex-wrap gap-2">
-              <Button size="sm" variant="primary" icon={<SquareCheckBig size={14} />} onClick={() => s.convertNodesToTasks([id])}>
+              <Button
+                size="sm"
+                variant="primary"
+                icon={<SquareCheckBig size={14} />}
+                onClick={() => s.convertNodesToTasks([id])}
+              >
                 Convert to task
               </Button>
               {childCount > 0 && (
@@ -241,7 +291,9 @@ function NodeInspector({ id }: { id: ID }) {
                   size="sm"
                   onClick={() => {
                     s.convertBranchToTasks(id);
-                    toast.success(`Converted ${1 + descendantsOf(forest, id).length} items to tasks`);
+                    toast.success(
+                      `Converted ${1 + descendantsOf(forest, id).length} items to tasks`,
+                    );
                   }}
                 >
                   Convert branch to tasks
@@ -249,7 +301,11 @@ function NodeInspector({ id }: { id: ID }) {
               )}
             </div>
           ) : (
-            <Button size="sm" icon={<Lightbulb size={14} />} onClick={() => s.convertNodesToIdeas([id])}>
+            <Button
+              size="sm"
+              icon={<Lightbulb size={14} />}
+              onClick={() => s.convertNodesToIdeas([id])}
+            >
               Convert to idea
             </Button>
           )}
@@ -257,7 +313,11 @@ function NodeInspector({ id }: { id: ID }) {
       )}
       {node.kind === 'sticky' && (
         <Section title="Convert">
-          <Button size="sm" icon={<SquareCheckBig size={14} />} onClick={() => s.convertNodesToTasks([id])}>
+          <Button
+            size="sm"
+            icon={<SquareCheckBig size={14} />}
+            onClick={() => s.convertNodesToTasks([id])}
+          >
             Convert to task
           </Button>
         </Section>
@@ -270,7 +330,12 @@ function NodeInspector({ id }: { id: ID }) {
               const otherId = e.source === id ? e.target : e.source;
               const other = nodes[otherId];
               const outgoing = e.source === id;
-              const rel = e.kind === 'branch' ? (outgoing ? 'Child' : 'Parent') : `${RELATIONSHIP_LABELS[e.relationship]}${outgoing ? '' : ' (incoming)'}`;
+              const rel =
+                e.kind === 'branch'
+                  ? outgoing
+                    ? 'Child'
+                    : 'Parent'
+                  : `${RELATIONSHIP_LABELS[e.relationship]}${outgoing ? '' : ' (incoming)'}`;
               return (
                 <li key={e.id}>
                   <button
@@ -279,7 +344,9 @@ function NodeInspector({ id }: { id: ID }) {
                   >
                     <Link2 size={13} className="shrink-0 text-subtle" aria-hidden />
                     <span className="shrink-0 text-xs text-muted">{e.label || rel}</span>
-                    <span className="truncate text-fg">{other?.title || other?.description.slice(0, 40) || 'Untitled'}</span>
+                    <span className="truncate text-fg">
+                      {other?.title || other?.description.slice(0, 40) || 'Untitled'}
+                    </span>
                   </button>
                 </li>
               );
@@ -295,7 +362,15 @@ function NodeInspector({ id }: { id: ID }) {
   );
 }
 
-function TaskSection({ node, prereqs, dependents }: { node: CanvasNode; prereqs: ID[]; dependents: ID[] }) {
+function TaskSection({
+  node,
+  prereqs,
+  dependents,
+}: {
+  node: CanvasNode;
+  prereqs: ID[];
+  dependents: ID[];
+}) {
   const s = useDocument.getState();
   const nodes = useContentNodes();
   if (!isTask(node)) return null;
@@ -314,7 +389,9 @@ function TaskSection({ node, prereqs, dependents }: { node: CanvasNode; prereqs:
         onClick={() => s.toggleTaskComplete(node.id)}
         className={cn(
           'flex w-full items-center justify-center gap-2 rounded-md border px-3 py-1.5 text-sm font-medium transition-colors',
-          done ? 'border-success/50 bg-success/10 text-success' : 'border-line bg-elevated text-fg hover:border-accent',
+          done
+            ? 'border-success/50 bg-success/10 text-success'
+            : 'border-line bg-elevated text-fg hover:border-accent',
         )}
       >
         {done ? <CheckCircle2 size={16} /> : <Circle size={16} />}
@@ -324,8 +401,10 @@ function TaskSection({ node, prereqs, dependents }: { node: CanvasNode; prereqs:
         <div className="flex gap-2 rounded-md border border-warning/40 bg-warning/10 px-2.5 py-2 text-xs text-fg">
           <Link2 size={14} className="mt-px shrink-0 text-warning" aria-hidden />
           <span>
-            <strong className="font-semibold">Unresolved dependency.</strong> Waiting on {unresolved.length} unfinished task
-            {unresolved.length === 1 ? '' : 's'}. This is calculated from connections, separate from the manual “Blocked” status.
+            <strong className="font-semibold">Unresolved dependency.</strong> Waiting on{' '}
+            {unresolved.length} unfinished task
+            {unresolved.length === 1 ? '' : 's'}. This is calculated from connections, separate from
+            the manual “Blocked” status.
           </span>
         </div>
       )}
@@ -336,7 +415,11 @@ function TaskSection({ node, prereqs, dependents }: { node: CanvasNode; prereqs:
       )}
       <div className="grid grid-cols-2 gap-2">
         <Field label="Status">
-          <Select aria-label="Status" value={t.status} onChange={(e) => s.setTaskStatus(node.id, e.target.value as typeof t.status)}>
+          <Select
+            aria-label="Status"
+            value={t.status}
+            onChange={(e) => s.setTaskStatus(node.id, e.target.value as typeof t.status)}
+          >
             {TASK_STATUSES.map((st) => (
               <option key={st} value={st}>
                 {STATUS_LABELS[st]}
@@ -345,7 +428,13 @@ function TaskSection({ node, prereqs, dependents }: { node: CanvasNode; prereqs:
           </Select>
         </Field>
         <Field label="Priority">
-          <Select aria-label="Priority" value={t.priority} onChange={(e) => s.updateTask(node.id, { priority: e.target.value as typeof t.priority })}>
+          <Select
+            aria-label="Priority"
+            value={t.priority}
+            onChange={(e) =>
+              s.updateTask(node.id, { priority: e.target.value as typeof t.priority })
+            }
+          >
             {TASK_PRIORITIES.map((p) => (
               <option key={p} value={p}>
                 {PRIORITY_LABELS[p]}
@@ -374,7 +463,10 @@ function TaskSection({ node, prereqs, dependents }: { node: CanvasNode; prereqs:
           />
         </Field>
       </div>
-      <Field label={`Progress · ${progress}%`} hint={t.subtasks.length ? 'Calculated from subtasks.' : undefined}>
+      <Field
+        label={`Progress · ${progress}%`}
+        hint={t.subtasks.length ? 'Calculated from subtasks.' : undefined}
+      >
         <input
           type="range"
           aria-label="Progress"
@@ -387,8 +479,13 @@ function TaskSection({ node, prereqs, dependents }: { node: CanvasNode; prereqs:
           className="w-full accent-[rgb(var(--fc-accent))] disabled:opacity-50"
         />
       </Field>
-      <Field label={`Subtasks${t.subtasks.length ? ` · ${t.subtasks.filter((x) => x.done).length}/${t.subtasks.length}` : ''}`}>
-        <SubtaskList subtasks={t.subtasks} onChange={(subtasks, key) => s.updateTask(node.id, { subtasks }, key)} />
+      <Field
+        label={`Subtasks${t.subtasks.length ? ` · ${t.subtasks.filter((x) => x.done).length}/${t.subtasks.length}` : ''}`}
+      >
+        <SubtaskList
+          subtasks={t.subtasks}
+          onChange={(subtasks, key) => s.updateTask(node.id, { subtasks }, key)}
+        />
       </Field>
       {(prereqs.length > 0 || dependents.length > 0) && (
         <div className="space-y-1.5 text-sm">
@@ -416,9 +513,22 @@ function DepList({ title, ids }: { title: string; ids: ID[] }) {
           const doneDep = isTask(n) && n.task.status === 'completed';
           return (
             <li key={d}>
-              <button onClick={() => revealNode(d)} className="flex w-full items-center gap-2 rounded px-1 py-0.5 text-left hover:bg-hover">
-                {doneDep ? <CheckCircle2 size={13} className="shrink-0 text-success" aria-label="Completed" /> : <Circle size={13} className="shrink-0 text-muted" aria-label="Not completed" />}
-                <span className={cn('truncate', doneDep && 'text-muted line-through')}>{n?.title || 'Untitled task'}</span>
+              <button
+                onClick={() => revealNode(d)}
+                className="flex w-full items-center gap-2 rounded px-1 py-0.5 text-left hover:bg-hover"
+              >
+                {doneDep ? (
+                  <CheckCircle2
+                    size={13}
+                    className="shrink-0 text-success"
+                    aria-label="Completed"
+                  />
+                ) : (
+                  <Circle size={13} className="shrink-0 text-muted" aria-label="Not completed" />
+                )}
+                <span className={cn('truncate', doneDep && 'text-muted line-through')}>
+                  {n?.title || 'Untitled task'}
+                </span>
               </button>
             </li>
           );
@@ -444,32 +554,53 @@ function EdgeInspector({ id }: { id: ID }) {
     <fieldset disabled={locked} className="min-w-0">
       <div className="flex items-center gap-2 px-4 pb-2 pt-3">
         <Link2 size={15} className="text-muted" aria-hidden />
-        <span className="flex-1 text-xs font-medium text-muted">{edge.kind === 'branch' ? 'Mind-map branch' : 'Connection'}</span>
+        <span className="flex-1 text-xs font-medium text-muted">
+          {edge.kind === 'branch' ? 'Mind-map branch' : 'Connection'}
+        </span>
         <IconButton label="Delete connection" size="sm" onClick={() => s.deleteElements([], [id])}>
           <Trash2 size={14} />
         </IconButton>
       </div>
       <div className="space-y-1 px-4 pb-3 text-sm">
-        <button className="block max-w-full truncate text-left text-fg hover:underline" onClick={() => revealNode(edge.source)}>
+        <button
+          className="block max-w-full truncate text-left text-fg hover:underline"
+          onClick={() => revealNode(edge.source)}
+        >
           {from?.title || 'Untitled'}
         </button>
         <div className="flex items-center gap-2 text-xs text-muted">
-          <ArrowLeftRight size={12} aria-hidden /> {edge.kind === 'branch' ? 'parent of' : RELATIONSHIP_LABELS[edge.relationship].toLowerCase()}
+          <ArrowLeftRight size={12} aria-hidden />{' '}
+          {edge.kind === 'branch'
+            ? 'parent of'
+            : RELATIONSHIP_LABELS[edge.relationship].toLowerCase()}
         </div>
-        <button className="block max-w-full truncate text-left text-fg hover:underline" onClick={() => revealNode(edge.target)}>
+        <button
+          className="block max-w-full truncate text-left text-fg hover:underline"
+          onClick={() => revealNode(edge.target)}
+        >
           {to?.title || 'Untitled'}
         </button>
       </div>
       <Section title="Relationship">
         <Switch
           checked={edge.kind === 'branch'}
-          onChange={(v) => update({ kind: v ? 'branch' : 'relation', relationship: v ? 'part_of' : 'related', direction: v ? 'none' : 'forward' })}
+          onChange={(v) =>
+            update({
+              kind: v ? 'branch' : 'relation',
+              relationship: v ? 'part_of' : 'related',
+              direction: v ? 'none' : 'forward',
+            })
+          }
           label="Mind-map branch"
           description="Branches form the hierarchy used for collapsing, auto layout and outlines."
         />
         {edge.kind === 'relation' && (
           <Field label="Type">
-            <Select aria-label="Relationship type" value={edge.relationship} onChange={(e) => update({ relationship: e.target.value as Relationship })}>
+            <Select
+              aria-label="Relationship type"
+              value={edge.relationship}
+              onChange={(e) => update({ relationship: e.target.value as Relationship })}
+            >
               {RELATIONSHIPS.map((r) => (
                 <option key={r} value={r}>
                   {RELATIONSHIP_LABELS[r]}
@@ -479,7 +610,13 @@ function EdgeInspector({ id }: { id: ID }) {
           </Field>
         )}
         <Field label="Label">
-          <input className="fc-input" value={edge.label} maxLength={200} placeholder="Optional label" onChange={(e) => update({ label: e.target.value }, 'label')} />
+          <input
+            className="fc-input"
+            value={edge.label}
+            maxLength={200}
+            placeholder="Optional label"
+            onChange={(e) => update({ label: e.target.value }, 'label')}
+          />
         </Field>
       </Section>
       <Section title="Style">
@@ -509,13 +646,22 @@ function EdgeInspector({ id }: { id: ID }) {
             ]}
           />
         </Field>
-        <Switch checked={edge.dashed} onChange={(dashed) => update({ dashed })} label="Dashed line" />
+        <Switch
+          checked={edge.dashed}
+          onChange={(dashed) => update({ dashed })}
+          label="Dashed line"
+        />
         <ColorSwatches value={edge.color} onChange={(color) => update({ color })} />
         <Button
           size="sm"
           icon={<ArrowLeftRight size={14} />}
           onClick={() =>
-            update({ source: edge.target, target: edge.source, sourceHandle: edge.targetHandle, targetHandle: edge.sourceHandle })
+            update({
+              source: edge.target,
+              target: edge.source,
+              sourceHandle: edge.targetHandle,
+              targetHandle: edge.sourceHandle,
+            })
           }
           disabled={edge.kind === 'branch'}
         >
@@ -534,7 +680,11 @@ function MultiInspector({ ids }: { ids: ID[] }) {
   const items = ids.map((id) => nodes[id]).filter((n): n is CanvasNode => !!n);
   const convertible = items.filter((n) => n.kind !== 'task').length;
   const onCanvas = useDocument((st) => st.project?.view.activeView === 'canvas');
-  const align: Array<{ mode: Parameters<typeof s.alignNodes>[1]; label: string; icon: typeof AlignStartVertical }> = [
+  const align: Array<{
+    mode: Parameters<typeof s.alignNodes>[1];
+    label: string;
+    icon: typeof AlignStartVertical;
+  }> = [
     { mode: 'left', label: 'Align left', icon: AlignStartVertical },
     { mode: 'centerX', label: 'Align centre', icon: AlignCenterVertical },
     { mode: 'right', label: 'Align right', icon: AlignEndVertical },
@@ -547,21 +697,37 @@ function MultiInspector({ ids }: { ids: ID[] }) {
       <div className="px-4 pb-2 pt-3">
         <p className="text-sm font-semibold text-fg">{items.length} items selected</p>
         <p className="text-xs text-muted">
-          {items.filter((n) => n.kind === 'task').length} tasks · {items.filter((n) => n.kind === 'idea').length} ideas
+          {items.filter((n) => n.kind === 'task').length} tasks ·{' '}
+          {items.filter((n) => n.kind === 'idea').length} ideas
         </p>
       </div>
       {onCanvas && (
         <Section title="Arrange">
           <div className="flex flex-wrap gap-0.5">
             {align.map(({ mode, label, icon: Icon }) => (
-              <IconButton key={mode} label={label} size="sm" onClick={() => s.alignNodes(ids, mode)}>
+              <IconButton
+                key={mode}
+                label={label}
+                size="sm"
+                onClick={() => s.alignNodes(ids, mode)}
+              >
                 <Icon size={15} />
               </IconButton>
             ))}
-            <IconButton label="Distribute horizontally" size="sm" disabled={items.length < 3} onClick={() => s.distributeNodes(ids, 'x')}>
+            <IconButton
+              label="Distribute horizontally"
+              size="sm"
+              disabled={items.length < 3}
+              onClick={() => s.distributeNodes(ids, 'x')}
+            >
               <AlignHorizontalSpaceAround size={15} />
             </IconButton>
-            <IconButton label="Distribute vertically" size="sm" disabled={items.length < 3} onClick={() => s.distributeNodes(ids, 'y')}>
+            <IconButton
+              label="Distribute vertically"
+              size="sm"
+              disabled={items.length < 3}
+              onClick={() => s.distributeNodes(ids, 'y')}
+            >
               <AlignVerticalSpaceAround size={15} />
             </IconButton>
           </div>
@@ -585,14 +751,24 @@ function MultiInspector({ ids }: { ids: ID[] }) {
       <Section title="Actions">
         <div className="flex flex-wrap gap-2">
           {convertible > 0 && (
-            <Button size="sm" variant="primary" icon={<SquareCheckBig size={14} />} onClick={() => s.convertNodesToTasks(ids)}>
+            <Button
+              size="sm"
+              variant="primary"
+              icon={<SquareCheckBig size={14} />}
+              onClick={() => s.convertNodesToTasks(ids)}
+            >
               Convert {convertible} to tasks
             </Button>
           )}
           <Button size="sm" icon={<CopyPlus size={14} />} onClick={() => s.duplicate(ids)}>
             Duplicate
           </Button>
-          <Button size="sm" variant="danger" icon={<Trash2 size={14} />} onClick={() => s.deleteElements(ids, [])}>
+          <Button
+            size="sm"
+            variant="danger"
+            icon={<Trash2 size={14} />}
+            onClick={() => s.deleteElements(ids, [])}
+          >
             Delete
           </Button>
         </div>

@@ -1,6 +1,13 @@
 import { Download, FileCode2, FileImage, FileJson, FileSpreadsheet, FileText } from 'lucide-react';
 import { IconButton } from '@/components/ui/Button';
-import { Menu, MenuContent, MenuItem, MenuLabel, MenuSeparator, MenuTrigger } from '@/components/ui/Menu';
+import {
+  Menu,
+  MenuContent,
+  MenuItem,
+  MenuLabel,
+  MenuSeparator,
+  MenuTrigger,
+} from '@/components/ui/Menu';
 import { toast } from '@/components/ui/Toast';
 import { useDocument, currentDocument } from '@/stores/documentStore';
 import { projectFilename } from '@/services/library';
@@ -9,7 +16,10 @@ import { downloadDataUrl, downloadText } from '@/utilities/download';
 /** Byte-order mark so Excel opens UTF-8 CSV correctly. */
 const BOM = String.fromCharCode(0xfeff);
 
-export async function runExport(kind: 'foundy' | 'json' | 'markdown' | 'csv' | 'png' | 'svg', selectionOnly = false) {
+export async function runExport(
+  kind: 'foundy' | 'json' | 'markdown' | 'csv' | 'png' | 'svg',
+  selectionOnly = false,
+) {
   const doc = currentDocument();
   if (!doc) return;
   const name = doc.project.name;
@@ -21,7 +31,10 @@ export async function runExport(kind: 'foundy' | 'json' | 'markdown' | 'csv' | '
     ]);
     switch (kind) {
       case 'foundy':
-        downloadText(serializeDocument(doc, __APP_VERSION__), projectFilename(name, '.foundycanvas'));
+        downloadText(
+          serializeDocument(doc, __APP_VERSION__),
+          projectFilename(name, '.foundycanvas'),
+        );
         break;
       case 'json':
         downloadText(serializeDocument(doc, __APP_VERSION__), projectFilename(name, '.json'));
@@ -35,7 +48,11 @@ export async function runExport(kind: 'foundy' | 'json' | 'markdown' | 'csv' | '
           toast.info('No tasks to export', 'Convert ideas to tasks first.');
           return;
         }
-        downloadText(`${BOM}${tasksToCsv(doc.nodes)}`, projectFilename(`${name}-tasks`, '.csv'), 'text/csv');
+        downloadText(
+          `${BOM}${tasksToCsv(doc.nodes)}`,
+          projectFilename(`${name}-tasks`, '.csv'),
+          'text/csv',
+        );
         break;
       }
       case 'png':
@@ -46,7 +63,10 @@ export async function runExport(kind: 'foundy' | 'json' | 'markdown' | 'csv' | '
           toast.info('Nothing to export', 'Open the Canvas view with at least one item.');
           return;
         }
-        downloadDataUrl(url, projectFilename(selectionOnly ? `${name}-selection` : name, `.${kind}`));
+        downloadDataUrl(
+          url,
+          projectFilename(selectionOnly ? `${name}-selection` : name, `.${kind}`),
+        );
         break;
       }
     }
@@ -89,7 +109,11 @@ export function ExportMenu() {
           SVG image
         </MenuItem>
         {hasSelection && (
-          <MenuItem icon={<FileImage />} disabled={!onCanvas} onSelect={() => void runExport('png', true)}>
+          <MenuItem
+            icon={<FileImage />}
+            disabled={!onCanvas}
+            onSelect={() => void runExport('png', true)}
+          >
             Selected items as PNG
           </MenuItem>
         )}

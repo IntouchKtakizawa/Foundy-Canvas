@@ -30,7 +30,12 @@ function greeting(): string {
   return 'Good evening';
 }
 
-const FEATURED_TEMPLATES = ['product-roadmap', 'igcse-revision', 'game-dev-roadmap', 'weekly-planning'];
+const FEATURED_TEMPLATES = [
+  'product-roadmap',
+  'igcse-revision',
+  'game-dev-roadmap',
+  'weekly-planning',
+];
 
 export function Dashboard() {
   const navigate = useNavigate();
@@ -56,7 +61,12 @@ export function Dashboard() {
   const deadlines = useMemo(
     () =>
       tasks
-        .filter(({ task }) => task.task.status !== 'completed' && task.task.dueDate && daysBetween(today, task.task.dueDate) <= 14)
+        .filter(
+          ({ task }) =>
+            task.task.status !== 'completed' &&
+            task.task.dueDate &&
+            daysBetween(today, task.task.dueDate) <= 14,
+        )
         .sort((a, b) => a.task.task.dueDate!.localeCompare(b.task.task.dueDate!))
         .slice(0, 8),
     [tasks, today],
@@ -108,12 +118,22 @@ export function Dashboard() {
           <div className="rounded-xl border border-line bg-elevated p-6 md:p-8">
             <h2 className="text-base font-semibold text-fg">Start your first workspace</h2>
             <p className="mt-1 max-w-prose text-sm text-muted">
-              Brainstorm on an infinite canvas, branch ideas into a mind map, then turn them into tasks you can track
-              on a board or list — all in one place.
+              Brainstorm on an infinite canvas, branch ideas into a mind map, then turn them into
+              tasks you can track on a board or list — all in one place.
             </p>
             <div className="mt-5 grid gap-3 sm:grid-cols-3">
-              <StartCard icon={<Plus size={18} />} title="Blank project" text="An empty canvas." onClick={() => void newBlank()} />
-              <StartCard icon={<LayoutTemplate size={18} />} title="Use a template" text="Roadmaps, revision, stories…" onClick={() => navigate('/templates')} />
+              <StartCard
+                icon={<Plus size={18} />}
+                title="Blank project"
+                text="An empty canvas."
+                onClick={() => void newBlank()}
+              />
+              <StartCard
+                icon={<LayoutTemplate size={18} />}
+                title="Use a template"
+                text="Roadmaps, revision, stories…"
+                onClick={() => navigate('/templates')}
+              />
               <StartCard
                 icon={<Sparkles size={18} />}
                 title="Open a sample"
@@ -139,7 +159,12 @@ export function Dashboard() {
           <Section title="Continue where you left off">
             <CardGrid>
               {recent.map((p) => (
-                <ProjectCard key={p.id} project={p} summary={summaries.get(p.id)} folders={folders} />
+                <ProjectCard
+                  key={p.id}
+                  project={p}
+                  summary={summaries.get(p.id)}
+                  folders={folders}
+                />
               ))}
             </CardGrid>
           </Section>
@@ -151,7 +176,12 @@ export function Dashboard() {
               <Section title="Favorites" link={{ to: '/favorites', label: 'View all' }}>
                 <CardGrid narrow>
                   {favorites.slice(0, 4).map((p) => (
-                    <ProjectCard key={p.id} project={p} summary={summaries.get(p.id)} folders={folders} />
+                    <ProjectCard
+                      key={p.id}
+                      project={p}
+                      summary={summaries.get(p.id)}
+                      folders={folders}
+                    />
                   ))}
                 </CardGrid>
               </Section>
@@ -160,7 +190,12 @@ export function Dashboard() {
               {modified.length ? (
                 <CardGrid narrow>
                   {modified.map((p) => (
-                    <ProjectCard key={p.id} project={p} summary={summaries.get(p.id)} folders={folders} />
+                    <ProjectCard
+                      key={p.id}
+                      project={p}
+                      summary={summaries.get(p.id)}
+                      folders={folders}
+                    />
                   ))}
                 </CardGrid>
               ) : (
@@ -175,7 +210,9 @@ export function Dashboard() {
                 <div className="rounded-lg border border-dashed border-line px-4 py-6 text-center">
                   <CalendarClock size={20} className="mx-auto mb-2 text-subtle" aria-hidden />
                   <p className="text-sm text-muted">Nothing due in the next two weeks.</p>
-                  <p className="mt-1 text-xs text-subtle">Give tasks a due date to see them here.</p>
+                  <p className="mt-1 text-xs text-subtle">
+                    Give tasks a due date to see them here.
+                  </p>
                 </div>
               ) : (
                 <ul className="divide-y divide-line overflow-hidden rounded-lg border border-line bg-elevated">
@@ -188,18 +225,34 @@ export function Dashboard() {
                           className="flex items-start gap-3 px-3 py-2.5 transition-colors hover:bg-hover"
                         >
                           {overdue ? (
-                            <AlertCircle size={15} className="mt-0.5 shrink-0 text-danger" aria-label="Overdue" />
+                            <AlertCircle
+                              size={15}
+                              className="mt-0.5 shrink-0 text-danger"
+                              aria-label="Overdue"
+                            />
                           ) : (
-                            <CalendarClock size={15} className="mt-0.5 shrink-0 text-muted" aria-hidden />
+                            <CalendarClock
+                              size={15}
+                              className="mt-0.5 shrink-0 text-muted"
+                              aria-hidden
+                            />
                           )}
                           <div className="min-w-0 flex-1">
-                            <p className="truncate text-sm text-fg">{task.title || 'Untitled task'}</p>
+                            <p className="truncate text-sm text-fg">
+                              {task.title || 'Untitled task'}
+                            </p>
                             <p className="truncate text-xs text-muted">
                               {project.name}
-                              {task.task.priority !== 'none' && ` · ${PRIORITY_LABELS[task.task.priority]}`}
+                              {task.task.priority !== 'none' &&
+                                ` · ${PRIORITY_LABELS[task.task.priority]}`}
                             </p>
                           </div>
-                          <span className={cn('shrink-0 text-xs', overdue ? 'font-medium text-danger' : 'text-muted')}>
+                          <span
+                            className={cn(
+                              'shrink-0 text-xs',
+                              overdue ? 'font-medium text-danger' : 'text-muted',
+                            )}
+                          >
                             {describeDue(task.task.dueDate!, today)}
                           </span>
                         </Link>
@@ -227,7 +280,10 @@ export function Dashboard() {
                           <p className="truncate text-sm font-medium text-fg">{tpl.name}</p>
                           <p className="truncate text-xs text-muted">{tpl.description}</p>
                         </div>
-                        <ArrowRight size={15} className="shrink-0 text-subtle transition-transform group-hover:translate-x-0.5" />
+                        <ArrowRight
+                          size={15}
+                          className="shrink-0 text-subtle transition-transform group-hover:translate-x-0.5"
+                        />
                       </button>
                     </li>
                   );
@@ -242,7 +298,15 @@ export function Dashboard() {
   );
 }
 
-function Section({ title, link, children }: { title: string; link?: { to: string; label: string }; children: React.ReactNode }) {
+function Section({
+  title,
+  link,
+  children,
+}: {
+  title: string;
+  link?: { to: string; label: string };
+  children: React.ReactNode;
+}) {
   return (
     <section>
       <div className="mb-3 flex items-baseline justify-between">
@@ -260,13 +324,30 @@ function Section({ title, link, children }: { title: string; link?: { to: string
 
 function CardGrid({ children, narrow }: { children: React.ReactNode; narrow?: boolean }) {
   return (
-    <div className={cn('grid gap-3', narrow ? 'grid-cols-[repeat(auto-fill,minmax(220px,1fr))]' : 'grid-cols-[repeat(auto-fill,minmax(240px,1fr))]')}>
+    <div
+      className={cn(
+        'grid gap-3',
+        narrow
+          ? 'grid-cols-[repeat(auto-fill,minmax(220px,1fr))]'
+          : 'grid-cols-[repeat(auto-fill,minmax(240px,1fr))]',
+      )}
+    >
       {children}
     </div>
   );
 }
 
-function StartCard({ icon, title, text, onClick }: { icon: React.ReactNode; title: string; text: string; onClick: () => void }) {
+function StartCard({
+  icon,
+  title,
+  text,
+  onClick,
+}: {
+  icon: React.ReactNode;
+  title: string;
+  text: string;
+  onClick: () => void;
+}) {
   return (
     <button
       onClick={onClick}
@@ -284,11 +365,13 @@ function StorageNote() {
     <p className="mt-8 flex items-start gap-2 text-xs text-subtle">
       <HardDrive size={14} className="mt-px shrink-0" aria-hidden />
       <span>
-        Your projects are stored only in this browser — no account, no cloud. Clearing site data removes them, so export
-        a backup from <Link to="/settings" className="underline hover:text-fg">Settings → Data</Link> regularly.
+        Your projects are stored only in this browser — no account, no cloud. Clearing site data
+        removes them, so export a backup from{' '}
+        <Link to="/settings" className="underline hover:text-fg">
+          Settings → Data
+        </Link>{' '}
+        regularly.
       </span>
     </p>
   );
 }
-
-

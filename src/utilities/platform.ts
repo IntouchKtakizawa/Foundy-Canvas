@@ -1,5 +1,6 @@
 export const isMac =
-  typeof navigator !== 'undefined' && /Mac|iPhone|iPad|iPod/i.test(navigator.platform || navigator.userAgent);
+  typeof navigator !== 'undefined' &&
+  /Mac|iPhone|iPad|iPod/i.test(navigator.platform || navigator.userAgent);
 
 /** Display label for the primary modifier key. */
 export const MOD = isMac ? '⌘' : 'Ctrl';

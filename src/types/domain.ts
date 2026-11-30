@@ -13,7 +13,14 @@ export type ISODay = string; // calendar day, e.g. 2026-11-30
 export const NODE_KINDS = ['idea', 'task', 'sticky', 'text'] as const;
 export type NodeKind = (typeof NODE_KINDS)[number];
 
-export const TASK_STATUSES = ['backlog', 'todo', 'in_progress', 'in_review', 'completed', 'blocked'] as const;
+export const TASK_STATUSES = [
+  'backlog',
+  'todo',
+  'in_progress',
+  'in_review',
+  'completed',
+  'blocked',
+] as const;
 export type TaskStatus = (typeof TASK_STATUSES)[number];
 
 export const TASK_PRIORITIES = ['none', 'low', 'medium', 'high', 'urgent'] as const;

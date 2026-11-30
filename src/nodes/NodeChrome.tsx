@@ -44,7 +44,11 @@ export function CollapseToggle({
   return (
     <button
       type="button"
-      aria-label={collapsed ? `Expand ${childCount} hidden branch${childCount === 1 ? '' : 'es'}` : 'Collapse branch'}
+      aria-label={
+        collapsed
+          ? `Expand ${childCount} hidden branch${childCount === 1 ? '' : 'es'}`
+          : 'Collapse branch'
+      }
       aria-expanded={!collapsed}
       onClick={(e) => {
         e.stopPropagation();
@@ -53,8 +57,12 @@ export function CollapseToggle({
       onDoubleClick={(e) => e.stopPropagation()}
       className={cn(
         'fc-node-affordance nodrag absolute z-10 flex h-[18px] min-w-[18px] items-center justify-center rounded-full border border-line-strong bg-elevated px-1 text-2xs font-semibold text-muted shadow-sm transition-opacity hover:border-accent hover:text-fg',
-        vertical ? 'left-1/2 top-full mt-1.5 -translate-x-1/2' : 'left-full top-1/2 ml-1.5 -translate-y-1/2',
-        collapsed ? 'opacity-100' : 'opacity-0 group-hover:opacity-100 group-[.selected]:opacity-100',
+        vertical
+          ? 'left-1/2 top-full mt-1.5 -translate-x-1/2'
+          : 'left-full top-1/2 ml-1.5 -translate-y-1/2',
+        collapsed
+          ? 'opacity-100'
+          : 'opacity-0 group-hover:opacity-100 group-[.selected]:opacity-100',
       )}
     >
       {collapsed ? childCount : <Minus size={10} />}

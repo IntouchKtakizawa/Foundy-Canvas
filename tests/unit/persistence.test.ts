@@ -4,8 +4,19 @@ import { allDocuments, deleteProject, loadDocument, saveDocument } from '@/stora
 import { autosaver } from '@/storage/autosave';
 import { useDocument } from '@/stores/documentStore';
 import { createEdge, createNode, createProject } from '@/domain/factories';
-import { asNewWorkspace, parseImport, serializeBackup, serializeDocument, ImportError } from '@/services/projectFile';
-import { documentToMarkdown, markdownToDocument, tasksToCsv, csvCell } from '@/services/textFormats';
+import {
+  asNewWorkspace,
+  parseImport,
+  serializeBackup,
+  serializeDocument,
+  ImportError,
+} from '@/services/projectFile';
+import {
+  documentToMarkdown,
+  markdownToDocument,
+  tasksToCsv,
+  csvCell,
+} from '@/services/textFormats';
 
 let dbCounter = 0;
 beforeEach(() => {
@@ -76,9 +87,11 @@ describe('project files', () => {
   it('rejects malformed and future-version files with clear errors', () => {
     expect(() => parseImport('not json')).toThrow(ImportError);
     expect(() => parseImport('{"hello":1}')).toThrow(/not a FoundyCanvas/);
-    expect(() => parseImport(JSON.stringify({ format: 'foundycanvas', schemaVersion: 99, project: {}, nodes: [] }))).toThrow(
-      /newer version/,
-    );
+    expect(() =>
+      parseImport(
+        JSON.stringify({ format: 'foundycanvas', schemaVersion: 99, project: {}, nodes: [] }),
+      ),
+    ).toThrow(/newer version/);
   });
 
   it('drops invalid records with warnings instead of failing the whole import', () => {
@@ -96,7 +109,10 @@ describe('project files', () => {
   });
 
   it('round-trips a full backup', () => {
-    const text = serializeBackup([sampleDoc(), sampleDoc()], [{ id: 'f', name: 'School', collapsed: false, createdAt: '' }]);
+    const text = serializeBackup(
+      [sampleDoc(), sampleDoc()],
+      [{ id: 'f', name: 'School', collapsed: false, createdAt: '' }],
+    );
     const parsed = parseImport(text);
     expect(parsed.kind).toBe('backup');
     if (parsed.kind === 'backup') {
@@ -113,7 +129,9 @@ describe('text formats', () => {
     expect(md).toContain('- Launch');
     expect(md).toContain('  - [ ] Write copy');
 
-    const doc = markdownToDocument('# Trip\n- Book flights\n  - [x] Compare prices\n- Pack\n## Budget\n- Food');
+    const doc = markdownToDocument(
+      '# Trip\n- Book flights\n  - [x] Compare prices\n- Pack\n## Budget\n- Food',
+    );
     expect(doc.project.name).toBe('Trip');
     const byTitle = Object.fromEntries(doc.nodes.map((n) => [n.title, n]));
     expect(byTitle['Compare prices']!.task?.status).toBe('completed');

@@ -16,7 +16,14 @@ import {
 import { CalendarDays, Check, Link2, ListChecks, Plus } from 'lucide-react';
 import type { ID, TaskStatus } from '@/types/domain';
 import { TASK_STATUSES } from '@/types/domain';
-import { STATUS_LABELS, filterTasks, isOverdue, sortTasks, taskProgress, type TaskNode } from '@/domain/tasks';
+import {
+  STATUS_LABELS,
+  filterTasks,
+  isOverdue,
+  sortTasks,
+  taskProgress,
+  type TaskNode,
+} from '@/domain/tasks';
 import { describeDue, formatDay } from '@/domain/time';
 import { prerequisitesMap, unresolvedPrerequisites } from '@/domain/dependencies';
 import { useDocument } from '@/stores/documentStore';
@@ -43,9 +50,15 @@ export default function KanbanView() {
   const locked = useUI((s) => s.canvasLocked);
   const [activeId, setActiveId] = useState<ID | null>(null);
 
-  const visible = useMemo(() => sortTasks(filterTasks(all, prefs), prefs.sort, prefs.sortDir), [all, prefs]);
+  const visible = useMemo(
+    () => sortTasks(filterTasks(all, prefs), prefs.sort, prefs.sortDir),
+    [all, prefs],
+  );
   const columns = useMemo(() => {
-    const map = Object.fromEntries(TASK_STATUSES.map((s) => [s, [] as TaskNode[]])) as Record<TaskStatus, TaskNode[]>;
+    const map = Object.fromEntries(TASK_STATUSES.map((s) => [s, [] as TaskNode[]])) as Record<
+      TaskStatus,
+      TaskNode[]
+    >;
     for (const t of visible) map[t.task.status].push(t);
     return map;
   }, [visible]);
@@ -79,7 +92,9 @@ export default function KanbanView() {
       const list = columns[status].filter((t) => t.id !== id);
       const idx = list.findIndex((t) => t.id === target.id);
       const prev = list[idx - 1];
-      order = prev ? (prev.task.boardOrder + target.task.boardOrder) / 2 : target.task.boardOrder - 1;
+      order = prev
+        ? (prev.task.boardOrder + target.task.boardOrder) / 2
+        : target.task.boardOrder - 1;
     }
     if (prefs.sort !== 'manual') order = undefined;
     if (status === task.task.status && order === undefined) return;
@@ -113,10 +128,20 @@ export default function KanbanView() {
         sensors={sensors}
         collisionDetection={closestCorners}
         // A narrow edge zone: the default (20% of the board) scrolls away from the column you're aiming at.
-        autoScroll={{ threshold: { x: 0.06, y: 0.1 }, acceleration: 6 }} onDragStart={onDragStart} onDragEnd={onDragEnd} onDragCancel={() => setActiveId(null)}>
+        autoScroll={{ threshold: { x: 0.06, y: 0.1 }, acceleration: 6 }}
+        onDragStart={onDragStart}
+        onDragEnd={onDragEnd}
+        onDragCancel={() => setActiveId(null)}
+      >
         <div className="scrollbar-thin flex min-h-0 flex-1 snap-x gap-3 overflow-x-auto p-3 md:p-4">
           {TASK_STATUSES.filter((s) => prefs.showCompleted || s !== 'completed').map((status) => (
-            <Column key={status} status={status} tasks={columns[status]} locked={locked} prereqs={prereqs} />
+            <Column
+              key={status}
+              status={status}
+              tasks={columns[status]}
+              locked={locked}
+              prereqs={prereqs}
+            />
           ))}
         </div>
         <DragOverlay dropAnimation={{ duration: 150, easing: 'ease-out' }}>
@@ -127,7 +152,17 @@ export default function KanbanView() {
   );
 }
 
-function Column({ status, tasks, locked, prereqs }: { status: TaskStatus; tasks: TaskNode[]; locked: boolean; prereqs: Map<ID, ID[]> }) {
+function Column({
+  status,
+  tasks,
+  locked,
+  prereqs,
+}: {
+  status: TaskStatus;
+  tasks: TaskNode[];
+  locked: boolean;
+  prereqs: Map<ID, ID[]>;
+}) {
   const { setNodeRef, isOver } = useDroppable({ id: `col:${status}`, disabled: locked });
   const nodes = useDocument((s) => s.nodes);
   const Icon = STATUS_ICON[status];
@@ -143,12 +178,18 @@ function Column({ status, tasks, locked, prereqs }: { status: TaskStatus; tasks:
       <header className="flex items-center gap-2 px-3 py-2.5">
         <Icon size={15} className={STATUS_TONE[status]} aria-hidden />
         <h2 className="text-sm font-semibold text-fg">{STATUS_LABELS[status]}</h2>
-        <span className="rounded-full bg-hover px-1.5 text-2xs font-medium text-muted">{tasks.length}</span>
+        <span className="rounded-full bg-hover px-1.5 text-2xs font-medium text-muted">
+          {tasks.length}
+        </span>
       </header>
       <ul className="scrollbar-thin flex min-h-[60px] flex-1 flex-col gap-2 overflow-y-auto px-2 pb-2">
         {tasks.map((t) => (
           <li key={t.id}>
-            <DraggableCard task={t} locked={locked} blockedBy={unresolvedPrerequisites(t.id, prereqs, nodes).length} />
+            <DraggableCard
+              task={t}
+              locked={locked}
+              blockedBy={unresolvedPrerequisites(t.id, prereqs, nodes).length}
+            />
           </li>
         ))}
       </ul>
@@ -161,8 +202,19 @@ function Column({ status, tasks, locked, prereqs }: { status: TaskStatus; tasks:
   );
 }
 
-function DraggableCard({ task, locked, blockedBy }: { task: TaskNode; locked: boolean; blockedBy: number }) {
-  const { attributes, listeners, setNodeRef, isDragging } = useDraggable({ id: task.id, disabled: locked });
+function DraggableCard({
+  task,
+  locked,
+  blockedBy,
+}: {
+  task: TaskNode;
+  locked: boolean;
+  blockedBy: number;
+}) {
+  const { attributes, listeners, setNodeRef, isDragging } = useDraggable({
+    id: task.id,
+    disabled: locked,
+  });
   const { setNodeRef: setDropRef } = useDroppable({ id: task.id, disabled: locked });
   return (
     <div
@@ -180,7 +232,15 @@ function DraggableCard({ task, locked, blockedBy }: { task: TaskNode; locked: bo
   );
 }
 
-const Card = memo(function Card({ task, blockedBy, overlay }: { task: TaskNode; blockedBy: number; overlay?: boolean }) {
+const Card = memo(function Card({
+  task,
+  blockedBy,
+  overlay,
+}: {
+  task: TaskNode;
+  blockedBy: number;
+  overlay?: boolean;
+}) {
   const selected = useDocument((s) => s.selection.nodes.includes(task.id));
   const setSelection = useDocument((s) => s.setSelection);
   const toggle = useDocument((s) => s.toggleTaskComplete);
@@ -209,7 +269,9 @@ const Card = memo(function Card({ task, blockedBy, overlay }: { task: TaskNode; 
           type="button"
           role="checkbox"
           aria-checked={done}
-          aria-label={done ? `Mark “${task.title}” not completed` : `Mark “${task.title}” completed`}
+          aria-label={
+            done ? `Mark “${task.title}” not completed` : `Mark “${task.title}” completed`
+          }
           onPointerDown={(e) => e.stopPropagation()}
           onKeyDown={(e) => e.stopPropagation()}
           onClick={(e) => {
@@ -218,19 +280,32 @@ const Card = memo(function Card({ task, blockedBy, overlay }: { task: TaskNode; 
           }}
           className={cn(
             'mt-0.5 flex h-4 w-4 shrink-0 items-center justify-center rounded border',
-            done ? 'border-success bg-success text-white' : 'border-line-strong hover:border-accent',
+            done
+              ? 'border-success bg-success text-white'
+              : 'border-line-strong hover:border-accent',
           )}
         >
           {done && <Check size={11} strokeWidth={3} />}
         </button>
-        <p className={cn('min-w-0 flex-1 break-words text-sm font-medium', done && 'text-muted line-through')}>
+        <p
+          className={cn(
+            'min-w-0 flex-1 break-words text-sm font-medium',
+            done && 'text-muted line-through',
+          )}
+        >
           {task.title || 'Untitled task'}
         </p>
       </div>
       <div className="mt-2 flex flex-wrap items-center gap-x-2.5 gap-y-1 pl-6">
         <PriorityBadge priority={t.priority} />
         {t.dueDate && (
-          <span className={cn('inline-flex items-center gap-1 text-2xs', overdue ? 'font-semibold text-danger' : 'text-muted')} title={formatDay(t.dueDate, dateFormat)}>
+          <span
+            className={cn(
+              'inline-flex items-center gap-1 text-2xs',
+              overdue ? 'font-semibold text-danger' : 'text-muted',
+            )}
+            title={formatDay(t.dueDate, dateFormat)}
+          >
             <CalendarDays size={12} aria-hidden />
             {overdue ? `Overdue · ${formatDay(t.dueDate, dateFormat)}` : describeDue(t.dueDate)}
           </span>

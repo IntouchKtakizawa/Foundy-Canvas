@@ -8,7 +8,15 @@ import { estimatedSize } from '@/domain/factories';
 export interface ProjectSummary {
   stats: ProjectStats;
   nodeCount: number;
-  thumbnail: Array<{ x: number; y: number; w: number; h: number; kind: CanvasNode['kind']; color: string; done: boolean }>;
+  thumbnail: Array<{
+    x: number;
+    y: number;
+    w: number;
+    h: number;
+    kind: CanvasNode['kind'];
+    color: string;
+    done: boolean;
+  }>;
 }
 
 export interface LibraryData {

@@ -6,7 +6,8 @@ type Variant = 'primary' | 'secondary' | 'ghost' | 'danger' | 'outline';
 type Size = 'sm' | 'md';
 
 const VARIANTS: Record<Variant, string> = {
-  primary: 'bg-accent-fill text-accent-on hover:bg-accent-fill/90 active:bg-accent-fill/80 shadow-sm',
+  primary:
+    'bg-accent-fill text-accent-on hover:bg-accent-fill/90 active:bg-accent-fill/80 shadow-sm',
   secondary: 'bg-surface text-fg border border-line hover:bg-hover',
   outline: 'border border-line text-fg hover:bg-hover',
   ghost: 'text-muted hover:bg-hover hover:text-fg',
@@ -58,7 +59,17 @@ const ICON_SIZES = { sm: 'h-7 w-7', md: 'h-8 w-8', lg: 'h-9 w-9' };
 
 /** Square icon-only button. Always has an accessible label and a tooltip. */
 export const IconButton = forwardRef<HTMLButtonElement, IconButtonProps>(function IconButton(
-  { label, shortcut, active, size = 'md', className, children, tooltipSide = 'bottom', type = 'button', ...rest },
+  {
+    label,
+    shortcut,
+    active,
+    size = 'md',
+    className,
+    children,
+    tooltipSide = 'bottom',
+    type = 'button',
+    ...rest
+  },
   ref,
 ) {
   return (

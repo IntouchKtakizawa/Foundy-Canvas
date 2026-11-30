@@ -53,20 +53,38 @@ export const PRIORITY_TONE: Record<TaskPriority, string> = {
 export function StatusBadge({ status, compact }: { status: TaskStatus; compact?: boolean }) {
   const Icon = STATUS_ICON[status];
   return (
-    <span className={cn('inline-flex items-center gap-1 text-2xs font-medium', STATUS_TONE[status])}>
+    <span
+      className={cn('inline-flex items-center gap-1 text-2xs font-medium', STATUS_TONE[status])}
+    >
       <Icon size={12} aria-hidden />
       {compact ? <span className="sr-only">{STATUS_LABELS[status]}</span> : STATUS_LABELS[status]}
     </span>
   );
 }
 
-export function PriorityBadge({ priority, compact }: { priority: TaskPriority; compact?: boolean }) {
+export function PriorityBadge({
+  priority,
+  compact,
+}: {
+  priority: TaskPriority;
+  compact?: boolean;
+}) {
   if (priority === 'none') return null;
   const Icon = PRIORITY_ICON[priority];
   return (
-    <span className={cn('inline-flex items-center gap-0.5 text-2xs font-medium', PRIORITY_TONE[priority])} title={PRIORITY_LABELS[priority]}>
+    <span
+      className={cn(
+        'inline-flex items-center gap-0.5 text-2xs font-medium',
+        PRIORITY_TONE[priority],
+      )}
+      title={PRIORITY_LABELS[priority]}
+    >
       <Icon size={12} aria-hidden />
-      {compact ? <span className="sr-only">{PRIORITY_LABELS[priority]} priority</span> : PRIORITY_LABELS[priority]}
+      {compact ? (
+        <span className="sr-only">{PRIORITY_LABELS[priority]} priority</span>
+      ) : (
+        PRIORITY_LABELS[priority]
+      )}
     </span>
   );
 }

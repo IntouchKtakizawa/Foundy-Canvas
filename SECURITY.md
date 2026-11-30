@@ -6,7 +6,7 @@ FoundyCanvas is pre-1.0. Security fixes are made on the latest release on the `m
 
 ## Reporting a vulnerability
 
-Please **do not** open a public issue for security problems. Use GitHub's *Report a vulnerability* (private security advisory) on the repository instead. Include steps to reproduce and the impact you observed. We aim to acknowledge reports within 7 days.
+Please **do not** open a public issue for security problems. Use GitHub's _Report a vulnerability_ (private security advisory) on the repository instead. Include steps to reproduce and the impact you observed. We aim to acknowledge reports within 7 days.
 
 ## Security model
 

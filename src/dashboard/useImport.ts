@@ -3,7 +3,8 @@ import { importFromFile } from '@/services/library';
 import { pickFile } from '@/utilities/download';
 import { toast } from '@/components/ui/Toast';
 
-export const IMPORT_ACCEPT = '.foundycanvas,.json,.md,.markdown,.txt,application/json,text/markdown';
+export const IMPORT_ACCEPT =
+  '.foundycanvas,.json,.md,.markdown,.txt,application/json,text/markdown';
 
 /** Shared "Import…" action: validates the file, creates new workspaces, reports warnings honestly. */
 export function useImport() {
@@ -19,7 +20,11 @@ export function useImport() {
           warnings.slice(0, 3).join(' ') + (warnings.length > 3 ? ' …' : ''),
         );
       } else {
-        toast.success(projects.length === 1 ? `Imported “${projects[0]!.name}”` : `Imported ${projects.length} projects`);
+        toast.success(
+          projects.length === 1
+            ? `Imported “${projects[0]!.name}”`
+            : `Imported ${projects.length} projects`,
+        );
       }
       if (projects.length === 1) navigate(`/p/${projects[0]!.id}`);
     } catch (e) {

@@ -1,6 +1,15 @@
 import { useEffect, useState, type ReactNode } from 'react';
 import { Link } from 'react-router';
-import { Database, Download, ExternalLink, FileUp, HardDrive, RotateCcw, ShieldCheck, Trash2 } from 'lucide-react';
+import {
+  Database,
+  Download,
+  ExternalLink,
+  FileUp,
+  HardDrive,
+  RotateCcw,
+  ShieldCheck,
+  Trash2,
+} from 'lucide-react';
 import { PageHeader } from '@/components/layout/PageHeader';
 import { LogoMark } from '@/components/layout/Logo';
 import { Button } from '@/components/ui/Button';
@@ -17,10 +26,21 @@ import {
 } from '@/stores/preferencesStore';
 import { useDocument } from '@/stores/documentStore';
 import { autosaver } from '@/storage/autosave';
-import { clearAllData, requestPersistentStorage, storageInfo, type StorageInfo } from '@/storage/repository';
+import {
+  clearAllData,
+  requestPersistentStorage,
+  storageInfo,
+  type StorageInfo,
+} from '@/storage/repository';
 import { exportBackup } from '@/services/library';
 import { useImport } from '@/dashboard/useImport';
-import { TASK_PRIORITIES, TASK_STATUSES, type EdgeShape, type TaskPriority, type TaskStatus } from '@/types/domain';
+import {
+  TASK_PRIORITIES,
+  TASK_STATUSES,
+  type EdgeShape,
+  type TaskPriority,
+  type TaskStatus,
+} from '@/types/domain';
 import { PRIORITY_LABELS, STATUS_LABELS } from '@/domain/tasks';
 import { formatDay, todayISODay, type DateFormat } from '@/domain/time';
 import { formatBytes } from '@/utilities/download';
@@ -60,14 +80,23 @@ export default function SettingsPage() {
     <div className="flex h-full flex-col overflow-y-auto">
       <PageHeader title="Settings" subtitle="Preferences are stored in this browser." />
       <div className="mx-auto flex w-full max-w-5xl gap-10 px-4 py-6 md:px-6">
-        <nav aria-label="Settings sections" className="sticky top-6 hidden h-fit w-40 shrink-0 md:block">
+        <nav
+          aria-label="Settings sections"
+          className="sticky top-6 hidden h-fit w-40 shrink-0 md:block"
+        >
           <ul className="space-y-0.5">
             {SECTIONS.map((s) => (
               <li key={s.id}>
-                <a href={`#${s.id}`} onClick={(e) => {
-                  e.preventDefault();
-                  document.getElementById(s.id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-                }} className="block rounded-md px-2 py-1.5 text-sm text-muted hover:bg-hover hover:text-fg">
+                <a
+                  href={`#${s.id}`}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    document
+                      .getElementById(s.id)
+                      ?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                  }}
+                  className="block rounded-md px-2 py-1.5 text-sm text-muted hover:bg-hover hover:text-fg"
+                >
                   {s.label}
                 </a>
               </li>
@@ -99,7 +128,10 @@ export default function SettingsPage() {
                     aria-label={a.label}
                     title={a.label}
                     onClick={() => set('accent', a.value)}
-                    className={cn('h-7 w-7 rounded-full border-2 transition-transform hover:scale-110', prefs.accent === a.value ? 'border-fg' : 'border-transparent')}
+                    className={cn(
+                      'h-7 w-7 rounded-full border-2 transition-transform hover:scale-110',
+                      prefs.accent === a.value ? 'border-fg' : 'border-transparent',
+                    )}
                     style={{ background: a.swatch }}
                   />
                 ))}
@@ -116,7 +148,10 @@ export default function SettingsPage() {
                 ]}
               />
             </Row>
-            <Row label="Motion" hint="“System” follows your operating system’s reduced-motion setting.">
+            <Row
+              label="Motion"
+              hint="“System” follows your operating system’s reduced-motion setting."
+            >
               <Segmented<MotionPreference>
                 label="Motion"
                 value={prefs.motion}
@@ -178,7 +213,10 @@ export default function SettingsPage() {
                 ]}
               />
             </Row>
-            <Row label="Mind-map direction" hint="Where new child ideas appear and the default for auto layout.">
+            <Row
+              label="Mind-map direction"
+              hint="Where new child ideas appear and the default for auto layout."
+            >
               <Segmented<'horizontal' | 'vertical'>
                 label="Mind-map direction"
                 value={prefs.defaultLayout}
@@ -189,14 +227,26 @@ export default function SettingsPage() {
                 ]}
               />
             </Row>
-            <Switch checked={prefs.snapToGrid} onChange={(v) => set('snapToGrid', v)} label="Snap to grid" description="Align items to the grid while dragging." />
-            <Switch checked={prefs.showMinimap} onChange={(v) => set('showMinimap', v)} label="Show minimap by default" />
+            <Switch
+              checked={prefs.snapToGrid}
+              onChange={(v) => set('snapToGrid', v)}
+              label="Snap to grid"
+              description="Align items to the grid while dragging."
+            />
+            <Switch
+              checked={prefs.showMinimap}
+              onChange={(v) => set('showMinimap', v)}
+              label="Show minimap by default"
+            />
           </Group>
 
           <Group id="planner" title="Planner">
             <div className="grid gap-4 sm:grid-cols-2">
               <Field label="Default status for new tasks">
-                <Select value={prefs.defaultTaskStatus} onChange={(e) => set('defaultTaskStatus', e.target.value as TaskStatus)}>
+                <Select
+                  value={prefs.defaultTaskStatus}
+                  onChange={(e) => set('defaultTaskStatus', e.target.value as TaskStatus)}
+                >
                   {TASK_STATUSES.filter((s) => s !== 'completed').map((s) => (
                     <option key={s} value={s}>
                       {STATUS_LABELS[s]}
@@ -205,7 +255,10 @@ export default function SettingsPage() {
                 </Select>
               </Field>
               <Field label="Default priority">
-                <Select value={prefs.defaultTaskPriority} onChange={(e) => set('defaultTaskPriority', e.target.value as TaskPriority)}>
+                <Select
+                  value={prefs.defaultTaskPriority}
+                  onChange={(e) => set('defaultTaskPriority', e.target.value as TaskPriority)}
+                >
                   {TASK_PRIORITIES.map((p) => (
                     <option key={p} value={p}>
                       {PRIORITY_LABELS[p]}
@@ -213,8 +266,14 @@ export default function SettingsPage() {
                   ))}
                 </Select>
               </Field>
-              <Field label="Date format" hint={`Today: ${formatDay(todayISODay(), prefs.dateFormat)}`}>
-                <Select value={prefs.dateFormat} onChange={(e) => set('dateFormat', e.target.value as DateFormat)}>
+              <Field
+                label="Date format"
+                hint={`Today: ${formatDay(todayISODay(), prefs.dateFormat)}`}
+              >
+                <Select
+                  value={prefs.dateFormat}
+                  onChange={(e) => set('dateFormat', e.target.value as DateFormat)}
+                >
                   <option value="locale">Browser language</option>
                   <option value="iso">2026-12-31</option>
                   <option value="dmy">31/12/2026</option>
@@ -228,8 +287,9 @@ export default function SettingsPage() {
             <div className="flex gap-3 rounded-lg border border-warning/40 bg-warning/10 p-3 text-sm">
               <HardDrive size={18} className="mt-0.5 shrink-0 text-warning" aria-hidden />
               <p className="text-fg">
-                FoundyCanvas stores everything locally in this browser (IndexedDB). It is <strong>not a cloud backup</strong>: clearing
-                site data, using private browsing or uninstalling the browser can remove your projects. Export a backup regularly.
+                FoundyCanvas stores everything locally in this browser (IndexedDB). It is{' '}
+                <strong>not a cloud backup</strong>: clearing site data, using private browsing or
+                uninstalling the browser can remove your projects. Export a backup regularly.
               </p>
             </div>
             <div className="grid gap-3 sm:grid-cols-3">
@@ -238,7 +298,9 @@ export default function SettingsPage() {
               <Stat
                 label="Storage used"
                 value={info?.usage != null ? formatBytes(info.usage) : '—'}
-                hint={info?.quota ? `of ~${formatBytes(info.quota)} available to this site` : undefined}
+                hint={
+                  info?.quota ? `of ~${formatBytes(info.quota)} available to this site` : undefined
+                }
               />
             </div>
             <div className="flex flex-wrap gap-2">
@@ -262,22 +324,37 @@ export default function SettingsPage() {
                 onClick={async () => {
                   const ok = await requestPersistentStorage();
                   refreshInfo();
-                  if (ok) toast.success('Persistent storage granted', 'The browser will not clear your data automatically under storage pressure.');
-                  else toast.info('Not granted', 'Your browser decided not to grant persistent storage. Keep exporting backups.');
+                  if (ok)
+                    toast.success(
+                      'Persistent storage granted',
+                      'The browser will not clear your data automatically under storage pressure.',
+                    );
+                  else
+                    toast.info(
+                      'Not granted',
+                      'Your browser decided not to grant persistent storage. Keep exporting backups.',
+                    );
                 }}
               >
                 {info?.persisted ? 'Storage is persistent' : 'Ask browser to keep data'}
               </Button>
             </div>
             <p className="text-sm text-muted">
-              Archived projects live in <Link to="/archived" className="underline hover:text-fg">Archived</Link>. Imports always create new projects; nothing
-              existing is overwritten.
+              Archived projects live in{' '}
+              <Link to="/archived" className="underline hover:text-fg">
+                Archived
+              </Link>
+              . Imports always create new projects; nothing existing is overwritten.
             </p>
             <div className="flex flex-wrap gap-2 border-t border-line pt-4">
               <Button icon={<RotateCcw size={15} />} onClick={() => setResetOpen(true)}>
                 Reset preferences
               </Button>
-              <Button variant="danger" icon={<Trash2 size={15} />} onClick={() => setClearOpen(true)}>
+              <Button
+                variant="danger"
+                icon={<Trash2 size={15} />}
+                onClick={() => setClearOpen(true)}
+              >
                 Clear all local data…
               </Button>
             </div>
@@ -298,19 +375,25 @@ export default function SettingsPage() {
               <ExtLink href={REPO_URL}>Source code on GitHub</ExtLink>
               <ExtLink href={`${REPO_URL}/blob/main/CHANGELOG.md`}>Changelog</ExtLink>
               <ExtLink href={`${REPO_URL}/issues/new?labels=bug`}>Report an issue</ExtLink>
-              <ExtLink href={`${REPO_URL}/issues/new?labels=enhancement`}>Suggest a feature</ExtLink>
+              <ExtLink href={`${REPO_URL}/issues/new?labels=enhancement`}>
+                Suggest a feature
+              </ExtLink>
               <ExtLink href={`${REPO_URL}/blob/main/LICENSE`}>License (MIT)</ExtLink>
               <ExtLink href={`${REPO_URL}/blob/main/SECURITY.md`}>Security policy</ExtLink>
             </ul>
             <div className="text-sm text-muted">
               <p className="mb-1 font-medium text-fg">Privacy</p>
-              <p>No account, no analytics, no trackers, no ads. Nothing you create leaves this device unless you export it yourself.</p>
+              <p>
+                No account, no analytics, no trackers, no ads. Nothing you create leaves this device
+                unless you export it yourself.
+              </p>
             </div>
             <div className="text-sm text-muted">
               <p className="mb-1 font-medium text-fg">Built with open source</p>
               <p>
-                React, React Flow (xyflow), Zustand, Dexie.js, Radix UI, dnd-kit, Motion, Lucide icons, Zod, html-to-image, Tailwind CSS,
-                Vite and the Inter typeface. Thank you to their maintainers.
+                React, React Flow (xyflow), Zustand, Dexie.js, Radix UI, dnd-kit, Motion, Lucide
+                icons, Zod, html-to-image, Tailwind CSS, Vite and the Inter typeface. Thank you to
+                their maintainers.
               </p>
             </div>
           </Group>
@@ -358,7 +441,10 @@ export default function SettingsPage() {
 function Group({ id, title, children }: { id: string; title: string; children: ReactNode }) {
   return (
     <section id={id} aria-labelledby={`${id}-title`} className="scroll-mt-6 space-y-4">
-      <h2 id={`${id}-title`} className="flex items-center gap-2 border-b border-line pb-2 text-base font-semibold text-fg">
+      <h2
+        id={`${id}-title`}
+        className="flex items-center gap-2 border-b border-line pb-2 text-base font-semibold text-fg"
+      >
         {id === 'data' && <Database size={16} className="text-muted" aria-hidden />}
         {title}
       </h2>
@@ -392,7 +478,12 @@ function Stat({ label, value, hint }: { label: string; value: string; hint?: str
 function ExtLink({ href, children }: { href: string; children: ReactNode }) {
   return (
     <li>
-      <a href={href} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 text-fg hover:text-accent-text">
+      <a
+        href={href}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="inline-flex items-center gap-1.5 text-fg hover:text-accent-text"
+      >
         {children}
         <ExternalLink size={12} className="text-subtle" aria-hidden />
       </a>

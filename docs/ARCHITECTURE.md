@@ -24,13 +24,13 @@ FoundyCanvas is a static, client-only React application. There is no server; the
 
 ## Layers
 
-| Layer | Location | Rules |
-| --- | --- | --- |
-| **Domain** | `src/domain`, `src/types` | Pure, framework-free functions and types. All business rules (task progress, dependency cycles, tree derivation, layout, fuzzy search) live here and are unit-tested. |
-| **Services** | `src/services`, `src/templates` | File formats (`projectFile.ts`, `textFormats.ts`), project-level operations (`library.ts`), template instantiation. |
-| **State** | `src/stores` | Zustand stores. `documentStore` is the only writer of document content. |
-| **Persistence** | `src/storage` | The only code that touches Dexie. `autosave.ts` bridges the store to the repository. |
-| **Presentation** | everything else | Components read via narrow selectors and call store actions; no business logic in JSX. |
+| Layer            | Location                        | Rules                                                                                                                                                                 |
+| ---------------- | ------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Domain**       | `src/domain`, `src/types`       | Pure, framework-free functions and types. All business rules (task progress, dependency cycles, tree derivation, layout, fuzzy search) live here and are unit-tested. |
+| **Services**     | `src/services`, `src/templates` | File formats (`projectFile.ts`, `textFormats.ts`), project-level operations (`library.ts`), template instantiation.                                                   |
+| **State**        | `src/stores`                    | Zustand stores. `documentStore` is the only writer of document content.                                                                                               |
+| **Persistence**  | `src/storage`                   | The only code that touches Dexie. `autosave.ts` bridges the store to the repository.                                                                                  |
+| **Presentation** | everything else                 | Components read via narrow selectors and call store actions; no business logic in JSX.                                                                                |
 
 ## One document, many views
 
@@ -59,7 +59,7 @@ Continuous interactions push one `checkpoint()` at the start (drag start, resize
 - a record whose identity changed, or which is new → `bulkPut`
 - an id missing from the live map → `bulkDelete`
 
-All of it is written in one Dexie transaction, so a flush either fully succeeds or leaves the previous state intact. If it fails, the baseline isn't advanced and the next flush retries everything. The save indicator shows *Saved / Unsaved / Saving / Not saved — retry*. Flushes also run on `visibilitychange → hidden`, on `pagehide`, before switching projects and before backups or updates.
+All of it is written in one Dexie transaction, so a flush either fully succeeds or leaves the previous state intact. If it fails, the baseline isn't advanced and the next flush retries everything. The save indicator shows _Saved / Unsaved / Saving / Not saved — retry_. Flushes also run on `visibilitychange → hidden`, on `pagehide`, before switching projects and before backups or updates.
 
 Because the diff compares identities, undo, redo, paste, import and template creation persist correctly with no special handling.
 

@@ -98,7 +98,8 @@ export function useCanvasKeyboard(container: RefObject<HTMLElement | null>, enab
       if (locked) return;
 
       if (key === 'Delete' || key === 'Backspace') {
-        if (sel.length || s.selection.edges.length) return run(() => s.deleteElements(sel, s.selection.edges));
+        if (sel.length || s.selection.edges.length)
+          return run(() => s.deleteElements(sel, s.selection.edges));
         return;
       }
       if (mod && key.toLowerCase() === 'd') return run(() => sel.length && s.duplicate(sel));
@@ -110,8 +111,15 @@ export function useCanvasKeyboard(container: RefObject<HTMLElement | null>, enab
       }
       if (mod && e.shiftKey && key.toLowerCase() === 'l') {
         return run(() => {
-          const moved = s.autoLayout(usePreferences.getState().prefs.defaultLayout, sel.length ? sel : undefined);
-          if (!moved) toast.info('Nothing to arrange', 'Auto layout arranges mind-map branches. Press Tab on an idea to add one.');
+          const moved = s.autoLayout(
+            usePreferences.getState().prefs.defaultLayout,
+            sel.length ? sel : undefined,
+          );
+          if (!moved)
+            toast.info(
+              'Nothing to arrange',
+              'Auto layout arranges mind-map branches. Press Tab on an idea to add one.',
+            );
         });
       }
       if (mod || e.altKey) {
@@ -193,11 +201,23 @@ export function useCanvasKeyboard(container: RefObject<HTMLElement | null>, enab
       copySelection(e);
     };
     const onCut = (e: ClipboardEvent) => {
-      if (isEditableTarget(e.target) || dialogOpen() || !focusIsCanvasLike() || useUI.getState().canvasLocked) return;
+      if (
+        isEditableTarget(e.target) ||
+        dialogOpen() ||
+        !focusIsCanvasLike() ||
+        useUI.getState().canvasLocked
+      )
+        return;
       copySelection(e, true);
     };
     const onPaste = (e: ClipboardEvent) => {
-      if (isEditableTarget(e.target) || dialogOpen() || !focusIsCanvasLike() || useUI.getState().canvasLocked) return;
+      if (
+        isEditableTarget(e.target) ||
+        dialogOpen() ||
+        !focusIsCanvasLike() ||
+        useUI.getState().canvasLocked
+      )
+        return;
       if (pasteFromEvent(e)) {
         const first = useDocument.getState().selection.nodes[0];
         if (first) focusNodeElement(first);

@@ -1,4 +1,12 @@
-import { Hand, Lightbulb, MousePointer2, StickyNote, SquareCheckBig, Type, Network } from 'lucide-react';
+import {
+  Hand,
+  Lightbulb,
+  MousePointer2,
+  StickyNote,
+  SquareCheckBig,
+  Type,
+  Network,
+} from 'lucide-react';
 import { IconButton } from '@/components/ui/Button';
 import { Menu, MenuContent, MenuItem, MenuTrigger } from '@/components/ui/Menu';
 import { useUI } from '@/stores/uiStore';
@@ -16,7 +24,11 @@ export function FloatingToolbar() {
 
   const layout = (dir: 'horizontal' | 'vertical' | 'radial') => {
     const moved = autoLayout(dir, selection.length ? selection : undefined);
-    if (!moved) toast.info('Nothing to arrange', 'Auto layout arranges mind-map branches. Select an idea and press Tab to add one.');
+    if (!moved)
+      toast.info(
+        'Nothing to arrange',
+        'Auto layout arranges mind-map branches. Select an idea and press Tab to add one.',
+      );
     else requestAnimationFrame(() => fitView());
   };
 
@@ -27,23 +39,53 @@ export function FloatingToolbar() {
       aria-orientation="horizontal"
       className="pointer-events-auto absolute left-1/2 top-3 z-10 flex -translate-x-1/2 items-center gap-0.5 rounded-xl border border-line bg-elevated/95 p-1 shadow-pop backdrop-blur-sm"
     >
-      <IconButton label="Select" shortcut="V" active={tool === 'select'} onClick={() => setTool('select')}>
+      <IconButton
+        label="Select"
+        shortcut="V"
+        active={tool === 'select'}
+        onClick={() => setTool('select')}
+      >
         <MousePointer2 size={17} />
       </IconButton>
-      <IconButton label="Hand (pan) — or hold Space" shortcut="H" active={tool === 'hand'} onClick={() => setTool('hand')}>
+      <IconButton
+        label="Hand (pan) — or hold Space"
+        shortcut="H"
+        active={tool === 'hand'}
+        onClick={() => setTool('hand')}
+      >
         <Hand size={17} />
       </IconButton>
       <div className="mx-1 h-5 w-px bg-line" aria-hidden />
-      <IconButton label="Add idea" shortcut="I" disabled={locked} onClick={() => addNodeAtCenter('idea')}>
+      <IconButton
+        label="Add idea"
+        shortcut="I"
+        disabled={locked}
+        onClick={() => addNodeAtCenter('idea')}
+      >
         <Lightbulb size={17} />
       </IconButton>
-      <IconButton label="Add task" shortcut="T" disabled={locked} onClick={() => addNodeAtCenter('task')}>
+      <IconButton
+        label="Add task"
+        shortcut="T"
+        disabled={locked}
+        onClick={() => addNodeAtCenter('task')}
+      >
         <SquareCheckBig size={17} />
       </IconButton>
-      <IconButton label="Add sticky note" shortcut="N" disabled={locked} onClick={() => addNodeAtCenter('sticky')}>
+      <IconButton
+        label="Add sticky note"
+        shortcut="N"
+        disabled={locked}
+        onClick={() => addNodeAtCenter('sticky')}
+      >
         <StickyNote size={17} />
       </IconButton>
-      <IconButton label="Add text" shortcut="X" disabled={locked} onClick={() => addNodeAtCenter('text')}>
+      <IconButton
+        label="Add text"
+        shortcut="X"
+        disabled={locked}
+        onClick={() => addNodeAtCenter('text')}
+      >
         <Type size={17} />
       </IconButton>
       <div className="mx-1 h-5 w-px bg-line" aria-hidden />

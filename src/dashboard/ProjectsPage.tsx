@@ -47,10 +47,30 @@ export function ProjectsPage({ filter }: { filter: Filter }) {
   }, [projects, filter, folderId, query, sort]);
 
   const meta = {
-    all: { title: 'All projects', icon: <LayoutGrid />, empty: 'No projects yet', hint: 'Create a project or import a .foundycanvas file.' },
-    favorites: { title: 'Favorites', icon: <Star />, empty: 'No favorites yet', hint: 'Star a project to pin it here.' },
-    archived: { title: 'Archived', icon: <Archive />, empty: 'Nothing archived', hint: 'Archived projects are hidden from Home but kept safely. Restore them any time.' },
-    folder: { title: folder?.name ?? 'Folder', icon: <FolderOpen />, empty: 'This folder is empty', hint: 'Move projects here from their “…” menu.' },
+    all: {
+      title: 'All projects',
+      icon: <LayoutGrid />,
+      empty: 'No projects yet',
+      hint: 'Create a project or import a .foundycanvas file.',
+    },
+    favorites: {
+      title: 'Favorites',
+      icon: <Star />,
+      empty: 'No favorites yet',
+      hint: 'Star a project to pin it here.',
+    },
+    archived: {
+      title: 'Archived',
+      icon: <Archive />,
+      empty: 'Nothing archived',
+      hint: 'Archived projects are hidden from Home but kept safely. Restore them any time.',
+    },
+    folder: {
+      title: folder?.name ?? 'Folder',
+      icon: <FolderOpen />,
+      empty: 'This folder is empty',
+      hint: 'Move projects here from their “…” menu.',
+    },
   }[filter];
 
   return (
@@ -61,14 +81,21 @@ export function ProjectsPage({ filter }: { filter: Filter }) {
         actions={
           filter !== 'archived' && (
             <>
-              <Button variant="secondary" icon={<FileUp size={15} />} onClick={() => void runImport()}>
+              <Button
+                variant="secondary"
+                icon={<FileUp size={15} />}
+                onClick={() => void runImport()}
+              >
                 Import
               </Button>
               <Button
                 variant="primary"
                 icon={<Plus size={16} />}
                 onClick={async () => {
-                  const p = await library.createBlankProject('Untitled project', filter === 'folder' ? folderId ?? null : null);
+                  const p = await library.createBlankProject(
+                    'Untitled project',
+                    filter === 'folder' ? (folderId ?? null) : null,
+                  );
                   navigate(`/p/${p.id}`);
                 }}
               >
@@ -81,7 +108,10 @@ export function ProjectsPage({ filter }: { filter: Filter }) {
       <div className="mx-auto w-full max-w-6xl px-4 py-5 md:px-6">
         <div className="mb-4 flex flex-wrap items-center gap-2">
           <div className="relative min-w-[200px] flex-1 sm:max-w-xs">
-            <Search size={15} className="pointer-events-none absolute left-2.5 top-1/2 -translate-y-1/2 text-subtle" />
+            <Search
+              size={15}
+              className="pointer-events-none absolute left-2.5 top-1/2 -translate-y-1/2 text-subtle"
+            />
             <input
               className="fc-input pl-8"
               placeholder="Filter projects"
@@ -90,7 +120,13 @@ export function ProjectsPage({ filter }: { filter: Filter }) {
               onChange={(e) => setQuery(e.target.value)}
             />
           </div>
-          <Select aria-label="Sort projects" value={sort} onChange={(e) => setSort(e.target.value as Sort)} className="w-44" disabled={!!query}>
+          <Select
+            aria-label="Sort projects"
+            value={sort}
+            onChange={(e) => setSort(e.target.value as Sort)}
+            className="w-44"
+            disabled={!!query}
+          >
             <option value="updated">Last modified</option>
             <option value="opened">Last opened</option>
             <option value="created">Newest first</option>

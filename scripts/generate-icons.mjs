@@ -41,8 +41,14 @@ const browser = await chromium.launch();
 const page = await browser.newPage();
 for (const job of jobs) {
   await page.setViewportSize({ width: job.size, height: job.size });
-  await page.setContent(`<html><body style="margin:0;background:transparent">${job.svg}</body></html>`);
-  await page.screenshot({ path: resolve(outDir, job.file), omitBackground: true, clip: { x: 0, y: 0, width: job.size, height: job.size } });
+  await page.setContent(
+    `<html><body style="margin:0;background:transparent">${job.svg}</body></html>`,
+  );
+  await page.screenshot({
+    path: resolve(outDir, job.file),
+    omitBackground: true,
+    clip: { x: 0, y: 0, width: job.size, height: job.size },
+  });
   console.log('wrote', job.file);
 }
 await browser.close();

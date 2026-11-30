@@ -1,5 +1,12 @@
 import type { CanvasEdge, CanvasNode, CustomTemplate, ID, ProjectDocument } from '@/types/domain';
-import { createEdge, createNode, createProject, defaultTaskFields, estimatedSize, newId } from '@/domain/factories';
+import {
+  createEdge,
+  createNode,
+  createProject,
+  defaultTaskFields,
+  estimatedSize,
+  newId,
+} from '@/domain/factories';
 import { layoutTrees } from '@/domain/layout';
 import { buildForest } from '@/domain/tree';
 import { cloneSubgraph } from '@/domain/subgraph';
@@ -44,7 +51,14 @@ export function instantiateTemplate(template: BuiltInTemplate, name?: string): P
     nodes.push(node);
     if (!byTitle.has(spec.title)) byTitle.set(spec.title, node.id);
     if (parent) {
-      edges.push(createEdge(project.id, parent, node.id, { kind: 'branch', relationship: 'part_of', direction: 'none', ...handles }));
+      edges.push(
+        createEdge(project.id, parent, node.id, {
+          kind: 'branch',
+          relationship: 'part_of',
+          direction: 'none',
+          ...handles,
+        }),
+      );
     }
     (spec.children ?? []).forEach((child, idx) => build(child, node.id, idx));
     return node.id;
@@ -91,17 +105,25 @@ export function instantiateTemplate(template: BuiltInTemplate, name?: string): P
 }
 
 /** Snapshot the current workspace as a reusable custom template (content only, no project settings). */
-export function documentToTemplate(doc: ProjectDocument, name: string, description: string): CustomTemplate {
+export function documentToTemplate(
+  doc: ProjectDocument,
+  name: string,
+  description: string,
+): CustomTemplate {
   const { nodes, edges } = cloneSubgraph(doc.nodes, doc.edges, { projectId: 'template' });
   return { id: newId(), name, description, category: 'custom', nodes, edges, createdAt: nowISO() };
 }
 
-export function instantiateCustomTemplate(template: CustomTemplate, name?: string): ProjectDocument {
+export function instantiateCustomTemplate(
+  template: CustomTemplate,
+  name?: string,
+): ProjectDocument {
   const project = createProject({ name: name ?? template.name, description: template.description });
   const { nodes, edges } = cloneSubgraph(template.nodes, template.edges, { projectId: project.id });
   // Completed work in a template should start fresh.
   for (const n of nodes) {
-    if (n.task && n.task.status === 'completed') n.task = { ...n.task, status: 'todo', completedAt: null };
+    if (n.task && n.task.status === 'completed')
+      n.task = { ...n.task, status: 'todo', completedAt: null };
   }
   return { project, nodes, edges };
 }

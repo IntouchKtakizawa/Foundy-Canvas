@@ -4,7 +4,7 @@ FoundyCanvas helps you go from a loose idea to a plan you can track: **capture �
 
 ## 1. Start a project
 
-On **Home** choose **New → Blank project**, pick a template, or open the **sample project** (labelled *Sample*; delete it any time). Projects save automatically to this browser. The top bar shows *Saved* once your work is on disk.
+On **Home** choose **New → Blank project**, pick a template, or open the **sample project** (labelled _Sample_; delete it any time). Projects save automatically to this browser. The top bar shows _Saved_ once your work is on disk.
 
 ## 2. Brainstorm a mind map
 
@@ -16,7 +16,7 @@ On **Home** choose **New → Blank project**, pick a template, or open the **sam
 
 ## 3. Connect ideas
 
-Hover a node to reveal its four connection points, then drag from one to another node. Select a connection to change its relationship type (*depends on*, *leads to*, *blocks*…), label, line style, arrows, colour or dashing in the details panel. Turn on **Mind-map branch** to make it part of the hierarchy.
+Hover a node to reveal its four connection points, then drag from one to another node. Select a connection to change its relationship type (_depends on_, _leads to_, _blocks_…), label, line style, arrows, colour or dashing in the details panel. Turn on **Mind-map branch** to make it part of the hierarchy.
 
 ## 4. Turn ideas into tasks
 
@@ -25,7 +25,7 @@ Select an idea and choose **Convert to task** in the details panel or the right-
 - **Status**: Backlog, To do, In progress, In review, Completed, Blocked
 - **Priority**, **start date** and **due date** (overdue tasks are marked)
 - **Subtasks** (progress is then calculated automatically) or a manual progress slider
-- **Dependencies**: connect two tasks and set the connection to *Depends on* or *Blocks*. A task waiting on unfinished work shows **"Waiting on N"**. That's calculated for you and separate from the manual *Blocked* status. Circular dependencies are refused.
+- **Dependencies**: connect two tasks and set the connection to _Depends on_ or _Blocks_. A task waiting on unfinished work shows **"Waiting on N"**. That's calculated for you and separate from the manual _Blocked_ status. Circular dependencies are refused.
 
 Converting a task back to an idea keeps its task details, so nothing is lost if you change your mind.
 
@@ -46,9 +46,9 @@ Press **⌘/Ctrl K** to search projects, nodes in every project, templates and c
 
 - **Export** (top bar ⟶ download icon): `.foundycanvas` project file, JSON, Markdown outline, tasks as CSV, PNG or SVG image (whole canvas or selection).
 - **Import** (Home or Settings): `.foundycanvas` / JSON projects, full backups, or Markdown outlines. Imports always create a new project and never overwrite.
-- **Back up everything**: *Settings → Data → Export all projects*. Restore with *Import backup or project*.
+- **Back up everything**: _Settings → Data → Export all projects_. Restore with _Import backup or project_.
 
-> **Your data lives only in this browser.** It isn't a cloud backup. Clearing site data, private browsing or uninstalling the browser can remove it. Export backups regularly, and use *Ask browser to keep data* in Settings to request persistent storage.
+> **Your data lives only in this browser.** It isn't a cloud backup. Clearing site data, private browsing or uninstalling the browser can remove it. Export backups regularly, and use _Ask browser to keep data_ in Settings to request persistent storage.
 
 ## 8. Organise projects
 
@@ -56,7 +56,7 @@ Use the **⋯** menu on a project card to rename, duplicate, move to a folder, e
 
 ## 9. Templates
 
-**Templates** offers 16 ready-made structures (roadmaps, bug investigations, IGCSE revision, essays, game development, story planning, weekly planning and more). Each one creates real ideas, tasks and connections. Save your own project as a template from the project **⋯** menu → *Save as template…*.
+**Templates** offers 16 ready-made structures (roadmaps, bug investigations, IGCSE revision, essays, game development, story planning, weekly planning and more). Each one creates real ideas, tasks and connections. Save your own project as a template from the project **⋯** menu → _Save as template…_.
 
 ## 10. Make it yours
 
@@ -64,7 +64,7 @@ Use the **⋯** menu on a project card to rename, duplicate, move to a folder, e
 
 ## Offline & installing
 
-After the first visit the app works offline, including editing and saving. In Chrome or Edge choose *Install app* in the address bar to use FoundyCanvas in its own window. When an update is available you'll be asked before it reloads. Your work is saved first.
+After the first visit the app works offline, including editing and saving. In Chrome or Edge choose _Install app_ in the address bar to use FoundyCanvas in its own window. When an update is available you'll be asked before it reloads. Your work is saved first.
 
 ## Phones and tablets
 

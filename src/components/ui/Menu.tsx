@@ -72,7 +72,15 @@ export function MenuCheckItem({
   );
 }
 
-export function MenuSub({ label, icon, children }: { label: string; icon?: ReactNode; children: ReactNode }) {
+export function MenuSub({
+  label,
+  icon,
+  children,
+}: {
+  label: string;
+  icon?: ReactNode;
+  children: ReactNode;
+}) {
   return (
     <DM.Sub>
       <DM.SubTrigger className="fc-menu-item data-[state=open]:bg-hover">

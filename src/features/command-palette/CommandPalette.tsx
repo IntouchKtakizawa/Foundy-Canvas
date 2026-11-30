@@ -121,8 +121,14 @@ function PaletteBody({ close }: { close: () => void }) {
 
   const items = useMemo<PaletteItem[]>(() => {
     const out: PaletteItem[] = [];
-    const cmd = (id: string, title: string, icon: ReactNode, run: () => void, shortcut?: string, subtitle?: string) =>
-      out.push({ id: `cmd:${id}`, kind: 'command', title, icon, run, shortcut, subtitle });
+    const cmd = (
+      id: string,
+      title: string,
+      icon: ReactNode,
+      run: () => void,
+      shortcut?: string,
+      subtitle?: string,
+    ) => out.push({ id: `cmd:${id}`, kind: 'command', title, icon, run, shortcut, subtitle });
 
     cmd('new-project', 'New project', <Plus />, async () => {
       const p = await library.createBlankProject();
@@ -130,14 +136,17 @@ function PaletteBody({ close }: { close: () => void }) {
     });
     if (doc) {
       const s = useDocument.getState();
-      const setView = (v: 'canvas' | 'kanban' | 'list') => s.updateProject({ view: { ...s.project!.view, activeView: v } });
+      const setView = (v: 'canvas' | 'kanban' | 'list') =>
+        s.updateProject({ view: { ...s.project!.view, activeView: v } });
       const onCanvas = doc.view.activeView === 'canvas';
       if (onCanvas) {
         cmd('add-idea', 'Add idea', <Lightbulb />, () => addNodeAtCenter('idea'), 'I');
         cmd('add-task', 'Add task', <SquareCheckBig />, () => addNodeAtCenter('task'), 'T');
         cmd('add-sticky', 'Add sticky note', <StickyNote />, () => addNodeAtCenter('sticky'), 'N');
         cmd('add-text', 'Add text', <Type />, () => addNodeAtCenter('text'), 'X');
-        cmd('layout-h', 'Auto layout: horizontal tree', <Network />, () => s.autoLayout('horizontal'));
+        cmd('layout-h', 'Auto layout: horizontal tree', <Network />, () =>
+          s.autoLayout('horizontal'),
+        );
         cmd('layout-v', 'Auto layout: vertical tree', <Network />, () => s.autoLayout('vertical'));
         cmd('layout-r', 'Auto layout: radial', <Network />, () => s.autoLayout('radial'));
       }
@@ -146,11 +155,23 @@ function PaletteBody({ close }: { close: () => void }) {
       cmd('view-list', 'Switch to List view', <List />, () => setView('list'));
       cmd('undo', 'Undo', <Undo2 />, () => s.undo(), 'Mod+Z');
       cmd('redo', 'Redo', <Redo2 />, () => s.redo(), 'Mod+Shift+Z');
-      cmd('export-file', 'Export project file (.foundycanvas)', <Download />, () => void runExport('foundy'));
+      cmd(
+        'export-file',
+        'Export project file (.foundycanvas)',
+        <Download />,
+        () => void runExport('foundy'),
+      );
       cmd('export-md', 'Export as Markdown', <Download />, () => void runExport('markdown'));
       cmd('export-csv', 'Export tasks as CSV', <Download />, () => void runExport('csv'));
-      if (onCanvas) cmd('export-png', 'Export canvas as PNG', <Download />, () => void runExport('png'));
-      cmd('focus', 'Toggle distraction-free mode', <Maximize2 />, () => useUI.getState().setFocusMode(!useUI.getState().focusMode), 'Mod+Shift+F');
+      if (onCanvas)
+        cmd('export-png', 'Export canvas as PNG', <Download />, () => void runExport('png'));
+      cmd(
+        'focus',
+        'Toggle distraction-free mode',
+        <Maximize2 />,
+        () => useUI.getState().setFocusMode(!useUI.getState().focusMode),
+        'Mod+Shift+F',
+      );
     }
     cmd('import', 'Import project…', <FileUp />, () => void runImport());
     cmd('theme-light', 'Theme: Light', <Sun />, () => setTheme('theme', 'light'));
@@ -159,21 +180,45 @@ function PaletteBody({ close }: { close: () => void }) {
     cmd('home', 'Go to Home', <Home />, () => navigate('/'));
     cmd('templates', 'Browse templates', <LayoutTemplate />, () => navigate('/templates'));
     cmd('settings', 'Open settings', <Settings />, () => navigate('/settings'));
-    cmd('shortcuts', 'Keyboard shortcuts', <Keyboard />, () => useUI.getState().setShortcutsOpen(true), '?');
+    cmd(
+      'shortcuts',
+      'Keyboard shortcuts',
+      <Keyboard />,
+      () => useUI.getState().setShortcutsOpen(true),
+      '?',
+    );
 
     if (doc) {
       for (const n of Object.values(nodes)) {
-        const title = n.kind === 'sticky' ? n.description.split('\n')[0]?.slice(0, 80) ?? '' : n.title;
+        const title =
+          n.kind === 'sticky' ? (n.description.split('\n')[0]?.slice(0, 80) ?? '') : n.title;
         if (!title.trim()) continue;
         out.push({
           id: `node:${n.id}`,
           kind: 'node',
           title,
-          subtitle: n.kind === 'task' ? 'Task' : n.kind === 'sticky' ? 'Note' : n.kind === 'text' ? 'Text' : 'Idea',
-          icon: n.kind === 'task' ? <SquareCheckBig /> : n.kind === 'sticky' ? <StickyNote /> : n.kind === 'text' ? <Type /> : <Lightbulb />,
+          subtitle:
+            n.kind === 'task'
+              ? 'Task'
+              : n.kind === 'sticky'
+                ? 'Note'
+                : n.kind === 'text'
+                  ? 'Text'
+                  : 'Idea',
+          icon:
+            n.kind === 'task' ? (
+              <SquareCheckBig />
+            ) : n.kind === 'sticky' ? (
+              <StickyNote />
+            ) : n.kind === 'text' ? (
+              <Type />
+            ) : (
+              <Lightbulb />
+            ),
           run: () => {
             const s = useDocument.getState();
-            if (s.project && s.project.view.activeView !== 'canvas') s.updateProject({ view: { ...s.project.view, activeView: 'canvas' } });
+            if (s.project && s.project.view.activeView !== 'canvas')
+              s.updateProject({ view: { ...s.project.view, activeView: 'canvas' } });
             setTimeout(() => revealNode(n.id), 80);
           },
         });
@@ -183,14 +228,24 @@ function PaletteBody({ close }: { close: () => void }) {
     for (const n of storedNodes) {
       if (n.projectId === doc?.id) continue;
       const projectName = projectNames.get(n.projectId);
-      const title = n.kind === 'sticky' ? n.description.split('\n')[0]?.slice(0, 80) ?? '' : n.title;
+      const title =
+        n.kind === 'sticky' ? (n.description.split('\n')[0]?.slice(0, 80) ?? '') : n.title;
       if (!projectName || !title.trim()) continue;
       out.push({
         id: `node:${n.id}`,
         kind: 'node',
         title,
         subtitle: projectName,
-        icon: n.kind === 'task' ? <SquareCheckBig /> : n.kind === 'sticky' ? <StickyNote /> : n.kind === 'text' ? <Type /> : <Lightbulb />,
+        icon:
+          n.kind === 'task' ? (
+            <SquareCheckBig />
+          ) : n.kind === 'sticky' ? (
+            <StickyNote />
+          ) : n.kind === 'text' ? (
+            <Type />
+          ) : (
+            <Lightbulb />
+          ),
         run: () => navigate(`/p/${n.projectId}?node=${n.id}`),
       });
     }
@@ -230,14 +285,22 @@ function PaletteBody({ close }: { close: () => void }) {
     return pool
       .map((item) => ({ item, m: fuzzyMatch(query, item.title) }))
       .filter((r) => r.m)
-      .sort((a, b) => b.m!.score - a.m!.score + (a.item.kind === 'command' ? -2 : 0) - (b.item.kind === 'command' ? -2 : 0))
+      .sort(
+        (a, b) =>
+          b.m!.score -
+          a.m!.score +
+          (a.item.kind === 'command' ? -2 : 0) -
+          (b.item.kind === 'command' ? -2 : 0),
+      )
       .slice(0, 50)
       .map((r) => ({ item: r.item, indices: r.m!.indices }));
   }, [items, query, filter]);
 
   useEffect(() => setActive(0), [query, filter]);
   useEffect(() => {
-    listRef.current?.querySelector(`[data-index="${active}"]`)?.scrollIntoView({ block: 'nearest' });
+    listRef.current
+      ?.querySelector(`[data-index="${active}"]`)
+      ?.scrollIntoView({ block: 'nearest' });
   }, [active]);
 
   const choose = (idx: number) => {
@@ -284,7 +347,11 @@ function PaletteBody({ close }: { close: () => void }) {
         />
         <kbd className="fc-kbd">Esc</kbd>
       </div>
-      <div role="tablist" aria-label="Filter results" className="flex gap-1 border-b border-line px-2 py-1.5">
+      <div
+        role="tablist"
+        aria-label="Filter results"
+        className="flex gap-1 border-b border-line px-2 py-1.5"
+      >
         {FILTERS.map((f) => (
           <button
             key={f.value}
@@ -299,21 +366,35 @@ function PaletteBody({ close }: { close: () => void }) {
             {f.label}
           </button>
         ))}
-        <span className="ml-auto hidden items-center text-2xs text-subtle sm:flex">Tab to switch filter</span>
+        <span className="ml-auto hidden items-center text-2xs text-subtle sm:flex">
+          Tab to switch filter
+        </span>
       </div>
       {!query && recent.length > 0 && (
         <div className="flex flex-wrap items-center gap-1 border-b border-line px-3 py-2">
           <Clock size={12} className="text-subtle" aria-hidden />
           <span className="mr-1 text-2xs text-subtle">Recent</span>
           {recent.map((r) => (
-            <button key={r} onClick={() => setQuery(r)} className="rounded bg-surface px-1.5 py-0.5 text-xs text-muted hover:text-fg">
+            <button
+              key={r}
+              onClick={() => setQuery(r)}
+              className="rounded bg-surface px-1.5 py-0.5 text-xs text-muted hover:text-fg"
+            >
               {r}
             </button>
           ))}
         </div>
       )}
-      <div ref={listRef} id="palette-results" role="listbox" aria-label="Results" className="scrollbar-thin max-h-[52vh] overflow-y-auto p-1.5">
-        {results.length === 0 && <p className="px-3 py-8 text-center text-sm text-muted">No results for “{query}”.</p>}
+      <div
+        ref={listRef}
+        id="palette-results"
+        role="listbox"
+        aria-label="Results"
+        className="scrollbar-thin max-h-[52vh] overflow-y-auto p-1.5"
+      >
+        {results.length === 0 && (
+          <p className="px-3 py-8 text-center text-sm text-muted">No results for “{query}”.</p>
+        )}
         {results.map(({ item, indices }, idx) => (
           <div
             key={item.id}
@@ -328,7 +409,9 @@ function PaletteBody({ close }: { close: () => void }) {
               idx === active ? 'bg-hover text-fg' : 'text-fg',
             )}
           >
-            <span className="flex w-4 justify-center text-muted [&>svg]:h-4 [&>svg]:w-4">{item.icon}</span>
+            <span className="flex w-4 justify-center text-muted [&>svg]:h-4 [&>svg]:w-4">
+              {item.icon}
+            </span>
             <span className="min-w-0 flex-1 truncate">
               {highlightSegments(item.title, indices).map((seg, i) =>
                 seg.match ? (

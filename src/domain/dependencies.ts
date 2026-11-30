@@ -22,7 +22,11 @@ export function dependencyPairs(
   return out;
 }
 
-function toPair(rel: Relationship, source: ID, target: ID): { dependent: ID; prerequisite: ID } | null {
+function toPair(
+  rel: Relationship,
+  source: ID,
+  target: ID,
+): { dependent: ID; prerequisite: ID } | null {
   if (rel === 'depends_on') return { dependent: source, prerequisite: target };
   if (rel === 'blocks') return { dependent: target, prerequisite: source };
   return null;
@@ -89,5 +93,9 @@ export function edgeCreatesCycle(
   if (!pair) return false;
   if (!isTask(nodes[pair.dependent]) || !isTask(nodes[pair.prerequisite])) return false;
   const filtered = [...edges].filter((e) => e.id !== ignoreEdgeId);
-  return wouldCreateDependencyCycle(pair.dependent, pair.prerequisite, prerequisitesMap(filtered, nodes));
+  return wouldCreateDependencyCycle(
+    pair.dependent,
+    pair.prerequisite,
+    prerequisitesMap(filtered, nodes),
+  );
 }

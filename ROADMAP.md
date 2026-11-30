@@ -15,8 +15,8 @@ Shipped early from later phases: command palette with global search, 16 template
 - ⬜ Calendar view (month/week) with drag-to-reschedule
 - ⬜ Timeline (Gantt-style) view with day/week/month scales and dependency lines
 - ⬜ Milestone node type with progress derived from linked tasks
-- 🟡 Advanced task properties — *shipped:* start date, subtasks, progress; *planned:* estimated duration/effort
-- 🟡 Task dependencies — *shipped:* depends-on / blocks connections, cycle prevention, "waiting on" indicators; *planned:* dependency lines in the timeline
+- 🟡 Advanced task properties — _shipped:_ start date, subtasks, progress; _planned:_ estimated duration/effort
+- 🟡 Task dependencies — _shipped:_ depends-on / blocks connections, cycle prevention, "waiting on" indicators; _planned:_ dependency lines in the timeline
 - ⬜ Project analytics (status & priority distribution, completion over time from real `completedAt` data — no invented history)
 - ⬜ Quick Capture (global in-app shortcut) and Inbox
 - ⬜ CSV task import
@@ -40,14 +40,14 @@ Shipped early from later phases: command palette with global search, 16 template
 - ⬜ Global tag management
 - ⬜ Related-node suggestions from explicit tags/references
 - ⬜ Knowledge graph view generated from real cross-project links
-- 🟡 Global search — *shipped:* palette searches nodes across all projects
-- 🟡 Focus mode — *shipped:* distraction-free mode and branch focus; *planned:* presentation mode
+- 🟡 Global search — _shipped:_ palette searches nodes across all projects
+- 🟡 Focus mode — _shipped:_ distraction-free mode and branch focus; _planned:_ presentation mode
 - ⬜ Outline view (accessible hierarchical text view of the canvas)
 
 ## v0.5.0 — Accessibility & distribution
 
 - ⬜ Advanced mobile gestures and bottom sheets for menus
-- 🟡 PWA — *shipped:* manifest, icons, cached shell, update prompt; *planned:* verified offline test in CI
+- 🟡 PWA — _shipped:_ manifest, icons, cached shell, update prompt; _planned:_ verified offline test in CI
 - ⬜ PDF export
 - ⬜ Performance work for 1,000+ node canvases (current measurements in [docs/TESTING.md](docs/TESTING.md))
 - ⬜ Accessibility audit with assistive technology

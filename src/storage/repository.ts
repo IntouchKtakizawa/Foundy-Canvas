@@ -1,4 +1,12 @@
-import type { CanvasEdge, CanvasNode, CustomTemplate, Folder, ID, Project, ProjectDocument } from '@/types/domain';
+import type {
+  CanvasEdge,
+  CanvasNode,
+  CustomTemplate,
+  Folder,
+  ID,
+  Project,
+  ProjectDocument,
+} from '@/types/domain';
 import { nowISO } from '@/domain/time';
 import { db } from './db';
 
@@ -124,16 +132,20 @@ export async function putSetting(key: string, value: unknown): Promise<void> {
 }
 
 export async function clearAllData(): Promise<void> {
-  await db.transaction('rw', [db.projects, db.nodes, db.edges, db.folders, db.templates, db.settings], async () => {
-    await Promise.all([
-      db.projects.clear(),
-      db.nodes.clear(),
-      db.edges.clear(),
-      db.folders.clear(),
-      db.templates.clear(),
-      db.settings.clear(),
-    ]);
-  });
+  await db.transaction(
+    'rw',
+    [db.projects, db.nodes, db.edges, db.folders, db.templates, db.settings],
+    async () => {
+      await Promise.all([
+        db.projects.clear(),
+        db.nodes.clear(),
+        db.edges.clear(),
+        db.folders.clear(),
+        db.templates.clear(),
+        db.settings.clear(),
+      ]);
+    },
+  );
 }
 
 export interface StorageInfo {

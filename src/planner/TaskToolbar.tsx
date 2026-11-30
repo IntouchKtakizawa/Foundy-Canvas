@@ -38,7 +38,10 @@ export function TaskToolbar({
   return (
     <div className="flex flex-wrap items-center gap-2 border-b border-line px-3 py-2 md:px-4">
       <div className="relative w-full sm:w-56">
-        <Search size={14} className="pointer-events-none absolute left-2.5 top-1/2 -translate-y-1/2 text-subtle" />
+        <Search
+          size={14}
+          className="pointer-events-none absolute left-2.5 top-1/2 -translate-y-1/2 text-subtle"
+        />
         <input
           className="fc-input h-7 pl-8 text-xs"
           placeholder="Filter tasks"
@@ -47,7 +50,12 @@ export function TaskToolbar({
           onChange={(e) => update({ query: e.target.value })}
         />
       </div>
-      <Select aria-label="Filter by priority" className="w-36 [&_select]:h-7 [&_select]:text-xs" value={prefs.priority} onChange={(e) => update({ priority: e.target.value as TaskPriority | 'all' })}>
+      <Select
+        aria-label="Filter by priority"
+        className="w-36 [&_select]:h-7 [&_select]:text-xs"
+        value={prefs.priority}
+        onChange={(e) => update({ priority: e.target.value as TaskPriority | 'all' })}
+      >
         <option value="all">All priorities</option>
         {TASK_PRIORITIES.map((p) => (
           <option key={p} value={p}>
@@ -56,7 +64,12 @@ export function TaskToolbar({
         ))}
       </Select>
       {tags.length > 0 && (
-        <Select aria-label="Filter by tag" className="w-32 [&_select]:h-7 [&_select]:text-xs" value={prefs.tag} onChange={(e) => update({ tag: e.target.value })}>
+        <Select
+          aria-label="Filter by tag"
+          className="w-32 [&_select]:h-7 [&_select]:text-xs"
+          value={prefs.tag}
+          onChange={(e) => update({ tag: e.target.value })}
+        >
           <option value="all">All tags</option>
           {tags.map((t) => (
             <option key={t} value={t}>
@@ -82,14 +95,21 @@ export function TaskToolbar({
                 </option>,
               ]
             : [
-                <option key={`${o.value}:asc`} value={`${o.value}:${o.value === 'priority' ? 'desc' : 'asc'}`}>
+                <option
+                  key={`${o.value}:asc`}
+                  value={`${o.value}:${o.value === 'priority' ? 'desc' : 'asc'}`}
+                >
                   {o.label}
                 </option>,
               ],
         )}
       </Select>
       <div className="[&_label]:py-0">
-        <Switch checked={prefs.showCompleted} onChange={(v) => update({ showCompleted: v })} label="Show completed" />
+        <Switch
+          checked={prefs.showCompleted}
+          onChange={(v) => update({ showCompleted: v })}
+          label="Show completed"
+        />
       </div>
       <div className="ml-auto flex items-center gap-2">{children}</div>
     </div>

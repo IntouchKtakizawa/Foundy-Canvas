@@ -1,5 +1,11 @@
 import type { CanvasEdge, CanvasNode, ID, ProjectDocument } from '@/types/domain';
-import { createEdge, createNode, createProject, defaultTaskFields, estimatedSize } from '@/domain/factories';
+import {
+  createEdge,
+  createNode,
+  createProject,
+  defaultTaskFields,
+  estimatedSize,
+} from '@/domain/factories';
 import { PRIORITY_LABELS, STATUS_LABELS, isTask, taskProgress } from '@/domain/tasks';
 import { buildForest, outline } from '@/domain/tree';
 import { layoutTrees } from '@/domain/layout';
@@ -17,13 +23,18 @@ export function documentToMarkdown(doc: ProjectDocument): string {
   for (const item of outline(nodes, forest)) {
     const node = nodes[item.id]!;
     const indent = '  '.repeat(item.depth);
-    const title = oneLine(node.title) || (node.kind === 'sticky' ? oneLine(node.description) : '') || 'Untitled';
+    const title =
+      oneLine(node.title) ||
+      (node.kind === 'sticky' ? oneLine(node.description) : '') ||
+      'Untitled';
     let line: string;
     if (isTask(node)) {
       const box = node.task.status === 'completed' ? '[x]' : '[ ]';
       const meta: string[] = [];
-      if (node.task.status !== 'completed' && node.task.status !== 'todo') meta.push(STATUS_LABELS[node.task.status]);
-      if (node.task.priority !== 'none') meta.push(`${PRIORITY_LABELS[node.task.priority]} priority`);
+      if (node.task.status !== 'completed' && node.task.status !== 'todo')
+        meta.push(STATUS_LABELS[node.task.status]);
+      if (node.task.priority !== 'none')
+        meta.push(`${PRIORITY_LABELS[node.task.priority]} priority`);
       if (node.task.dueDate) meta.push(`due ${node.task.dueDate}`);
       line = `${indent}- ${box} ${title}${meta.length ? ` _(${meta.join(', ')})_` : ''}`;
     } else if (node.kind === 'sticky') {
@@ -31,12 +42,14 @@ export function documentToMarkdown(doc: ProjectDocument): string {
     } else {
       line = `${indent}- ${title}`;
     }
-    if (node.tags.length) line += ` ${node.tags.map((t) => `#${t.replace(/\s+/g, '-')}`).join(' ')}`;
+    if (node.tags.length)
+      line += ` ${node.tags.map((t) => `#${t.replace(/\s+/g, '-')}`).join(' ')}`;
     lines.push(line);
     const desc = node.kind === 'sticky' ? '' : node.description.trim();
     if (desc) for (const d of desc.split('\n')) lines.push(`${indent}  ${d}`);
     if (isTask(node)) {
-      for (const s of node.task.subtasks) lines.push(`${indent}  - ${s.done ? '[x]' : '[ ]'} ${oneLine(s.title)}`);
+      for (const s of node.task.subtasks)
+        lines.push(`${indent}  - ${s.done ? '[x]' : '[ ]'} ${oneLine(s.title)}`);
     }
   }
 
@@ -67,7 +80,10 @@ const CHECKBOX = /^\[( |x|X)\]\s+(.*)$/;
  * Turn a Markdown outline (headings + nested bullets, optional `- [ ]` checkboxes) into a mind map.
  * The first H1 becomes the central idea; checkboxes become tasks.
  */
-export function markdownToDocument(markdown: string, fallbackName = 'Imported outline'): ProjectDocument {
+export function markdownToDocument(
+  markdown: string,
+  fallbackName = 'Imported outline',
+): ProjectDocument {
   const project = createProject({ name: fallbackName });
   const nodes: CanvasNode[] = [];
   const edges: CanvasEdge[] = [];
@@ -91,14 +107,24 @@ export function markdownToDocument(markdown: string, fallbackName = 'Imported ou
     }
     if (isHeadingDepth(depth)) {
       // A heading closes every open bullet and any heading at the same or deeper level.
-      while (stack.length && (!isHeadingDepth(stack[stack.length - 1]!.depth) || stack[stack.length - 1]!.depth >= depth)) {
+      while (
+        stack.length &&
+        (!isHeadingDepth(stack[stack.length - 1]!.depth) || stack[stack.length - 1]!.depth >= depth)
+      ) {
         stack.pop();
       }
     } else {
       while (stack.length && stack[stack.length - 1]!.depth >= depth) stack.pop();
     }
     const parent = stack[stack.length - 1];
-    if (parent) edges.push(createEdge(project.id, parent.id, node.id, { kind: 'branch', sourceHandle: 'r', targetHandle: 'l' }));
+    if (parent)
+      edges.push(
+        createEdge(project.id, parent.id, node.id, {
+          kind: 'branch',
+          sourceHandle: 'r',
+          targetHandle: 'l',
+        }),
+      );
     stack.push({ depth, id: node.id });
     nodes.push(node);
   };
@@ -118,7 +144,8 @@ export function markdownToDocument(markdown: string, fallbackName = 'Imported ou
     const b = BULLET.exec(rawLine.replace(/\t/g, '  '));
     if (b) {
       const indent = Math.floor(b[1]!.length / 2);
-      const headingDepth = [...stack].reverse().find((s) => s.depth % 100 === 0 && s.depth >= 100)?.depth ?? 0;
+      const headingDepth =
+        [...stack].reverse().find((s) => s.depth % 100 === 0 && s.depth >= 100)?.depth ?? 0;
       add(headingDepth + 1 + indent, b[2]!);
     }
     // Plain paragraphs are ignored: an outline import maps structure, not prose.
@@ -161,7 +188,17 @@ export function csvCell(value: string | number | null | undefined): string {
 }
 
 export function tasksToCsv(nodes: CanvasNode[]): string {
-  const header = ['Title', 'Status', 'Priority', 'Start date', 'Due date', 'Progress', 'Subtasks', 'Tags', 'Description'];
+  const header = [
+    'Title',
+    'Status',
+    'Priority',
+    'Start date',
+    'Due date',
+    'Progress',
+    'Subtasks',
+    'Tags',
+    'Description',
+  ];
   const rows = nodes.filter(isTask).map((n) => {
     const done = n.task.subtasks.filter((s) => s.done).length;
     return [

@@ -36,7 +36,10 @@ const day = z
   .catch(null)
   .transform((v) => (v && isValidISODay(v) ? v : null));
 const finite = (fallback: number) =>
-  z.number().catch(fallback).transform((n) => (Number.isFinite(n) ? n : fallback));
+  z
+    .number()
+    .catch(fallback)
+    .transform((n) => (Number.isFinite(n) ? n : fallback));
 const optSize = z
   .number()
   .nullable()
@@ -75,7 +78,9 @@ const nodeSchema = z.object({
     .array(z.string())
     .catch([])
     .default([])
-    .transform((tags) => [...new Set(tags.map((t) => t.trim().slice(0, 32)).filter(Boolean))].slice(0, 50)),
+    .transform((tags) =>
+      [...new Set(tags.map((t) => t.trim().slice(0, 32)).filter(Boolean))].slice(0, 50),
+    ),
   collapsed: z.boolean().catch(false).default(false),
   task: taskSchema.nullable().catch(null).default(null),
   createdAt: isoTime.default(() => nowISO()),
@@ -212,7 +217,11 @@ export interface ParsedDocument {
 }
 
 /** Validate and normalise one project's raw content. Invalid nodes/edges are dropped with a warning, never silently. */
-function normaliseDocument(rawProject: unknown, rawNodes: unknown[], rawEdges: unknown[]): ParsedDocument {
+function normaliseDocument(
+  rawProject: unknown,
+  rawNodes: unknown[],
+  rawEdges: unknown[],
+): ParsedDocument {
   const warnings: string[] = [];
   const projectResult = projectSchema.safeParse(rawProject);
   if (!projectResult.success) {
@@ -244,7 +253,9 @@ function normaliseDocument(rawProject: unknown, rawNodes: unknown[], rawEdges: u
   rawEdges.forEach((raw, i) => {
     const r = edgeSchema.safeParse(raw);
     if (!r.success) {
-      warnings.push(`Skipped connection #${i + 1}: ${r.error.issues[0]?.message ?? 'invalid data'}.`);
+      warnings.push(
+        `Skipped connection #${i + 1}: ${r.error.issues[0]?.message ?? 'invalid data'}.`,
+      );
       return;
     }
     const e = r.data as CanvasEdge;
@@ -258,7 +269,9 @@ function normaliseDocument(rawProject: unknown, rawNodes: unknown[], rawEdges: u
     }
     if (e.kind === 'branch') {
       if (branchTargets.has(e.target)) {
-        warnings.push(`Connection #${i + 1} gave a node a second parent; kept it as a plain connection.`);
+        warnings.push(
+          `Connection #${i + 1} gave a node a second parent; kept it as a plain connection.`,
+        );
         e.kind = 'relation';
       } else branchTargets.add(e.target);
     }
@@ -289,9 +302,12 @@ export function parseImport(textContent: string): ParsedImport {
   try {
     raw = JSON.parse(textContent);
   } catch {
-    throw new ImportError('The file is not valid JSON. FoundyCanvas project files are JSON documents.');
+    throw new ImportError(
+      'The file is not valid JSON. FoundyCanvas project files are JSON documents.',
+    );
   }
-  if (!raw || typeof raw !== 'object') throw new ImportError('The file is empty or not a FoundyCanvas project.');
+  if (!raw || typeof raw !== 'object')
+    throw new ImportError('The file is empty or not a FoundyCanvas project.');
   const obj = raw as Record<string, unknown>;
 
   if (obj.format === BACKUP_FORMAT) {
@@ -310,16 +326,25 @@ export function parseImport(textContent: string): ParsedImport {
     const migrated = migrateFile(obj);
     const parsed = fileSchema.safeParse(migrated);
     if (!parsed.success) {
-      throw new ImportError(`The project file is damaged: ${parsed.error.issues[0]?.message ?? 'unexpected structure'}.`);
+      throw new ImportError(
+        `The project file is damaged: ${parsed.error.issues[0]?.message ?? 'unexpected structure'}.`,
+      );
     }
-    return { kind: 'project', result: normaliseDocument(parsed.data.project, parsed.data.nodes, parsed.data.edges) };
+    return {
+      kind: 'project',
+      result: normaliseDocument(parsed.data.project, parsed.data.nodes, parsed.data.edges),
+    };
   }
 
   // Compatible plain JSON: { project, nodes, edges } without the format header.
   if ('project' in obj && Array.isArray(obj.nodes)) {
     return {
       kind: 'project',
-      result: normaliseDocument(obj.project, obj.nodes as unknown[], (obj.edges as unknown[]) ?? []),
+      result: normaliseDocument(
+        obj.project,
+        obj.nodes as unknown[],
+        (obj.edges as unknown[]) ?? [],
+      ),
     };
   }
   throw new ImportError('This JSON file is not a FoundyCanvas project or backup.');
@@ -350,7 +375,10 @@ export function asNewWorkspace(doc: ProjectDocument, nameSuffix = ''): ProjectDo
 }
 
 /** Validate nodes/edges arriving from the clipboard with the same rules as file imports. */
-export function sanitizeFragment(rawNodes: unknown, rawEdges: unknown): { nodes: CanvasNode[]; edges: CanvasEdge[] } {
+export function sanitizeFragment(
+  rawNodes: unknown,
+  rawEdges: unknown,
+): { nodes: CanvasNode[]; edges: CanvasEdge[] } {
   if (!Array.isArray(rawNodes)) return { nodes: [], edges: [] };
   const { doc } = normaliseDocument(
     { id: 'clipboard', name: 'clipboard' },

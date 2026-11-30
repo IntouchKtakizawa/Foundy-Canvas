@@ -27,7 +27,7 @@ npm run test:e2e     # end-to-end acceptance tests
 
 - Add or update unit tests for domain logic (`src/domain`, `src/services`, stores).
 - Add an end-to-end test for any new critical user journey.
-- Update the docs you touched (`docs/`, `README.md`) and add an entry to `CHANGELOG.md` under *Unreleased*.
+- Update the docs you touched (`docs/`, `README.md`) and add an entry to `CHANGELOG.md` under _Unreleased_.
 - Keep pull requests focused; one feature or fix per PR.
 
 ## Code style

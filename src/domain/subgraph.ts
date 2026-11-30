@@ -22,7 +22,9 @@ export function cloneSubgraph(
     projectId: options.projectId,
     position: { x: n.position.x + offset.x, y: n.position.y + offset.y },
     tags: [...n.tags],
-    task: n.task ? { ...n.task, subtasks: n.task.subtasks.map((s) => ({ ...s, id: newId() })) } : null,
+    task: n.task
+      ? { ...n.task, subtasks: n.task.subtasks.map((s) => ({ ...s, id: newId() })) }
+      : null,
     createdAt: now,
     updatedAt: now,
   }));
@@ -31,7 +33,15 @@ export function cloneSubgraph(
     const source = idMap.get(e.source);
     const target = idMap.get(e.target);
     if (!source || !target) continue; // only keep edges fully inside the copied set
-    outEdges.push({ ...e, id: newId(), projectId: options.projectId, source, target, createdAt: now, updatedAt: now });
+    outEdges.push({
+      ...e,
+      id: newId(),
+      projectId: options.projectId,
+      source,
+      target,
+      createdAt: now,
+      updatedAt: now,
+    });
   }
   return { nodes: outNodes, edges: outEdges, idMap };
 }

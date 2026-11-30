@@ -2,7 +2,16 @@ import { useMemo, useState } from 'react';
 import { ArrowDown, ArrowUp, Check, ListChecks, Plus, Trash2, X } from 'lucide-react';
 import type { ID, TaskPriority, TaskSortKey, TaskStatus } from '@/types/domain';
 import { TASK_PRIORITIES, TASK_STATUSES } from '@/types/domain';
-import { PRIORITY_LABELS, STATUS_LABELS, filterTasks, isOverdue, parseTags, sortTasks, taskProgress, type TaskNode } from '@/domain/tasks';
+import {
+  PRIORITY_LABELS,
+  STATUS_LABELS,
+  filterTasks,
+  isOverdue,
+  parseTags,
+  sortTasks,
+  taskProgress,
+  type TaskNode,
+} from '@/domain/tasks';
 import { useDocument } from '@/stores/documentStore';
 import { useUI } from '@/stores/uiStore';
 import { Button } from '@/components/ui/Button';
@@ -40,7 +49,10 @@ export default function ListView() {
   const [checked, setChecked] = useState<Set<ID>>(new Set());
   const [draft, setDraft] = useState('');
 
-  const rows = useMemo(() => sortTasks(filterTasks(all, prefs), prefs.sort, prefs.sortDir), [all, prefs]);
+  const rows = useMemo(
+    () => sortTasks(filterTasks(all, prefs), prefs.sort, prefs.sortDir),
+    [all, prefs],
+  );
   const checkedIds = rows.filter((r) => checked.has(r.id)).map((r) => r.id);
   const allChecked = rows.length > 0 && checkedIds.length === rows.length;
 
@@ -97,7 +109,11 @@ export default function ListView() {
       </TaskToolbar>
 
       {checkedIds.length > 0 && !locked && (
-        <div className="flex flex-wrap items-center gap-2 border-b border-line bg-accent/5 px-3 py-2 text-sm md:px-4" role="region" aria-label="Bulk actions">
+        <div
+          className="flex flex-wrap items-center gap-2 border-b border-line bg-accent/5 px-3 py-2 text-sm md:px-4"
+          role="region"
+          aria-label="Bulk actions"
+        >
           <span className="font-medium">{checkedIds.length} selected</span>
           <Select
             aria-label="Set status for selected"
@@ -105,7 +121,12 @@ export default function ListView() {
             value=""
             onChange={(e) => {
               const status = e.target.value as TaskStatus;
-              bulk('Set status', (t) => ({ ...t.task, status, completedAt: status === 'completed' ? t.task.completedAt ?? new Date().toISOString() : null }));
+              bulk('Set status', (t) => ({
+                ...t.task,
+                status,
+                completedAt:
+                  status === 'completed' ? (t.task.completedAt ?? new Date().toISOString()) : null,
+              }));
             }}
           >
             <option value="" disabled>
@@ -121,7 +142,9 @@ export default function ListView() {
             aria-label="Set priority for selected"
             className="w-36 [&_select]:h-7 [&_select]:text-xs"
             value=""
-            onChange={(e) => bulk('Set priority', (t) => ({ ...t.task, priority: e.target.value as TaskPriority }))}
+            onChange={(e) =>
+              bulk('Set priority', (t) => ({ ...t.task, priority: e.target.value as TaskPriority }))
+            }
           >
             <option value="" disabled>
               Set priority…
@@ -132,13 +155,24 @@ export default function ListView() {
               </option>
             ))}
           </Select>
-          <Button size="sm" icon={<Trash2 size={13} />} variant="ghost" className="text-danger" onClick={() => {
-            s.deleteElements(checkedIds, []);
-            setChecked(new Set());
-          }}>
+          <Button
+            size="sm"
+            icon={<Trash2 size={13} />}
+            variant="ghost"
+            className="text-danger"
+            onClick={() => {
+              s.deleteElements(checkedIds, []);
+              setChecked(new Set());
+            }}
+          >
             Delete
           </Button>
-          <Button size="sm" variant="ghost" icon={<X size={13} />} onClick={() => setChecked(new Set())}>
+          <Button
+            size="sm"
+            variant="ghost"
+            icon={<X size={13} />}
+            onClick={() => setChecked(new Set())}
+          >
             Clear
           </Button>
         </div>
@@ -146,7 +180,10 @@ export default function ListView() {
 
       <div className="scrollbar-thin min-h-0 flex-1 overflow-auto">
         <table className="w-full min-w-[860px] border-separate border-spacing-0 text-sm">
-          <caption className="sr-only">Tasks in this project. Sorted by {prefs.sort}, {prefs.sortDir === 'asc' ? 'ascending' : 'descending'}.</caption>
+          <caption className="sr-only">
+            Tasks in this project. Sorted by {prefs.sort},{' '}
+            {prefs.sortDir === 'asc' ? 'ascending' : 'descending'}.
+          </caption>
           <thead className="sticky top-0 z-10 bg-canvas">
             <tr>
               <th scope="col" className="w-10 border-b border-line px-3 py-2">
@@ -154,7 +191,9 @@ export default function ListView() {
                   type="checkbox"
                   aria-label="Select all visible tasks"
                   checked={allChecked}
-                  onChange={() => setChecked(allChecked ? new Set() : new Set(rows.map((r) => r.id)))}
+                  onChange={() =>
+                    setChecked(allChecked ? new Set() : new Set(rows.map((r) => r.id)))
+                  }
                   className="h-4 w-4 cursor-pointer accent-[rgb(var(--fc-accent))]"
                 />
               </th>
@@ -165,13 +204,26 @@ export default function ListView() {
                 <th
                   key={c.label}
                   scope="col"
-                  aria-sort={c.key && prefs.sort === c.key ? (prefs.sortDir === 'asc' ? 'ascending' : 'descending') : undefined}
-                  className={cn('border-b border-line px-2 py-2 text-left text-xs font-medium text-muted', c.className)}
+                  aria-sort={
+                    c.key && prefs.sort === c.key
+                      ? prefs.sortDir === 'asc'
+                        ? 'ascending'
+                        : 'descending'
+                      : undefined
+                  }
+                  className={cn(
+                    'border-b border-line px-2 py-2 text-left text-xs font-medium text-muted',
+                    c.className,
+                  )}
                 >
                   {c.key ? (
-                    <button className="inline-flex items-center gap-1 hover:text-fg" onClick={() => toggleSort(c.key!)}>
+                    <button
+                      className="inline-flex items-center gap-1 hover:text-fg"
+                      onClick={() => toggleSort(c.key!)}
+                    >
                       {c.label}
-                      {prefs.sort === c.key && (prefs.sortDir === 'asc' ? <ArrowUp size={12} /> : <ArrowDown size={12} />)}
+                      {prefs.sort === c.key &&
+                        (prefs.sortDir === 'asc' ? <ArrowUp size={12} /> : <ArrowDown size={12} />)}
                     </button>
                   ) : (
                     c.label
@@ -244,9 +296,18 @@ function Row({
   const [tagsDraft, setTagsDraft] = useState<string | null>(null);
   const cell = 'border-b border-line px-2 py-1.5 align-middle';
   return (
-    <tr className={cn('group transition-colors', selected ? 'bg-accent/5' : 'hover:bg-hover/60')} onClick={onSelect}>
+    <tr
+      className={cn('group transition-colors', selected ? 'bg-accent/5' : 'hover:bg-hover/60')}
+      onClick={onSelect}
+    >
       <td className={cn(cell, 'px-3')} onClick={(e) => e.stopPropagation()}>
-        <input type="checkbox" aria-label={`Select “${task.title}”`} checked={checked} onChange={onCheck} className="h-4 w-4 cursor-pointer accent-[rgb(var(--fc-accent))]" />
+        <input
+          type="checkbox"
+          aria-label={`Select “${task.title}”`}
+          checked={checked}
+          onChange={onCheck}
+          className="h-4 w-4 cursor-pointer accent-[rgb(var(--fc-accent))]"
+        />
       </td>
       <td className={cell} onClick={(e) => e.stopPropagation()}>
         <button
@@ -255,7 +316,12 @@ function Row({
           aria-label={done ? 'Mark not completed' : 'Mark completed'}
           disabled={locked}
           onClick={() => s.toggleTaskComplete(task.id)}
-          className={cn('flex h-4 w-4 items-center justify-center rounded border', done ? 'border-success bg-success text-white' : 'border-line-strong hover:border-accent')}
+          className={cn(
+            'flex h-4 w-4 items-center justify-center rounded border',
+            done
+              ? 'border-success bg-success text-white'
+              : 'border-line-strong hover:border-accent',
+          )}
         >
           {done && <Check size={11} strokeWidth={3} />}
         </button>
@@ -268,11 +334,20 @@ function Row({
           onClick={(e) => e.stopPropagation()}
           onFocus={onSelect}
           onChange={(e) => s.updateNode(task.id, { title: e.target.value.slice(0, 500) }, 'title')}
-          className={cn('h-7 w-full rounded border border-transparent bg-transparent px-1.5 hover:border-line focus:border-accent focus:outline-none focus-visible:outline-none', done && 'text-muted line-through')}
+          className={cn(
+            'h-7 w-full rounded border border-transparent bg-transparent px-1.5 hover:border-line focus:border-accent focus:outline-none focus-visible:outline-none',
+            done && 'text-muted line-through',
+          )}
         />
       </td>
       <td className={cell} onClick={(e) => e.stopPropagation()}>
-        <Select aria-label="Status" disabled={locked} className="[&_select]:h-7 [&_select]:border-transparent [&_select]:bg-transparent [&_select]:text-xs hover:[&_select]:border-line" value={t.status} onChange={(e) => s.setTaskStatus(task.id, e.target.value as TaskStatus)}>
+        <Select
+          aria-label="Status"
+          disabled={locked}
+          className="[&_select]:h-7 [&_select]:border-transparent [&_select]:bg-transparent [&_select]:text-xs hover:[&_select]:border-line"
+          value={t.status}
+          onChange={(e) => s.setTaskStatus(task.id, e.target.value as TaskStatus)}
+        >
           {TASK_STATUSES.map((st) => (
             <option key={st} value={st}>
               {STATUS_LABELS[st]}
@@ -281,7 +356,13 @@ function Row({
         </Select>
       </td>
       <td className={cell} onClick={(e) => e.stopPropagation()}>
-        <Select aria-label="Priority" disabled={locked} className="[&_select]:h-7 [&_select]:border-transparent [&_select]:bg-transparent [&_select]:text-xs hover:[&_select]:border-line" value={t.priority} onChange={(e) => s.updateTask(task.id, { priority: e.target.value as TaskPriority })}>
+        <Select
+          aria-label="Priority"
+          disabled={locked}
+          className="[&_select]:h-7 [&_select]:border-transparent [&_select]:bg-transparent [&_select]:text-xs hover:[&_select]:border-line"
+          value={t.priority}
+          onChange={(e) => s.updateTask(task.id, { priority: e.target.value as TaskPriority })}
+        >
           {TASK_PRIORITIES.map((p) => (
             <option key={p} value={p}>
               {PRIORITY_LABELS[p]}
@@ -297,7 +378,10 @@ function Row({
             disabled={locked}
             value={t.dueDate ?? ''}
             onChange={(e) => s.updateTask(task.id, { dueDate: e.target.value || null })}
-            className={cn('h-7 w-full rounded border border-transparent bg-transparent px-1 text-xs hover:border-line focus:border-accent focus:outline-none focus-visible:outline-none', overdue && 'font-semibold text-danger')}
+            className={cn(
+              'h-7 w-full rounded border border-transparent bg-transparent px-1 text-xs hover:border-line focus:border-accent focus:outline-none focus-visible:outline-none',
+              overdue && 'font-semibold text-danger',
+            )}
           />
           {overdue && <span className="sr-only">Overdue</span>}
         </div>
@@ -305,7 +389,10 @@ function Row({
       <td className={cell}>
         <div className="flex items-center gap-2">
           <div className="h-1.5 flex-1 overflow-hidden rounded-full bg-line" aria-hidden>
-            <div className="h-full rounded-full bg-accent" style={{ width: `${taskProgress(t)}%` }} />
+            <div
+              className="h-full rounded-full bg-accent"
+              style={{ width: `${taskProgress(t)}%` }}
+            />
           </div>
           <span className="w-8 text-right text-xs tabular-nums text-muted">{taskProgress(t)}%</span>
         </div>

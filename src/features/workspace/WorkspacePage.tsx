@@ -21,7 +21,11 @@ const ListView = lazy(() => import('@/planner/ListView'));
 /** Increments on every load so a stale cleanup never unloads a newer project (e.g. under StrictMode). */
 let loadGeneration = 0;
 
-type LoadState = { status: 'loading' } | { status: 'ready' } | { status: 'missing' } | { status: 'error'; message: string };
+type LoadState =
+  | { status: 'loading' }
+  | { status: 'ready' }
+  | { status: 'missing' }
+  | { status: 'error'; message: string };
 
 export default function WorkspacePage() {
   const { projectId } = useParams();
@@ -78,10 +82,13 @@ export default function WorkspacePage() {
       }
       setTimeout(() => revealNode(nodeParam), 120);
     }
-    setParams((p) => {
-      p.delete('node');
-      return p;
-    }, { replace: true });
+    setParams(
+      (p) => {
+        p.delete('node');
+        return p;
+      },
+      { replace: true },
+    );
   }, [state.status, nodeParam, setParams]);
 
   if (state.status === 'missing') {
@@ -128,7 +135,9 @@ export default function WorkspacePage() {
           <div key={activeView} className="relative min-w-0 flex-1 animate-fade-in">
             {activeView === 'canvas' && <CanvasView />}
             {activeView !== 'canvas' && (
-              <Suspense fallback={null}>{activeView === 'kanban' ? <KanbanView /> : <ListView />}</Suspense>
+              <Suspense fallback={null}>
+                {activeView === 'kanban' ? <KanbanView /> : <ListView />}
+              </Suspense>
             )}
           </div>
           <Inspector />

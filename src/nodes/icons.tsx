@@ -36,7 +36,15 @@ export const NODE_ICON_COMPONENTS: Record<Exclude<NodeIcon, 'none'>, LucideIcon>
   globe: Globe,
 };
 
-export function NodeIconGlyph({ icon, size = 15, className }: { icon: NodeIcon; size?: number; className?: string }) {
+export function NodeIconGlyph({
+  icon,
+  size = 15,
+  className,
+}: {
+  icon: NodeIcon;
+  size?: number;
+  className?: string;
+}) {
   if (icon === 'none') return null;
   const Icon = NODE_ICON_COMPONENTS[icon];
   return <Icon size={size} className={className} aria-hidden />;

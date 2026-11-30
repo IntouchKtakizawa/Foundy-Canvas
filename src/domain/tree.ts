@@ -9,10 +9,7 @@ export interface Forest {
   childrenOf: Map<ID, ID[]>;
 }
 
-export function buildForest(
-  edges: Iterable<CanvasEdge>,
-  nodes?: Record<ID, CanvasNode>,
-): Forest {
+export function buildForest(edges: Iterable<CanvasEdge>, nodes?: Record<ID, CanvasNode>): Forest {
   const parentOf = new Map<ID, ID>();
   const childrenOf = new Map<ID, ID[]>();
   for (const e of edges) {

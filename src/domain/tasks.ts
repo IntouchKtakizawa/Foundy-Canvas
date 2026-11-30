@@ -62,7 +62,11 @@ export function isOverdue(task: TaskFields, today: ISODay = todayISODay()): bool
   return task.status !== 'completed' && !!task.dueDate && daysBetween(today, task.dueDate) < 0;
 }
 
-export function isDueSoon(task: TaskFields, withinDays = 7, today: ISODay = todayISODay()): boolean {
+export function isDueSoon(
+  task: TaskFields,
+  withinDays = 7,
+  today: ISODay = todayISODay(),
+): boolean {
   if (task.status === 'completed' || !task.dueDate) return false;
   const diff = daysBetween(today, task.dueDate);
   return diff >= 0 && diff <= withinDays;
@@ -103,7 +107,10 @@ export function convertToTask(
     height: null,
     task:
       node.task ??
-      defaultTaskFields({ status: defaults.status ?? 'todo', priority: defaults.priority ?? 'none' }),
+      defaultTaskFields({
+        status: defaults.status ?? 'todo',
+        priority: defaults.priority ?? 'none',
+      }),
     updatedAt: nowISO(),
   };
 }
@@ -118,7 +125,12 @@ function firstLine(text: string): string {
   return text.split('\n')[0]?.trim().slice(0, 120) ?? '';
 }
 
-export function compareTasks(a: TaskNode, b: TaskNode, key: TaskSortKey, dir: 'asc' | 'desc'): number {
+export function compareTasks(
+  a: TaskNode,
+  b: TaskNode,
+  key: TaskSortKey,
+  dir: 'asc' | 'desc',
+): number {
   const sign = dir === 'asc' ? 1 : -1;
   let result: number;
   switch (key) {
@@ -150,13 +162,17 @@ export function compareTasks(a: TaskNode, b: TaskNode, key: TaskSortKey, dir: 'a
   return result * sign;
 }
 
-export function filterTasks(tasks: TaskNode[], prefs: Pick<TaskViewPrefs, 'query' | 'priority' | 'tag' | 'showCompleted'>): TaskNode[] {
+export function filterTasks(
+  tasks: TaskNode[],
+  prefs: Pick<TaskViewPrefs, 'query' | 'priority' | 'tag' | 'showCompleted'>,
+): TaskNode[] {
   const q = prefs.query.trim().toLowerCase();
   return tasks.filter((t) => {
     if (!prefs.showCompleted && t.task.status === 'completed') return false;
     if (prefs.priority !== 'all' && t.task.priority !== prefs.priority) return false;
     if (prefs.tag !== 'all' && !t.tags.includes(prefs.tag)) return false;
-    if (q && !`${t.title}\n${t.description}\n${t.tags.join(' ')}`.toLowerCase().includes(q)) return false;
+    if (q && !`${t.title}\n${t.description}\n${t.tags.join(' ')}`.toLowerCase().includes(q))
+      return false;
     return true;
   });
 }
@@ -178,9 +194,18 @@ export interface ProjectStats {
   ideaCount: number;
 }
 
-export function computeStats(nodes: Iterable<CanvasNode>, today: ISODay = todayISODay()): ProjectStats {
-  const byStatus = Object.fromEntries(TASK_STATUSES.map((s) => [s, 0])) as Record<TaskStatus, number>;
-  const byPriority = Object.fromEntries(TASK_PRIORITIES.map((p) => [p, 0])) as Record<TaskPriority, number>;
+export function computeStats(
+  nodes: Iterable<CanvasNode>,
+  today: ISODay = todayISODay(),
+): ProjectStats {
+  const byStatus = Object.fromEntries(TASK_STATUSES.map((s) => [s, 0])) as Record<
+    TaskStatus,
+    number
+  >;
+  const byPriority = Object.fromEntries(TASK_PRIORITIES.map((p) => [p, 0])) as Record<
+    TaskPriority,
+    number
+  >;
   let total = 0;
   let completed = 0;
   let overdue = 0;

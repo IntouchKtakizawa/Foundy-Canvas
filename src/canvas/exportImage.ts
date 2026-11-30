@@ -3,7 +3,10 @@ import { useDocument } from '@/stores/documentStore';
 import { getFlowInstance } from './canvasActions';
 
 /** Render the canvas (or just the selection) to PNG/SVG without app chrome. */
-export async function exportCanvasImage(format: 'png' | 'svg', onlySelection = false): Promise<string | null> {
+export async function exportCanvasImage(
+  format: 'png' | 'svg',
+  onlySelection = false,
+): Promise<string | null> {
   const instance = getFlowInstance();
   if (!instance) return null;
   const s = useDocument.getState();
@@ -34,7 +37,11 @@ export async function exportCanvasImage(format: 'png' | 'svg', onlySelection = f
         transform: `translate(${-bounds.x + pad}px, ${-bounds.y + pad}px) scale(1)`,
       },
       filter: (el: HTMLElement) =>
-        !(el.classList?.contains('react-flow__handle') || el.classList?.contains('fc-node-affordance') || el.classList?.contains('react-flow__resize-control')),
+        !(
+          el.classList?.contains('react-flow__handle') ||
+          el.classList?.contains('fc-node-affordance') ||
+          el.classList?.contains('react-flow__resize-control')
+        ),
     };
     return format === 'png' ? await toPng(viewportEl, options) : await toSvg(viewportEl, options);
   } finally {

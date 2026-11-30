@@ -15,7 +15,6 @@ import { PriorityBadge, StatusBadge } from './taskVisuals';
 
 type FCNodeProps = NodeProps<Node<FCNodeData>>;
 
-
 /** Commit an inline edit as one undo step, then continue the mind-map flow if Tab was pressed. */
 function useCommit(id: ID, field: 'title' | 'description') {
   return useCallback(
@@ -60,19 +59,38 @@ export const IdeaNode = memo(function IdeaNode({ id, data, selected }: FCNodePro
   const root = data.isRoot;
   const colored = node.color !== 'neutral';
   return (
-    <div className={cn('group relative', selected && 'selected', `nc-${node.color}`, isFresh(node) && 'animate-pop-in')}>
+    <div
+      className={cn(
+        'group relative',
+        selected && 'selected',
+        `nc-${node.color}`,
+        isFresh(node) && 'animate-pop-in',
+      )}
+    >
       <NodeHandles />
       <div
         className={cn(
           'rounded-lg border bg-elevated text-fg shadow-node transition-[box-shadow,border-color]',
-          root ? 'min-w-[160px] max-w-[340px] border-2 px-5 py-3.5' : 'min-w-[120px] max-w-[300px] px-3.5 py-2.5',
+          root
+            ? 'min-w-[160px] max-w-[340px] border-2 px-5 py-3.5'
+            : 'min-w-[120px] max-w-[300px] px-3.5 py-2.5',
           colored && !root && 'border-l-[3px]',
           selected ? 'ring-2 ring-accent ring-offset-1 ring-offset-canvas' : '',
           !colored && 'border-line-strong',
         )}
         style={
           colored
-            ? { borderColor: root ? 'rgb(var(--nc))' : undefined, borderLeftColor: 'rgb(var(--nc))', ...(root ? {} : { borderTopColor: 'rgb(var(--fc-border-strong))', borderRightColor: 'rgb(var(--fc-border-strong))', borderBottomColor: 'rgb(var(--fc-border-strong))' }) }
+            ? {
+                borderColor: root ? 'rgb(var(--nc))' : undefined,
+                borderLeftColor: 'rgb(var(--nc))',
+                ...(root
+                  ? {}
+                  : {
+                      borderTopColor: 'rgb(var(--fc-border-strong))',
+                      borderRightColor: 'rgb(var(--fc-border-strong))',
+                      borderBottomColor: 'rgb(var(--fc-border-strong))',
+                    }),
+              }
             : undefined
         }
       >
@@ -84,11 +102,23 @@ export const IdeaNode = memo(function IdeaNode({ id, data, selected }: FCNodePro
               className={cn('mt-0.5 shrink-0', colored ? 'text-[rgb(var(--nc))]' : 'text-muted')}
             />
           )}
-          <div className={cn('min-w-0 flex-1 break-words', root ? 'text-base font-semibold' : 'text-sm font-medium')}>
+          <div
+            className={cn(
+              'min-w-0 flex-1 break-words',
+              root ? 'text-base font-semibold' : 'text-sm font-medium',
+            )}
+          >
             {editing ? (
-              <InlineEditor value={node.title} placeholder="Idea" onCommit={commit} className={root ? 'text-base font-semibold' : 'text-sm font-medium'} />
+              <InlineEditor
+                value={node.title}
+                placeholder="Idea"
+                onCommit={commit}
+                className={root ? 'text-base font-semibold' : 'text-sm font-medium'}
+              />
             ) : (
-              <span className={cn(!node.title && 'text-subtle')}>{node.title || 'Untitled idea'}</span>
+              <span className={cn(!node.title && 'text-subtle')}>
+                {node.title || 'Untitled idea'}
+              </span>
             )}
           </div>
         </div>
@@ -97,7 +127,12 @@ export const IdeaNode = memo(function IdeaNode({ id, data, selected }: FCNodePro
         )}
         <Tags tags={node.tags} />
       </div>
-      <CollapseToggle id={id} collapsed={node.collapsed} childCount={data.childCount} vertical={data.childrenBelow} />
+      <CollapseToggle
+        id={id}
+        collapsed={node.collapsed}
+        childCount={data.childCount}
+        vertical={data.childrenBelow}
+      />
       <AddChildButton id={id} selected={!!selected && !editing} />
     </div>
   );
@@ -116,7 +151,14 @@ export const TaskNode = memo(function TaskNode({ id, data, selected }: FCNodePro
   const overdue = isOverdue(t);
   const doneSubs = t.subtasks.filter((s) => s.done).length;
   return (
-    <div className={cn('group relative', selected && 'selected', `nc-${node.color}`, isFresh(node) && 'animate-pop-in')}>
+    <div
+      className={cn(
+        'group relative',
+        selected && 'selected',
+        `nc-${node.color}`,
+        isFresh(node) && 'animate-pop-in',
+      )}
+    >
       <NodeHandles />
       <div
         className={cn(
@@ -140,14 +182,21 @@ export const TaskNode = memo(function TaskNode({ id, data, selected }: FCNodePro
             onDoubleClick={(e) => e.stopPropagation()}
             className={cn(
               'nodrag mt-0.5 flex h-4 w-4 shrink-0 items-center justify-center rounded border transition-colors',
-              done ? 'border-success bg-success text-white' : 'border-line-strong hover:border-accent',
+              done
+                ? 'border-success bg-success text-white'
+                : 'border-line-strong hover:border-accent',
             )}
           >
             {done && <Check size={11} strokeWidth={3} />}
           </button>
           <div className="min-w-0 flex-1 break-words text-sm font-medium">
             {editing ? (
-              <InlineEditor value={node.title} placeholder="Task" onCommit={commit} className="text-sm font-medium" />
+              <InlineEditor
+                value={node.title}
+                placeholder="Task"
+                onCommit={commit}
+                className="text-sm font-medium"
+              />
             ) : (
               <span className={cn(done && 'text-muted line-through', !node.title && 'text-subtle')}>
                 {node.title || 'Untitled task'}
@@ -160,11 +209,16 @@ export const TaskNode = memo(function TaskNode({ id, data, selected }: FCNodePro
           <PriorityBadge priority={t.priority} />
           {t.dueDate && (
             <span
-              className={cn('inline-flex items-center gap-1 text-2xs', overdue ? 'font-semibold text-danger' : 'text-muted')}
+              className={cn(
+                'inline-flex items-center gap-1 text-2xs',
+                overdue ? 'font-semibold text-danger' : 'text-muted',
+              )}
               title={formatDay(t.dueDate, dateFormat)}
             >
               <CalendarDays size={12} aria-hidden />
-              {overdue ? `Overdue · ${formatDay(t.dueDate, dateFormat)}` : describeDue(t.dueDate, todayISODay())}
+              {overdue
+                ? `Overdue · ${formatDay(t.dueDate, dateFormat)}`
+                : describeDue(t.dueDate, todayISODay())}
             </span>
           )}
           {t.subtasks.length > 0 && (
@@ -174,7 +228,10 @@ export const TaskNode = memo(function TaskNode({ id, data, selected }: FCNodePro
             </span>
           )}
           {data.blockedBy > 0 && !done && (
-            <span className="inline-flex items-center gap-1 text-2xs font-medium text-warning" title="Waiting on unfinished prerequisite tasks">
+            <span
+              className="inline-flex items-center gap-1 text-2xs font-medium text-warning"
+              title="Waiting on unfinished prerequisite tasks"
+            >
               <Link2 size={12} aria-hidden />
               Waiting on {data.blockedBy}
             </span>
@@ -187,7 +244,12 @@ export const TaskNode = memo(function TaskNode({ id, data, selected }: FCNodePro
         )}
         <Tags tags={node.tags} />
       </div>
-      <CollapseToggle id={id} collapsed={node.collapsed} childCount={data.childCount} vertical={data.childrenBelow} />
+      <CollapseToggle
+        id={id}
+        collapsed={node.collapsed}
+        childCount={data.childCount}
+        vertical={data.childrenBelow}
+      />
       <AddChildButton id={id} selected={!!selected && !editing} />
     </div>
   );
@@ -200,7 +262,14 @@ export const StickyNode = memo(function StickyNode({ id, selected }: FCNodeProps
   const commit = useCommit(id, 'description');
   if (!node) return null;
   return (
-    <div className={cn('group relative h-full w-full', selected && 'selected', `nc-${node.color}`, isFresh(node) && 'animate-pop-in')}>
+    <div
+      className={cn(
+        'group relative h-full w-full',
+        selected && 'selected',
+        `nc-${node.color}`,
+        isFresh(node) && 'animate-pop-in',
+      )}
+    >
       <NodeResizer
         isVisible={!!selected}
         minWidth={120}
@@ -215,10 +284,19 @@ export const StickyNode = memo(function StickyNode({ id, selected }: FCNodeProps
           'scrollbar-thin h-full w-full overflow-auto rounded-md p-3 text-sm leading-relaxed text-fg shadow-node',
           selected && 'ring-2 ring-accent ring-offset-1 ring-offset-canvas',
         )}
-        style={{ background: 'color-mix(in srgb, rgb(var(--nc)) var(--fc-sticky-mix), var(--fc-sticky-base))' }}
+        style={{
+          background:
+            'color-mix(in srgb, rgb(var(--nc)) var(--fc-sticky-mix), var(--fc-sticky-base))',
+        }}
       >
         {editing ? (
-          <InlineEditor value={node.description} placeholder="Write a note…" multiline onCommit={commit} className="text-sm leading-relaxed" />
+          <InlineEditor
+            value={node.description}
+            placeholder="Write a note…"
+            multiline
+            onCommit={commit}
+            className="text-sm leading-relaxed"
+          />
         ) : (
           <p className={cn('whitespace-pre-wrap break-words', !node.description && 'text-fg/50')}>
             {node.description || 'Double-click to write'}
@@ -238,16 +316,25 @@ export const TextNode = memo(function TextNode({ id, selected }: FCNodeProps) {
     <div
       className={cn(
         'group relative min-w-[60px] max-w-[480px] rounded px-1.5 py-1 text-base font-semibold text-fg',
-        selected ? 'outline-dashed outline-1 outline-accent' : 'hover:outline-dashed hover:outline-1 hover:outline-line-strong',
+        selected
+          ? 'outline-dashed outline-1 outline-accent'
+          : 'hover:outline-dashed hover:outline-1 hover:outline-line-strong',
         `nc-${node.color}`,
       )}
       style={node.color !== 'neutral' ? { color: 'rgb(var(--nc))' } : undefined}
     >
       <NodeHandles />
       {editing ? (
-        <InlineEditor value={node.title} placeholder="Text" onCommit={commit} className="text-base font-semibold" />
+        <InlineEditor
+          value={node.title}
+          placeholder="Text"
+          onCommit={commit}
+          className="text-base font-semibold"
+        />
       ) : (
-        <span className={cn('whitespace-pre-wrap break-words', !node.title && 'text-subtle')}>{node.title || 'Text'}</span>
+        <span className={cn('whitespace-pre-wrap break-words', !node.title && 'text-subtle')}>
+          {node.title || 'Text'}
+        </span>
       )}
     </div>
   );

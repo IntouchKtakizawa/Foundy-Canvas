@@ -16,7 +16,7 @@ First public foundation release.
 - **Infinite canvas** (React Flow): idea, task, sticky-note and text nodes; four-sided connection handles; select and hand tools; `Space`-drag panning; multi-select; drag; resize sticky notes; snap to grid; minimap; fit view; zoom controls; canvas lock; context menus; copy / cut / paste (plain text becomes ideas); duplicate; align & distribute; spatial keyboard navigation.
 - **Connections**: curved / straight / elbow shapes, arrows, dashed lines, colours, labels, semantic relationship types; duplicate, self and circular-dependency connections are rejected.
 - **Mind mapping**: `Tab` child, `Enter` sibling, collapse / expand, focus on branch, horizontal / vertical / radial auto layout as a single undoable step.
-- **Planning**: idea ↔ task conversion without data loss, convert a whole branch, statuses, priorities, start / due dates, manual or subtask-derived progress, subtasks, dependency tracking ("waiting on") separate from the manual *Blocked* status, overdue indicators.
+- **Planning**: idea ↔ task conversion without data loss, convert a whole branch, statuses, priorities, start / due dates, manual or subtask-derived progress, subtasks, dependency tracking ("waiting on") separate from the manual _Blocked_ status, overdue indicators.
 - **Kanban board**: drag & drop (mouse, touch, keyboard), quick add per column, filter by text / priority / tag, sort, show / hide completed.
 - **Task list**: sortable table, inline editing of title, status, priority, due date and tags, bulk status / priority / delete.
 - **Command palette** (`⌘/Ctrl K`): fuzzy search with highlighting across commands, nodes in every project, projects and templates; type filters; recent searches.

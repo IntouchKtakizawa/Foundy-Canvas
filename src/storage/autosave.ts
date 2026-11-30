@@ -13,7 +13,11 @@ interface SaveState {
   lastSavedAt: string | null;
 }
 
-export const useSaveStatus = create<SaveState>(() => ({ status: 'idle', error: null, lastSavedAt: null }));
+export const useSaveStatus = create<SaveState>(() => ({
+  status: 'idle',
+  error: null,
+  lastSavedAt: null,
+}));
 
 const DEBOUNCE_MS = 400;
 const MAX_WAIT_MS = 2500;
@@ -46,7 +50,12 @@ class Autosaver {
     this.unsubscribe = useDocument.subscribe((state, prev) => {
       if (this.suppress || !state.project) return;
       if (!this.baseline || this.baseline.projectId !== state.project.id) return;
-      if (state.nodes === prev.nodes && state.edges === prev.edges && state.project === prev.project) return;
+      if (
+        state.nodes === prev.nodes &&
+        state.edges === prev.edges &&
+        state.project === prev.project
+      )
+        return;
       this.schedule();
     });
     if (typeof window !== 'undefined') {
@@ -112,14 +121,25 @@ class Autosaver {
     const s = useDocument.getState();
     if (!base || !s.project || s.project.id !== base.projectId) return;
 
-    const changes: DocumentChanges = { putNodes: [], deleteNodes: [], putEdges: [], deleteEdges: [] };
-    for (const [id, node] of Object.entries(s.nodes)) if (base.nodes[id] !== node) changes.putNodes.push(node);
+    const changes: DocumentChanges = {
+      putNodes: [],
+      deleteNodes: [],
+      putEdges: [],
+      deleteEdges: [],
+    };
+    for (const [id, node] of Object.entries(s.nodes))
+      if (base.nodes[id] !== node) changes.putNodes.push(node);
     for (const id of Object.keys(base.nodes)) if (!s.nodes[id]) changes.deleteNodes.push(id);
-    for (const [id, edge] of Object.entries(s.edges)) if (base.edges[id] !== edge) changes.putEdges.push(edge);
+    for (const [id, edge] of Object.entries(s.edges))
+      if (base.edges[id] !== edge) changes.putEdges.push(edge);
     for (const id of Object.keys(base.edges)) if (!s.edges[id]) changes.deleteEdges.push(id);
 
     const contentChanged =
-      changes.putNodes.length + changes.deleteNodes.length + changes.putEdges.length + changes.deleteEdges.length > 0;
+      changes.putNodes.length +
+        changes.deleteNodes.length +
+        changes.putEdges.length +
+        changes.deleteEdges.length >
+      0;
     let project = s.project;
     if (contentChanged) {
       project = { ...project, updatedAt: nowISO() };
@@ -144,8 +164,14 @@ class Autosaver {
         this.firstPendingAt = 0;
         const latest = useDocument.getState();
         const stillDirty =
-          latest.nodes !== snapshot.nodes || latest.edges !== snapshot.edges || latest.project !== snapshot.project;
-        useSaveStatus.setState({ status: stillDirty ? 'unsaved' : 'saved', error: null, lastSavedAt: nowISO() });
+          latest.nodes !== snapshot.nodes ||
+          latest.edges !== snapshot.edges ||
+          latest.project !== snapshot.project;
+        useSaveStatus.setState({
+          status: stillDirty ? 'unsaved' : 'saved',
+          error: null,
+          lastSavedAt: nowISO(),
+        });
         if (stillDirty) this.schedule();
       })
       .catch((error: unknown) => {

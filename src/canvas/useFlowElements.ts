@@ -44,7 +44,8 @@ export function useFlowElements() {
   const forest = useMemo(() => buildForest(Object.values(edges)), [edges]);
   const childSide = useMemo(() => {
     const map = new Map<ID, string | null>();
-    for (const e of Object.values(edges)) if (e.kind === 'branch' && !map.has(e.source)) map.set(e.source, e.sourceHandle);
+    for (const e of Object.values(edges))
+      if (e.kind === 'branch' && !map.has(e.source)) map.set(e.source, e.sourceHandle);
     return map;
   }, [edges]);
   const hidden = useMemo(() => hiddenByCollapse(nodes, forest), [nodes, forest]);
@@ -101,12 +102,22 @@ export function useFlowElements() {
         ...(m ? { measured: m } : {}),
         // Estimated size until React Flow measures the node, so new nodes are visible
         // (and focusable for inline editing) on their very first frame.
-        ...(!m && !(n.width && n.height) ? { initialWidth: est.width, initialHeight: est.height } : {}),
+        ...(!m && !(n.width && n.height)
+          ? { initialWidth: est.width, initialHeight: est.height }
+          : {}),
         ariaLabel: `${n.kind === 'task' ? 'Task' : n.kind === 'sticky' ? 'Note' : n.kind === 'text' ? 'Text' : 'Idea'}: ${
           n.kind === 'sticky' ? n.description.slice(0, 80) || 'empty' : n.title || 'untitled'
         }`,
       };
-      next.set(n.id, { src: n, selected: isSel, hidden: isHidden, dimmed, measured: m, dataKey, rf });
+      next.set(n.id, {
+        src: n,
+        selected: isSel,
+        hidden: isHidden,
+        dimmed,
+        measured: m,
+        dataKey,
+        rf,
+      });
       out.push(rf);
     }
     nodeCache.current = next;
@@ -123,7 +134,13 @@ export function useFlowElements() {
       const isHidden = hidden.has(e.source) || hidden.has(e.target);
       const dimmed = !!focusSet && !(focusSet.has(e.source) && focusSet.has(e.target));
       const prev = edgeCache.current.get(e.id);
-      if (prev && prev.src === e && prev.selected === isSel && prev.hidden === isHidden && prev.dimmed === dimmed) {
+      if (
+        prev &&
+        prev.src === e &&
+        prev.selected === isSel &&
+        prev.hidden === isHidden &&
+        prev.dimmed === dimmed
+      ) {
         next.set(e.id, prev);
         out.push(prev.rf);
         continue;
@@ -141,7 +158,8 @@ export function useFlowElements() {
         hidden: isHidden,
         className: dimmed ? 'fc-dimmed' : undefined,
         markerEnd: e.direction !== 'none' ? marker : undefined,
-        markerStart: e.direction === 'both' ? { ...marker, orient: 'auto-start-reverse' } : undefined,
+        markerStart:
+          e.direction === 'both' ? { ...marker, orient: 'auto-start-reverse' } : undefined,
         data: { edgeId: e.id },
         ariaLabel: `Connection${e.label ? `: ${e.label}` : ''}`,
       };

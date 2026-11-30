@@ -49,7 +49,13 @@ export function AutoTextarea({
   );
 }
 
-export function TagInput({ tags, onChange }: { tags: string[]; onChange: (tags: string[]) => void }) {
+export function TagInput({
+  tags,
+  onChange,
+}: {
+  tags: string[];
+  onChange: (tags: string[]) => void;
+}) {
   const [draft, setDraft] = useState('');
   // Suggestions are gathered when the field gets focus instead of on every canvas change.
   const [suggestions, setSuggestions] = useState<string[]>([]);
@@ -67,9 +73,16 @@ export function TagInput({ tags, onChange }: { tags: string[]; onChange: (tags: 
   return (
     <div className="flex min-h-8 flex-wrap items-center gap-1 rounded-md border border-line bg-elevated px-1.5 py-1 focus-within:border-accent focus-within:ring-2 focus-within:ring-accent/25">
       {tags.map((t) => (
-        <span key={t} className="inline-flex items-center gap-0.5 rounded bg-surface py-0.5 pl-1.5 pr-0.5 text-xs text-fg">
+        <span
+          key={t}
+          className="inline-flex items-center gap-0.5 rounded bg-surface py-0.5 pl-1.5 pr-0.5 text-xs text-fg"
+        >
           #{t}
-          <button aria-label={`Remove tag ${t}`} onClick={() => onChange(tags.filter((x) => x !== t))} className="rounded p-0.5 text-muted hover:bg-hover hover:text-fg">
+          <button
+            aria-label={`Remove tag ${t}`}
+            onClick={() => onChange(tags.filter((x) => x !== t))}
+            className="rounded p-0.5 text-muted hover:bg-hover hover:text-fg"
+          >
             <X size={11} />
           </button>
         </span>
@@ -105,7 +118,13 @@ export function TagInput({ tags, onChange }: { tags: string[]; onChange: (tags: 
   );
 }
 
-export function SubtaskList({ subtasks, onChange }: { subtasks: Subtask[]; onChange: (s: Subtask[], coalesce?: string) => void }) {
+export function SubtaskList({
+  subtasks,
+  onChange,
+}: {
+  subtasks: Subtask[];
+  onChange: (s: Subtask[], coalesce?: string) => void;
+}) {
   const [draft, setDraft] = useState('');
   const add = () => {
     const title = draft.trim();
@@ -121,7 +140,9 @@ export function SubtaskList({ subtasks, onChange }: { subtasks: Subtask[]; onCha
             type="checkbox"
             aria-label={`Subtask done: ${s.title}`}
             checked={s.done}
-            onChange={() => onChange(subtasks.map((x) => (x.id === s.id ? { ...x, done: !x.done } : x)))}
+            onChange={() =>
+              onChange(subtasks.map((x) => (x.id === s.id ? { ...x, done: !x.done } : x)))
+            }
             className="h-4 w-4 shrink-0 cursor-pointer accent-[rgb(var(--fc-accent))]"
           />
           <input
@@ -129,11 +150,16 @@ export function SubtaskList({ subtasks, onChange }: { subtasks: Subtask[]; onCha
             value={s.title}
             onChange={(e) =>
               onChange(
-                subtasks.map((x) => (x.id === s.id ? { ...x, title: e.target.value.slice(0, 500) } : x)),
+                subtasks.map((x) =>
+                  x.id === s.id ? { ...x, title: e.target.value.slice(0, 500) } : x,
+                ),
                 `subtask-${s.id}`,
               )
             }
-            className={cn('h-7 min-w-0 flex-1 rounded border border-transparent bg-transparent px-1 text-sm hover:border-line focus:border-accent focus:outline-none focus-visible:outline-none', s.done && 'text-muted line-through')}
+            className={cn(
+              'h-7 min-w-0 flex-1 rounded border border-transparent bg-transparent px-1 text-sm hover:border-line focus:border-accent focus:outline-none focus-visible:outline-none',
+              s.done && 'text-muted line-through',
+            )}
           />
           <button
             aria-label={`Delete subtask ${s.title}`}
@@ -165,7 +191,13 @@ export function SubtaskList({ subtasks, onChange }: { subtasks: Subtask[]; onCha
   );
 }
 
-export function IconPicker({ value, onChange }: { value: NodeIcon; onChange: (icon: NodeIcon) => void }) {
+export function IconPicker({
+  value,
+  onChange,
+}: {
+  value: NodeIcon;
+  onChange: (icon: NodeIcon) => void;
+}) {
   return (
     <div role="radiogroup" aria-label="Icon" className="grid grid-cols-8 gap-1">
       {NODE_ICONS.map((icon) => (
@@ -178,7 +210,9 @@ export function IconPicker({ value, onChange }: { value: NodeIcon; onChange: (ic
           onClick={() => onChange(icon)}
           className={cn(
             'flex h-7 w-7 items-center justify-center rounded-md border text-muted transition-colors hover:text-fg',
-            value === icon ? 'border-accent bg-accent/10 text-fg' : 'border-transparent hover:bg-hover',
+            value === icon
+              ? 'border-accent bg-accent/10 text-fg'
+              : 'border-transparent hover:bg-hover',
           )}
         >
           {icon === 'none' ? <X size={13} /> : <NodeIconGlyph icon={icon} size={15} />}
@@ -188,7 +222,15 @@ export function IconPicker({ value, onChange }: { value: NodeIcon; onChange: (ic
   );
 }
 
-export function Section({ title, children, action }: { title: string; children: React.ReactNode; action?: React.ReactNode }) {
+export function Section({
+  title,
+  children,
+  action,
+}: {
+  title: string;
+  children: React.ReactNode;
+  action?: React.ReactNode;
+}) {
   return (
     <section className="border-t border-line px-4 py-3 first:border-t-0">
       <div className="mb-2 flex items-center justify-between">

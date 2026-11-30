@@ -94,7 +94,8 @@ export function Sidebar({ mobile, onNavigate }: { mobile?: boolean; onNavigate?:
     [setPref, width],
   );
 
-  const cycleTheme = () => setPref('theme', theme === 'system' ? 'light' : theme === 'light' ? 'dark' : 'system');
+  const cycleTheme = () =>
+    setPref('theme', theme === 'system' ? 'light' : theme === 'light' ? 'dark' : 'system');
   const ThemeIcon = theme === 'system' ? Monitor : theme === 'light' ? Sun : Moon;
 
   return (
@@ -104,11 +105,20 @@ export function Sidebar({ mobile, onNavigate }: { mobile?: boolean; onNavigate?:
       style={{ width: mobile ? 280 : width }}
     >
       <div className="flex h-12 items-center justify-between gap-2 px-3">
-        <NavLink to="/" onClick={onNavigate} className="min-w-0 rounded-md focus-visible:outline-offset-4">
+        <NavLink
+          to="/"
+          onClick={onNavigate}
+          className="min-w-0 rounded-md focus-visible:outline-offset-4"
+        >
           <Wordmark />
         </NavLink>
         {!mobile && (
-          <IconButton label="Collapse sidebar" size="sm" onClick={() => setPref('sidebarCollapsed', true)} tooltipSide="right">
+          <IconButton
+            label="Collapse sidebar"
+            size="sm"
+            onClick={() => setPref('sidebarCollapsed', true)}
+            tooltipSide="right"
+          >
             <PanelLeftClose size={16} />
           </IconButton>
         )}
@@ -157,7 +167,12 @@ export function Sidebar({ mobile, onNavigate }: { mobile?: boolean; onNavigate?:
         <Section
           title="Folders"
           action={
-            <IconButton label="New folder" size="sm" onClick={() => setNewFolderOpen(true)} tooltipSide="right">
+            <IconButton
+              label="New folder"
+              size="sm"
+              onClick={() => setNewFolderOpen(true)}
+              tooltipSide="right"
+            >
               <FolderPlus size={14} />
             </IconButton>
           }
@@ -166,7 +181,12 @@ export function Sidebar({ mobile, onNavigate }: { mobile?: boolean; onNavigate?:
           {[...folders]
             .sort((a, b) => a.name.localeCompare(b.name))
             .map((f) => (
-              <FolderTree key={f.id} folder={f} projects={active.filter((p) => p.folderId === f.id)} onNavigate={onNavigate} />
+              <FolderTree
+                key={f.id}
+                folder={f}
+                projects={active.filter((p) => p.folderId === f.id)}
+                onNavigate={onNavigate}
+              />
             ))}
         </Section>
       </div>
@@ -203,7 +223,15 @@ export function Sidebar({ mobile, onNavigate }: { mobile?: boolean; onNavigate?:
   );
 }
 
-function Section({ title, action, children }: { title: string; action?: React.ReactNode; children: React.ReactNode }) {
+function Section({
+  title,
+  action,
+  children,
+}: {
+  title: string;
+  action?: React.ReactNode;
+  children: React.ReactNode;
+}) {
   return (
     <div className="mt-4">
       <div className="flex h-7 items-center justify-between px-2">
@@ -215,7 +243,15 @@ function Section({ title, action, children }: { title: string; action?: React.Re
   );
 }
 
-function ProjectLink({ project, onNavigate, indent }: { project: Project; onNavigate?: () => void; indent?: boolean }) {
+function ProjectLink({
+  project,
+  onNavigate,
+  indent,
+}: {
+  project: Project;
+  onNavigate?: () => void;
+  indent?: boolean;
+}) {
   return (
     <li>
       <NavLink
@@ -231,7 +267,15 @@ function ProjectLink({ project, onNavigate, indent }: { project: Project; onNavi
   );
 }
 
-function FolderTree({ folder, projects, onNavigate }: { folder: Folder; projects: Project[]; onNavigate?: () => void }) {
+function FolderTree({
+  folder,
+  projects,
+  onNavigate,
+}: {
+  folder: Folder;
+  projects: Project[];
+  onNavigate?: () => void;
+}) {
   const navigate = useNavigate();
   const [renameOpen, setRenameOpen] = useState(false);
   const [deleteOpen, setDeleteOpen] = useState(false);
@@ -243,7 +287,10 @@ function FolderTree({ folder, projects, onNavigate }: { folder: Folder; projects
           aria-expanded={!folder.collapsed}
           onClick={() => void library.toggleFolder(folder)}
         >
-          <ChevronRight size={14} className={cn('shrink-0 transition-transform', !folder.collapsed && 'rotate-90')} />
+          <ChevronRight
+            size={14}
+            className={cn('shrink-0 transition-transform', !folder.collapsed && 'rotate-90')}
+          />
           <FolderIcon size={15} className="shrink-0" aria-hidden />
           <span className="truncate">{folder.name}</span>
           <span className="ml-auto text-2xs text-subtle">{projects.length}</span>

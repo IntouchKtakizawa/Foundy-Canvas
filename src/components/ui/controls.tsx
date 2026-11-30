@@ -3,7 +3,15 @@ import { ChevronDown } from 'lucide-react';
 import { NODE_COLORS, type NodeColor } from '@/types/domain';
 import { cn } from '@/utilities/cn';
 
-export function Field({ label, children, hint }: { label: string; children: ReactNode; hint?: ReactNode }) {
+export function Field({
+  label,
+  children,
+  hint,
+}: {
+  label: string;
+  children: ReactNode;
+  hint?: ReactNode;
+}) {
   return (
     <div className="block">
       <span className="fc-label">{label}</span>
@@ -16,13 +24,14 @@ export function Field({ label, children, hint }: { label: string; children: Reac
 export function Select({ className, children, ...rest }: SelectHTMLAttributes<HTMLSelectElement>) {
   return (
     <div className={cn('relative', className)}>
-      <select
-        className="fc-input cursor-pointer appearance-none pr-7"
-        {...rest}
-      >
+      <select className="fc-input cursor-pointer appearance-none pr-7" {...rest}>
         {children}
       </select>
-      <ChevronDown size={14} className="pointer-events-none absolute right-2 top-1/2 -translate-y-1/2 text-muted" aria-hidden />
+      <ChevronDown
+        size={14}
+        className="pointer-events-none absolute right-2 top-1/2 -translate-y-1/2 text-muted"
+        aria-hidden
+      />
     </div>
   );
 }
@@ -80,7 +89,11 @@ export function Segmented<T extends string>({
   size?: 'sm' | 'md';
 }) {
   return (
-    <div role="radiogroup" aria-label={label} className="inline-flex rounded-md border border-line bg-surface p-0.5">
+    <div
+      role="radiogroup"
+      aria-label={label}
+      className="inline-flex rounded-md border border-line bg-surface p-0.5"
+    >
       {options.map((o) => (
         <button
           key={o.value}
@@ -116,7 +129,13 @@ export const COLOR_LABELS: Record<NodeColor, string> = {
   rose: 'Rose',
 };
 
-export function ColorSwatches({ value, onChange }: { value: NodeColor; onChange: (c: NodeColor) => void }) {
+export function ColorSwatches({
+  value,
+  onChange,
+}: {
+  value: NodeColor;
+  onChange: (c: NodeColor) => void;
+}) {
   return (
     <div role="radiogroup" aria-label="Colour" className="flex flex-wrap gap-1.5">
       {NODE_COLORS.map((c) => (
@@ -157,7 +176,9 @@ export function EmptyState({
   className?: string;
 }) {
   return (
-    <div className={cn('flex flex-col items-center justify-center px-6 py-12 text-center', className)}>
+    <div
+      className={cn('flex flex-col items-center justify-center px-6 py-12 text-center', className)}
+    >
       {icon && <div className="mb-3 text-subtle [&>svg]:h-8 [&>svg]:w-8">{icon}</div>}
       <h3 className="text-sm font-semibold text-fg">{title}</h3>
       {description && <p className="mt-1 max-w-sm text-sm text-muted">{description}</p>}
@@ -166,7 +187,15 @@ export function EmptyState({
   );
 }
 
-export function ProgressBar({ value, label, className }: { value: number; label?: string; className?: string }) {
+export function ProgressBar({
+  value,
+  label,
+  className,
+}: {
+  value: number;
+  label?: string;
+  className?: string;
+}) {
   const v = Math.max(0, Math.min(100, value));
   return (
     <div
@@ -177,7 +206,10 @@ export function ProgressBar({ value, label, className }: { value: number; label?
       aria-label={label ?? 'Progress'}
       className={cn('h-1.5 w-full overflow-hidden rounded-full bg-line', className)}
     >
-      <div className="h-full rounded-full bg-accent transition-[width] duration-300" style={{ width: `${v}%` }} />
+      <div
+        className="h-full rounded-full bg-accent transition-[width] duration-300"
+        style={{ width: `${v}%` }}
+      />
     </div>
   );
 }

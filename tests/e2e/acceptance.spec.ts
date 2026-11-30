@@ -30,7 +30,9 @@ const node = (page: Page, text: string) => page.locator('.react-flow__node', { h
 test('V0.1 acceptance workflow', async ({ page }, testInfo) => {
   // 1. Open FoundyCanvas
   await page.goto('app/');
-  await expect(page.getByRole('heading', { name: /Good (morning|afternoon|evening)/ })).toBeVisible();
+  await expect(
+    page.getByRole('heading', { name: /Good (morning|afternoon|evening)/ }),
+  ).toBeVisible();
 
   // 2. Create a new project
   await page.getByRole('button', { name: 'New project' }).first().click();
@@ -102,7 +104,10 @@ test('V0.1 acceptance workflow', async ({ page }, testInfo) => {
   await page.reload();
   await expect(node(page, 'Launch plan')).toBeVisible();
   await expect(node(page, 'Research users')).toBeVisible();
-  await expect(node(page, 'Write announcement').getByRole('checkbox')).toHaveAttribute('aria-checked', 'true');
+  await expect(node(page, 'Write announcement').getByRole('checkbox')).toHaveAttribute(
+    'aria-checked',
+    'true',
+  );
 
   // 14. Export the project
   await page.getByRole('button', { name: 'Export' }).click();
@@ -121,7 +126,10 @@ test('V0.1 acceptance workflow', async ({ page }, testInfo) => {
   await chooser.setFiles(file);
   await expect(page.getByLabel('Project name')).toHaveValue(/\(imported\)$/);
   await expect(page.locator('.react-flow__node')).toHaveCount(3);
-  await expect(node(page, 'Write announcement').getByRole('checkbox')).toHaveAttribute('aria-checked', 'true');
+  await expect(node(page, 'Write announcement').getByRole('checkbox')).toHaveAttribute(
+    'aria-checked',
+    'true',
+  );
 
   // 16. Switch between light and dark themes
   await page.getByRole('link', { name: 'Settings' }).click();
@@ -156,6 +164,8 @@ test('templates create real, editable content', async ({ page }) => {
   await page.getByRole('tab', { name: 'List view' }).click();
   await expect(page.getByRole('table')).toBeVisible();
   await expect(page.getByLabel('Task title').first()).toBeVisible();
-  const titles = await page.getByLabel('Task title').evaluateAll((els) => els.map((e) => (e as HTMLInputElement).value));
+  const titles = await page
+    .getByLabel('Task title')
+    .evaluateAll((els) => els.map((e) => (e as HTMLInputElement).value));
   expect(titles).toContain('Implement');
 });

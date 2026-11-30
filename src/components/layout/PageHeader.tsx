@@ -12,11 +12,19 @@ export function NavToggle() {
   const setMobileNavOpen = useUI((s) => s.setMobileNavOpen);
   return (
     <>
-      <IconButton label="Open navigation" className="md:hidden" onClick={() => setMobileNavOpen(true)}>
+      <IconButton
+        label="Open navigation"
+        className="md:hidden"
+        onClick={() => setMobileNavOpen(true)}
+      >
         <MenuIcon size={18} />
       </IconButton>
       {collapsed && !focusMode && (
-        <IconButton label="Expand sidebar" className="hidden md:inline-flex" onClick={() => setPref('sidebarCollapsed', false)}>
+        <IconButton
+          label="Expand sidebar"
+          className="hidden md:inline-flex"
+          onClick={() => setPref('sidebarCollapsed', false)}
+        >
           <PanelLeftOpen size={16} />
         </IconButton>
       )}
@@ -24,7 +32,15 @@ export function NavToggle() {
   );
 }
 
-export function PageHeader({ title, subtitle, actions }: { title: ReactNode; subtitle?: ReactNode; actions?: ReactNode }) {
+export function PageHeader({
+  title,
+  subtitle,
+  actions,
+}: {
+  title: ReactNode;
+  subtitle?: ReactNode;
+  actions?: ReactNode;
+}) {
   return (
     <header className="flex flex-wrap items-center gap-3 border-b border-line px-4 py-3 md:px-6">
       <NavToggle />

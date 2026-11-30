@@ -31,9 +31,12 @@ export const useToasts = create<ToastState>((set, get) => ({
 }));
 
 export const toast = {
-  info: (message: string, detail?: string) => useToasts.getState().push({ message, detail, tone: 'info' }),
-  success: (message: string, detail?: string) => useToasts.getState().push({ message, detail, tone: 'success' }),
-  error: (message: string, detail?: string) => useToasts.getState().push({ message, detail, tone: 'error' }),
+  info: (message: string, detail?: string) =>
+    useToasts.getState().push({ message, detail, tone: 'info' }),
+  success: (message: string, detail?: string) =>
+    useToasts.getState().push({ message, detail, tone: 'success' }),
+  error: (message: string, detail?: string) =>
+    useToasts.getState().push({ message, detail, tone: 'error' }),
   action: (message: string, action: { label: string; run: () => void }) =>
     useToasts.getState().push({ message, tone: 'info', action }, 6000),
 };
@@ -49,47 +52,51 @@ export function Toaster() {
       role="region"
       aria-label="Notifications"
     >
-        {toasts.map((t) => {
-          const Icon = ICONS[t.tone];
-          return (
-            <div
-              key={t.id}
-              role={t.tone === 'error' ? 'alert' : 'status'}
-              className="pointer-events-auto flex animate-pop-in items-start gap-2.5 rounded-lg border border-line bg-elevated px-3 py-2.5 text-sm shadow-pop"
-            >
-              <Icon
-                size={16}
-                className={cn(
-                  'mt-0.5 shrink-0',
-                  t.tone === 'error' ? 'text-danger' : t.tone === 'success' ? 'text-success' : 'text-muted',
-                )}
-                aria-hidden
-              />
-              <div className="min-w-0 flex-1">
-                <p className="text-fg">{t.message}</p>
-                {t.detail && <p className="mt-0.5 text-xs text-muted">{t.detail}</p>}
-              </div>
-              {t.action && (
-                <button
-                  className="rounded px-1.5 py-0.5 text-xs font-medium text-accent-text hover:bg-hover"
-                  onClick={() => {
-                    t.action!.run();
-                    dismiss(t.id);
-                  }}
-                >
-                  {t.action.label}
-                </button>
+      {toasts.map((t) => {
+        const Icon = ICONS[t.tone];
+        return (
+          <div
+            key={t.id}
+            role={t.tone === 'error' ? 'alert' : 'status'}
+            className="pointer-events-auto flex animate-pop-in items-start gap-2.5 rounded-lg border border-line bg-elevated px-3 py-2.5 text-sm shadow-pop"
+          >
+            <Icon
+              size={16}
+              className={cn(
+                'mt-0.5 shrink-0',
+                t.tone === 'error'
+                  ? 'text-danger'
+                  : t.tone === 'success'
+                    ? 'text-success'
+                    : 'text-muted',
               )}
-              <button
-                aria-label="Dismiss notification"
-                className="-mr-1 rounded p-0.5 text-muted hover:bg-hover hover:text-fg"
-                onClick={() => dismiss(t.id)}
-              >
-                <X size={14} />
-              </button>
+              aria-hidden
+            />
+            <div className="min-w-0 flex-1">
+              <p className="text-fg">{t.message}</p>
+              {t.detail && <p className="mt-0.5 text-xs text-muted">{t.detail}</p>}
             </div>
-          );
-        })}
+            {t.action && (
+              <button
+                className="rounded px-1.5 py-0.5 text-xs font-medium text-accent-text hover:bg-hover"
+                onClick={() => {
+                  t.action!.run();
+                  dismiss(t.id);
+                }}
+              >
+                {t.action.label}
+              </button>
+            )}
+            <button
+              aria-label="Dismiss notification"
+              className="-mr-1 rounded p-0.5 text-muted hover:bg-hover hover:text-fg"
+              onClick={() => dismiss(t.id)}
+            >
+              <X size={14} />
+            </button>
+          </div>
+        );
+      })}
     </div>
   );
 }

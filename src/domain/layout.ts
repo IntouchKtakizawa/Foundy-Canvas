@@ -55,7 +55,8 @@ function tidy(input: LayoutInput, root: ID, out: Map<ID, { x: number; y: number 
     if (guard.has(id)) return cross(id);
     guard.add(id);
     const kids = visibleChildren(input, id);
-    const kidsSpan = kids.reduce((sum, k) => sum + span(k), 0) + gapCross * Math.max(0, kids.length - 1);
+    const kidsSpan =
+      kids.reduce((sum, k) => sum + span(k), 0) + gapCross * Math.max(0, kids.length - 1);
     const value = Math.max(cross(id), kidsSpan);
     spanCache.set(id, value);
     return value;
@@ -118,7 +119,13 @@ function radial(input: LayoutInput, root: ID, out: Map<ID, { x: number; y: numbe
       const mid = angle + sweep / 2;
       const r = ring * (depth + 1);
       const size = input.sizeOf(kid);
-      out.set(kid, roundPos({ x: cx + r * Math.cos(mid) - size.width / 2, y: cy + r * Math.sin(mid) - size.height / 2 }));
+      out.set(
+        kid,
+        roundPos({
+          x: cx + r * Math.cos(mid) - size.width / 2,
+          y: cy + r * Math.sin(mid) - size.height / 2,
+        }),
+      );
       place(kid, depth + 1, angle, angle + sweep, seen);
       angle += sweep;
     }

@@ -32,7 +32,10 @@ export function AppShell() {
       {/* Mobile drawer */}
       {mobileNavOpen && (
         <>
-          <div className="fixed inset-0 z-40 animate-fade-in bg-black/40 md:hidden" onClick={() => setMobileNavOpen(false)} />
+          <div
+            className="fixed inset-0 z-40 animate-fade-in bg-black/40 md:hidden"
+            onClick={() => setMobileNavOpen(false)}
+          />
           <div className="fixed inset-y-0 left-0 z-50 flex animate-slide-in md:hidden">
             <Sidebar mobile onNavigate={() => setMobileNavOpen(false)} />
           </div>

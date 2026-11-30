@@ -62,7 +62,10 @@ export function TopBar() {
   const setInspectorOpen = useUI((s) => s.setInspectorOpen);
   const setPaletteOpen = useUI((s) => s.setPaletteOpen);
   const setShortcutsOpen = useUI((s) => s.setShortcutsOpen);
-  const folder = useLiveQuery(() => (project.folderId ? db.folders.get(project.folderId) : undefined), [project.folderId]);
+  const folder = useLiveQuery(
+    () => (project.folderId ? db.folders.get(project.folderId) : undefined),
+    [project.folderId],
+  );
   const [detailsOpen, setDetailsOpen] = useState(false);
   const [templateOpen, setTemplateOpen] = useState(false);
   const fullscreen = useFullscreen();
@@ -80,7 +83,10 @@ export function TopBar() {
         {folder && (
           <>
             <ChevronRight size={14} className="hidden shrink-0 text-subtle lg:block" aria-hidden />
-            <Link to={`/folder/${folder.id}`} className="hidden max-w-[140px] truncate text-muted hover:text-fg lg:inline">
+            <Link
+              to={`/folder/${folder.id}`}
+              className="hidden max-w-[140px] truncate text-muted hover:text-fg lg:inline"
+            >
               {folder.name}
             </Link>
           </>
@@ -88,7 +94,9 @@ export function TopBar() {
         <ChevronRight size={14} className="hidden shrink-0 text-subtle lg:block" aria-hidden />
         <ProjectTitle name={project.name} onRename={(name) => updateProject({ name })} />
         {project.isSample && (
-          <span className="hidden shrink-0 rounded bg-info/15 px-1.5 py-0.5 text-2xs font-medium text-info sm:inline">Sample</span>
+          <span className="hidden shrink-0 rounded bg-info/15 px-1.5 py-0.5 text-2xs font-medium text-info sm:inline">
+            Sample
+          </span>
         )}
       </nav>
 
@@ -105,7 +113,11 @@ export function TopBar() {
 
       <div className="flex-1" />
 
-      <div role="tablist" aria-label="View" className="flex rounded-md border border-line bg-surface p-0.5">
+      <div
+        role="tablist"
+        aria-label="View"
+        className="flex rounded-md border border-line bg-surface p-0.5"
+      >
         {VIEWS.map(({ value, label, icon: Icon }) => (
           <Tip key={value} label={`${label} view`}>
             <button
@@ -115,7 +127,9 @@ export function TopBar() {
               onClick={() => setView(value)}
               className={cn(
                 'flex h-7 items-center gap-1.5 rounded px-2 text-sm font-medium transition-colors',
-                project.view.activeView === value ? 'bg-elevated text-fg shadow-sm' : 'text-muted hover:text-fg',
+                project.view.activeView === value
+                  ? 'bg-elevated text-fg shadow-sm'
+                  : 'text-muted hover:text-fg',
               )}
             >
               <Icon size={15} aria-hidden />
@@ -173,7 +187,11 @@ export function TopBar() {
           >
             Duplicate project
           </MenuItem>
-          <MenuItem icon={fullscreen.active ? <Shrink /> : <Expand />} onSelect={fullscreen.toggle} disabled={!fullscreen.supported}>
+          <MenuItem
+            icon={fullscreen.active ? <Shrink /> : <Expand />}
+            onSelect={fullscreen.toggle}
+            disabled={!fullscreen.supported}
+          >
             {fullscreen.active ? 'Exit full screen' : 'Full screen'}
           </MenuItem>
           <MenuItem icon={<Keyboard />} shortcut="?" onSelect={() => setShortcutsOpen(true)}>
@@ -185,7 +203,10 @@ export function TopBar() {
             onSelect={async () => {
               await autosaver.flush();
               await library.setArchived(project.id, true);
-              toast.action('Project archived', { label: 'Undo', run: () => void library.setArchived(project.id, false) });
+              toast.action('Project archived', {
+                label: 'Undo',
+                run: () => void library.setArchived(project.id, false),
+              });
               navigate('/');
             }}
           >
@@ -241,8 +262,16 @@ function SaveIndicator() {
   const content = {
     idle: { icon: <Check size={14} />, text: 'Saved', tone: 'text-subtle' },
     saved: { icon: <Check size={14} />, text: 'Saved', tone: 'text-subtle' },
-    unsaved: { icon: <Loader2 size={14} className="opacity-60" />, text: 'Unsaved', tone: 'text-muted' },
-    saving: { icon: <Loader2 size={14} className="animate-spin" />, text: 'Saving…', tone: 'text-muted' },
+    unsaved: {
+      icon: <Loader2 size={14} className="opacity-60" />,
+      text: 'Unsaved',
+      tone: 'text-muted',
+    },
+    saving: {
+      icon: <Loader2 size={14} className="animate-spin" />,
+      text: 'Saving…',
+      tone: 'text-muted',
+    },
     error: { icon: <CloudOff size={14} />, text: 'Not saved', tone: 'text-danger' },
   }[status];
   const label =
@@ -258,10 +287,16 @@ function SaveIndicator() {
         aria-live="polite"
         aria-label={label}
         onClick={() => status === 'error' && void autosaver.flush()}
-        className={cn('flex h-7 shrink-0 items-center gap-1 rounded-md px-1.5 text-xs', content.tone, status === 'error' && 'hover:bg-hover')}
+        className={cn(
+          'flex h-7 shrink-0 items-center gap-1 rounded-md px-1.5 text-xs',
+          content.tone,
+          status === 'error' && 'hover:bg-hover',
+        )}
       >
         {status === 'error' ? <AlertCircle size={14} /> : content.icon}
-        <span className="hidden lg:inline">{status === 'error' ? 'Not saved — retry' : content.text}</span>
+        <span className="hidden lg:inline">
+          {status === 'error' ? 'Not saved — retry' : content.text}
+        </span>
       </button>
     </Tip>
   );
@@ -279,12 +314,21 @@ function useFullscreen() {
     supported: !!document.documentElement.requestFullscreen,
     toggle: () => {
       if (document.fullscreenElement) void document.exitFullscreen();
-      else void document.documentElement.requestFullscreen?.().catch(() => toast.error('Full screen is not available here.'));
+      else
+        void document.documentElement
+          .requestFullscreen?.()
+          .catch(() => toast.error('Full screen is not available here.'));
     },
   };
 }
 
-function ProjectDetailsDialog({ open, onOpenChange }: { open: boolean; onOpenChange: (o: boolean) => void }) {
+function ProjectDetailsDialog({
+  open,
+  onOpenChange,
+}: {
+  open: boolean;
+  onOpenChange: (o: boolean) => void;
+}) {
   const project = useDocument((s) => s.project)!;
   const updateProject = useDocument((s) => s.updateProject);
   const [name, setName] = useState(project.name);
@@ -309,7 +353,10 @@ function ProjectDetailsDialog({ open, onOpenChange }: { open: boolean; onOpenCha
             variant="primary"
             disabled={!name.trim()}
             onClick={() => {
-              updateProject({ name: name.trim().slice(0, 200), description: description.slice(0, 2000) });
+              updateProject({
+                name: name.trim().slice(0, 200),
+                description: description.slice(0, 2000),
+              });
               onOpenChange(false);
             }}
           >
@@ -320,20 +367,38 @@ function ProjectDetailsDialog({ open, onOpenChange }: { open: boolean; onOpenCha
     >
       <div className="space-y-3">
         <Field label="Name">
-          <input className="fc-input" value={name} maxLength={200} onChange={(e) => setName(e.target.value)} />
+          <input
+            className="fc-input"
+            value={name}
+            maxLength={200}
+            onChange={(e) => setName(e.target.value)}
+          />
         </Field>
         <Field label="Description">
-          <textarea className="fc-textarea" rows={4} value={description} maxLength={2000} onChange={(e) => setDescription(e.target.value)} />
+          <textarea
+            className="fc-textarea"
+            rows={4}
+            value={description}
+            maxLength={2000}
+            onChange={(e) => setDescription(e.target.value)}
+          />
         </Field>
         <p className="text-xs text-subtle">
-          Created {formatRelativeTime(project.createdAt)} · Last edited {formatRelativeTime(project.updatedAt)}
+          Created {formatRelativeTime(project.createdAt)} · Last edited{' '}
+          {formatRelativeTime(project.updatedAt)}
         </p>
       </div>
     </Dialog>
   );
 }
 
-function SaveTemplateDialog({ open, onOpenChange }: { open: boolean; onOpenChange: (o: boolean) => void }) {
+function SaveTemplateDialog({
+  open,
+  onOpenChange,
+}: {
+  open: boolean;
+  onOpenChange: (o: boolean) => void;
+}) {
   const project = useDocument((s) => s.project)!;
   const [name, setName] = useState(project.name);
   const [description, setDescription] = useState('');
@@ -360,7 +425,11 @@ function SaveTemplateDialog({ open, onOpenChange }: { open: boolean; onOpenChang
             onClick={async () => {
               const doc = currentDocument();
               if (!doc) return;
-              await library.saveAsTemplate(doc, name.trim().slice(0, 120), description.slice(0, 500));
+              await library.saveAsTemplate(
+                doc,
+                name.trim().slice(0, 120),
+                description.slice(0, 500),
+              );
               toast.success('Template saved', 'Find it under Templates → My templates.');
               onOpenChange(false);
             }}
@@ -372,10 +441,21 @@ function SaveTemplateDialog({ open, onOpenChange }: { open: boolean; onOpenChang
     >
       <div className="space-y-3">
         <Field label="Template name">
-          <input className="fc-input" value={name} maxLength={120} onChange={(e) => setName(e.target.value)} />
+          <input
+            className="fc-input"
+            value={name}
+            maxLength={120}
+            onChange={(e) => setName(e.target.value)}
+          />
         </Field>
         <Field label="Description">
-          <textarea className="fc-textarea" rows={3} value={description} maxLength={500} onChange={(e) => setDescription(e.target.value)} />
+          <textarea
+            className="fc-textarea"
+            rows={3}
+            value={description}
+            maxLength={500}
+            onChange={(e) => setDescription(e.target.value)}
+          />
         </Field>
       </div>
     </Dialog>

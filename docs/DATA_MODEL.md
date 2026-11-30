@@ -6,74 +6,74 @@ Source of truth: [`src/types/domain.ts`](../src/types/domain.ts).
 
 ### Project
 
-| Field | Type | Notes |
-| --- | --- | --- |
-| `id` | UUID | Stable identifier. |
-| `name`, `description` | string | ≤ 200 / 2,000 chars. |
-| `folderId` | UUID \| null | Optional folder. |
-| `favorite`, `archived` | boolean | Archived projects are hidden from Home but kept. |
-| `isSample` | boolean | App-created sample content, shown with a *Sample* label. |
-| `view` | object | Per-project view state: `activeView` (`canvas`/`kanban`/`list`), saved canvas `viewport`, and Kanban / list filters and sorting. |
-| `createdAt`, `updatedAt`, `lastOpenedAt` | ISO timestamp | `updatedAt` changes when content is saved. |
+| Field                                    | Type          | Notes                                                                                                                            |
+| ---------------------------------------- | ------------- | -------------------------------------------------------------------------------------------------------------------------------- |
+| `id`                                     | UUID          | Stable identifier.                                                                                                               |
+| `name`, `description`                    | string        | ≤ 200 / 2,000 chars.                                                                                                             |
+| `folderId`                               | UUID \| null  | Optional folder.                                                                                                                 |
+| `favorite`, `archived`                   | boolean       | Archived projects are hidden from Home but kept.                                                                                 |
+| `isSample`                               | boolean       | App-created sample content, shown with a _Sample_ label.                                                                         |
+| `view`                                   | object        | Per-project view state: `activeView` (`canvas`/`kanban`/`list`), saved canvas `viewport`, and Kanban / list filters and sorting. |
+| `createdAt`, `updatedAt`, `lastOpenedAt` | ISO timestamp | `updatedAt` changes when content is saved.                                                                                       |
 
 ### CanvasNode
 
-| Field | Type | Notes |
-| --- | --- | --- |
-| `id`, `projectId` | UUID | |
-| `kind` | `idea` \| `task` \| `sticky` \| `text` | |
-| `position` | `{ x, y }` | Flow coordinates. |
-| `width`, `height` | number \| null | Only set when a node was resized (sticky notes); otherwise sized by content. |
-| `title`, `description` | string | Sticky notes keep their text in `description`. |
-| `color` | `neutral` \| `orange` \| `amber` \| `lime` \| `green` \| `teal` \| `sky` \| `blue` \| `violet` \| `pink` \| `rose` | |
-| `icon` | one of 16 icon keys or `none` | |
-| `tags` | string[] | Normalised: trimmed, no leading `#`, ≤ 32 chars, unique. |
-| `collapsed` | boolean | Hides mind-map descendants. |
-| `task` | TaskFields \| null | Present for tasks. **Kept when a task is converted back to an idea** so converting again restores it. |
-| `createdAt`, `updatedAt` | ISO timestamp | |
+| Field                    | Type                                                                                                               | Notes                                                                                                 |
+| ------------------------ | ------------------------------------------------------------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------- |
+| `id`, `projectId`        | UUID                                                                                                               |                                                                                                       |
+| `kind`                   | `idea` \| `task` \| `sticky` \| `text`                                                                             |                                                                                                       |
+| `position`               | `{ x, y }`                                                                                                         | Flow coordinates.                                                                                     |
+| `width`, `height`        | number \| null                                                                                                     | Only set when a node was resized (sticky notes); otherwise sized by content.                          |
+| `title`, `description`   | string                                                                                                             | Sticky notes keep their text in `description`.                                                        |
+| `color`                  | `neutral` \| `orange` \| `amber` \| `lime` \| `green` \| `teal` \| `sky` \| `blue` \| `violet` \| `pink` \| `rose` |                                                                                                       |
+| `icon`                   | one of 16 icon keys or `none`                                                                                      |                                                                                                       |
+| `tags`                   | string[]                                                                                                           | Normalised: trimmed, no leading `#`, ≤ 32 chars, unique.                                              |
+| `collapsed`              | boolean                                                                                                            | Hides mind-map descendants.                                                                           |
+| `task`                   | TaskFields \| null                                                                                                 | Present for tasks. **Kept when a task is converted back to an idea** so converting again restores it. |
+| `createdAt`, `updatedAt` | ISO timestamp                                                                                                      |                                                                                                       |
 
 ### TaskFields
 
-| Field | Type | Notes |
-| --- | --- | --- |
-| `status` | `backlog` \| `todo` \| `in_progress` \| `in_review` \| `completed` \| `blocked` | `blocked` is a *manual* status. |
-| `priority` | `none` \| `low` \| `medium` \| `high` \| `urgent` | |
-| `startDate`, `dueDate` | `YYYY-MM-DD` \| null | Local calendar days. |
-| `progress` | 0–100 | Manual. Ignored when subtasks exist; completed tasks are always 100%. |
-| `subtasks` | `{ id, title, done }[]` | |
-| `completedAt` | ISO timestamp \| null | Set when status becomes `completed`, cleared when it leaves. |
-| `boardOrder` | number | Manual ordering inside a Kanban column. |
+| Field                  | Type                                                                            | Notes                                                                 |
+| ---------------------- | ------------------------------------------------------------------------------- | --------------------------------------------------------------------- |
+| `status`               | `backlog` \| `todo` \| `in_progress` \| `in_review` \| `completed` \| `blocked` | `blocked` is a _manual_ status.                                       |
+| `priority`             | `none` \| `low` \| `medium` \| `high` \| `urgent`                               |                                                                       |
+| `startDate`, `dueDate` | `YYYY-MM-DD` \| null                                                            | Local calendar days.                                                  |
+| `progress`             | 0–100                                                                           | Manual. Ignored when subtasks exist; completed tasks are always 100%. |
+| `subtasks`             | `{ id, title, done }[]`                                                         |                                                                       |
+| `completedAt`          | ISO timestamp \| null                                                           | Set when status becomes `completed`, cleared when it leaves.          |
+| `boardOrder`           | number                                                                          | Manual ordering inside a Kanban column.                               |
 
 ### CanvasEdge
 
-| Field | Type | Notes |
-| --- | --- | --- |
-| `id`, `projectId`, `source`, `target` | UUID | |
-| `sourceHandle`, `targetHandle` | `t` \| `r` \| `b` \| `l` \| null | Which side of the node the line leaves or enters. |
-| `kind` | `branch` \| `relation` | **Branch** edges form the mind-map hierarchy (source = parent); a node has at most one parent. **Relation** edges are free connections. |
-| `relationship` | `related` \| `depends_on` \| `leads_to` \| `part_of` \| `blocks` \| `references` \| `custom` | |
-| `label` | string | ≤ 200 chars. |
-| `shape` | `curved` \| `straight` \| `orthogonal` | |
-| `direction` | `none` \| `forward` \| `both` | Arrowheads. |
-| `dashed`, `color` | | |
+| Field                                 | Type                                                                                         | Notes                                                                                                                                   |
+| ------------------------------------- | -------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------- |
+| `id`, `projectId`, `source`, `target` | UUID                                                                                         |                                                                                                                                         |
+| `sourceHandle`, `targetHandle`        | `t` \| `r` \| `b` \| `l` \| null                                                             | Which side of the node the line leaves or enters.                                                                                       |
+| `kind`                                | `branch` \| `relation`                                                                       | **Branch** edges form the mind-map hierarchy (source = parent); a node has at most one parent. **Relation** edges are free connections. |
+| `relationship`                        | `related` \| `depends_on` \| `leads_to` \| `part_of` \| `blocks` \| `references` \| `custom` |                                                                                                                                         |
+| `label`                               | string                                                                                       | ≤ 200 chars.                                                                                                                            |
+| `shape`                               | `curved` \| `straight` \| `orthogonal`                                                       |                                                                                                                                         |
+| `direction`                           | `none` \| `forward` \| `both`                                                                | Arrowheads.                                                                                                                             |
+| `dashed`, `color`                     |                                                                                              |                                                                                                                                         |
 
 ### Folder, CustomTemplate, settings
 
 - **Folder**: `{ id, name, collapsed, createdAt }`. Deleting a folder moves its projects to the top level.
-- **CustomTemplate**: `{ id, name, description, nodes, edges, createdAt }`, a snapshot of a canvas. Completed tasks are reset to *To do* when the template is used.
+- **CustomTemplate**: `{ id, name, description, nodes, edges, createdAt }`, a snapshot of a canvas. Completed tasks are reset to _To do_ when the template is used.
 - **Preferences** are stored under the `preferences` key of the `settings` table. Theme and accent are mirrored to `localStorage` only so they can be applied before first paint.
 
 ## Derived data (never stored)
 
-| Concept | Derivation |
-| --- | --- |
-| Mind-map tree | `buildForest(branch edges)` |
-| Hidden nodes | descendants of collapsed nodes |
-| Dependencies | `A depends_on B` ⇒ A waits for B; `A blocks B` ⇒ B waits for A. Only task-to-task edges count. |
-| "Waiting on N" | prerequisites whose status isn't `completed`. Shown separately from the manual `blocked` status. |
-| Task progress | subtasks done ÷ total, else manual value; 100 when completed |
-| Project completion | completed tasks ÷ tasks; `null` (not 0%) when there are no tasks |
-| Overdue | `dueDate` before today and not completed |
+| Concept            | Derivation                                                                                       |
+| ------------------ | ------------------------------------------------------------------------------------------------ |
+| Mind-map tree      | `buildForest(branch edges)`                                                                      |
+| Hidden nodes       | descendants of collapsed nodes                                                                   |
+| Dependencies       | `A depends_on B` ⇒ A waits for B; `A blocks B` ⇒ B waits for A. Only task-to-task edges count.   |
+| "Waiting on N"     | prerequisites whose status isn't `completed`. Shown separately from the manual `blocked` status. |
+| Task progress      | subtasks done ÷ total, else manual value; 100 when completed                                     |
+| Project completion | completed tasks ÷ tasks; `null` (not 0%) when there are no tasks                                 |
+| Overdue            | `dueDate` before today and not completed                                                         |
 
 ## Invariants enforced by the store
 
@@ -87,14 +87,14 @@ Source of truth: [`src/types/domain.ts`](../src/types/domain.ts).
 
 Database `foundycanvas`, Dexie **version 1**:
 
-| Table | Primary key | Indexes |
-| --- | --- | --- |
-| `projects` | `id` | `updatedAt`, `lastOpenedAt`, `folderId` |
-| `nodes` | `id` | `projectId`, `kind` |
-| `edges` | `id` | `projectId` |
-| `folders` | `id` | |
-| `templates` | `id` | `createdAt` |
-| `settings` | `key` | |
+| Table       | Primary key | Indexes                                 |
+| ----------- | ----------- | --------------------------------------- |
+| `projects`  | `id`        | `updatedAt`, `lastOpenedAt`, `folderId` |
+| `nodes`     | `id`        | `projectId`, `kind`                     |
+| `edges`     | `id`        | `projectId`                             |
+| `folders`   | `id`        |                                         |
+| `templates` | `id`        | `createdAt`                             |
+| `settings`  | `key`       |                                         |
 
 **Migrations**: add a new `this.version(n).stores({...}).upgrade(tx => …)` block in `src/storage/db.ts`. Never modify an existing version. Boolean fields are deliberately not indexed (they are not valid IndexedDB keys).
 
@@ -127,9 +127,9 @@ A **backup** uses `"format": "foundycanvas-backup"` with `projects: [{ project, 
 
 ### Other formats
 
-| Format | Direction | Notes |
-| --- | --- | --- |
-| JSON | export | Same content as `.foundycanvas`. |
-| Markdown | export / import | Export: depth-first outline (`- [ ]` for tasks, with priority and due date), plus a *Connections* section. Import: headings and nested bullets become a mind map, the first `#` heading names the project, and `- [ ]` / `- [x]` become tasks. |
-| CSV | export | Tasks only: title, status, priority, dates, progress, subtasks, tags, description. Formula-like cells are escaped. |
-| PNG / SVG | export | Whole canvas or the current selection, without handles or other controls. |
+| Format    | Direction       | Notes                                                                                                                                                                                                                                          |
+| --------- | --------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| JSON      | export          | Same content as `.foundycanvas`.                                                                                                                                                                                                               |
+| Markdown  | export / import | Export: depth-first outline (`- [ ]` for tasks, with priority and due date), plus a _Connections_ section. Import: headings and nested bullets become a mind map, the first `#` heading names the project, and `- [ ]` / `- [x]` become tasks. |
+| CSV       | export          | Tasks only: title, status, priority, dates, progress, subtasks, tags, description. Formula-like cells are escaped.                                                                                                                             |
+| PNG / SVG | export          | Whole canvas or the current selection, without handles or other controls.                                                                                                                                                                      |

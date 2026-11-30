@@ -24,7 +24,8 @@ export function fuzzyMatch(query: string, text: string): FuzzyMatch | null {
   const direct = lower.indexOf(q);
   if (direct !== -1) {
     const indices = Array.from({ length: q.length }, (_, k) => direct + k);
-    const score = 100 + q.length * 6 - direct + (isBoundary(text, direct) ? 30 : 0) + (direct === 0 ? 20 : 0);
+    const score =
+      100 + q.length * 6 - direct + (isBoundary(text, direct) ? 30 : 0) + (direct === 0 ? 20 : 0);
     return { score, indices };
   }
 
@@ -56,7 +57,10 @@ export function fuzzyMatch(query: string, text: string): FuzzyMatch | null {
 }
 
 /** Split text into highlighted / plain segments for rendering. */
-export function highlightSegments(text: string, indices: number[]): Array<{ text: string; match: boolean }> {
+export function highlightSegments(
+  text: string,
+  indices: number[],
+): Array<{ text: string; match: boolean }> {
   if (!indices.length) return [{ text, match: false }];
   const set = new Set(indices);
   const segments: Array<{ text: string; match: boolean }> = [];

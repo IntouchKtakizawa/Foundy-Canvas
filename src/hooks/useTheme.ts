@@ -1,7 +1,8 @@
 import { useEffect, useSyncExternalStore } from 'react';
 import { usePreferences } from '@/stores/preferencesStore';
 
-const darkQuery = typeof window !== 'undefined' ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+const darkQuery =
+  typeof window !== 'undefined' ? window.matchMedia('(prefers-color-scheme: dark)') : null;
 
 function subscribe(cb: () => void) {
   darkQuery?.addEventListener('change', cb);
@@ -9,7 +10,11 @@ function subscribe(cb: () => void) {
 }
 
 export function useSystemDark(): boolean {
-  return useSyncExternalStore(subscribe, () => !!darkQuery?.matches, () => false);
+  return useSyncExternalStore(
+    subscribe,
+    () => !!darkQuery?.matches,
+    () => false,
+  );
 }
 
 export function useResolvedTheme(): 'light' | 'dark' {

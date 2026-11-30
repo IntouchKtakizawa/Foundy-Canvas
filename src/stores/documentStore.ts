@@ -58,7 +58,11 @@ export interface DocumentState {
   unload: () => void;
 
   /** Low-level: record history, then replace nodes/edges. Every user-visible mutation goes through here. */
-  commit: (label: string, fn: (s: { nodes: NodeMap; edges: EdgeMap }) => { nodes: NodeMap; edges: EdgeMap } | void, coalesceKey?: string) => void;
+  commit: (
+    label: string,
+    fn: (s: { nodes: NodeMap; edges: EdgeMap }) => { nodes: NodeMap; edges: EdgeMap } | void,
+    coalesceKey?: string,
+  ) => void;
   /** Push a history checkpoint before a continuous interaction (drag, resize). */
   checkpoint: (label: string) => void;
   undo: () => void;
@@ -66,9 +70,18 @@ export interface DocumentState {
 
   updateProject: (patch: Partial<Project>) => void;
 
-  addNode: (kind: NodeKind, position: { x: number; y: number }, partial?: Partial<CanvasNode>, opts?: { edit?: boolean }) => ID;
+  addNode: (
+    kind: NodeKind,
+    position: { x: number; y: number },
+    partial?: Partial<CanvasNode>,
+    opts?: { edit?: boolean },
+  ) => ID;
   updateNode: (id: ID, patch: Partial<CanvasNode>, coalesceKey?: string) => void;
-  updateTask: (id: ID, patch: Partial<TaskFields> | ((t: TaskFields) => TaskFields), coalesceKey?: string) => void;
+  updateTask: (
+    id: ID,
+    patch: Partial<TaskFields> | ((t: TaskFields) => TaskFields),
+    coalesceKey?: string,
+  ) => void;
   setTaskStatus: (id: ID, status: TaskStatus, boardOrder?: number) => void;
   toggleTaskComplete: (id: ID) => void;
   /** Live position updates during a drag. No history entry (a checkpoint is pushed at drag start). */
@@ -84,7 +97,11 @@ export interface DocumentState {
     targetHandle?: string | null;
     relationship?: Relationship;
   }) => { ok: true; id: ID } | { ok: false; reason: string };
-  updateEdge: (id: ID, patch: Partial<CanvasEdge>, coalesceKey?: string) => { ok: boolean; reason?: string };
+  updateEdge: (
+    id: ID,
+    patch: Partial<CanvasEdge>,
+    coalesceKey?: string,
+  ) => { ok: boolean; reason?: string };
 
   addChild: (parentId: ID) => ID | null;
   addSibling: (id: ID) => ID | null;
@@ -95,7 +112,10 @@ export interface DocumentState {
   duplicate: (ids: ID[]) => ID[];
   pasteSubgraph: (nodes: CanvasNode[], edges: CanvasEdge[], at?: { x: number; y: number }) => ID[];
   autoLayout: (direction: LayoutDirection, rootIds?: ID[]) => number;
-  alignNodes: (ids: ID[], mode: 'left' | 'centerX' | 'right' | 'top' | 'centerY' | 'bottom') => void;
+  alignNodes: (
+    ids: ID[],
+    mode: 'left' | 'centerX' | 'right' | 'top' | 'centerY' | 'bottom',
+  ) => void;
   distributeNodes: (ids: ID[], axis: 'x' | 'y') => void;
   createTaskQuick: (title: string, status: TaskStatus) => ID;
 
@@ -126,7 +146,10 @@ export const useDocument = create<DocumentState>((set, get) => {
     if (next.nodes === s.nodes && next.edges === s.edges) return;
     const now = Date.now();
     const coalesce =
-      !!coalesceKey && s.lastCommit?.key === coalesceKey && now - s.lastCommit.at < COALESCE_MS && s.past.length > 0;
+      !!coalesceKey &&
+      s.lastCommit?.key === coalesceKey &&
+      now - s.lastCommit.at < COALESCE_MS &&
+      s.past.length > 0;
     set({
       nodes: next.nodes,
       edges: next.edges,
@@ -138,7 +161,9 @@ export const useDocument = create<DocumentState>((set, get) => {
   };
 
   const childHandles = () =>
-    prefs().defaultLayout === 'vertical' ? { sourceHandle: 'b', targetHandle: 't' } : { sourceHandle: 'r', targetHandle: 'l' };
+    prefs().defaultLayout === 'vertical'
+      ? { sourceHandle: 'b', targetHandle: 't' }
+      : { sourceHandle: 'r', targetHandle: 'l' };
 
   return {
     project: null,
@@ -200,7 +225,10 @@ export const useDocument = create<DocumentState>((set, get) => {
         nodes: prev.nodes,
         edges: prev.edges,
         past: s.past.slice(0, -1),
-        future: [{ nodes: s.nodes, edges: s.edges, label: prev.label }, ...s.future].slice(0, HISTORY_LIMIT),
+        future: [{ nodes: s.nodes, edges: s.edges, label: prev.label }, ...s.future].slice(
+          0,
+          HISTORY_LIMIT,
+        ),
         selection: pruneSelection(s.selection, prev.nodes, prev.edges),
         editingNodeId: null,
         lastCommit: null,
@@ -215,7 +243,9 @@ export const useDocument = create<DocumentState>((set, get) => {
       set({
         nodes: next.nodes,
         edges: next.edges,
-        past: [...s.past, { nodes: s.nodes, edges: s.edges, label: next.label }].slice(-HISTORY_LIMIT),
+        past: [...s.past, { nodes: s.nodes, edges: s.edges, label: next.label }].slice(
+          -HISTORY_LIMIT,
+        ),
         future: s.future.slice(1),
         selection: pruneSelection(s.selection, next.nodes, next.edges),
         editingNodeId: null,
@@ -237,12 +267,23 @@ export const useDocument = create<DocumentState>((set, get) => {
       const node = createNode(s.project.id, kind, {
         position: { x: Math.round(position.x), y: Math.round(position.y) },
         ...(kind === 'task'
-          ? { task: defaultTaskFields({ status: p.defaultTaskStatus, priority: p.defaultTaskPriority }) }
+          ? {
+              task: defaultTaskFields({
+                status: p.defaultTaskStatus,
+                priority: p.defaultTaskPriority,
+              }),
+            }
           : {}),
         ...partial,
       });
-      commit(`Add ${kind}`, ({ nodes, edges }) => ({ nodes: { ...nodes, [node.id]: node }, edges }));
-      set({ selection: { nodes: [node.id], edges: [] }, editingNodeId: opts.edit ? node.id : null });
+      commit(`Add ${kind}`, ({ nodes, edges }) => ({
+        nodes: { ...nodes, [node.id]: node },
+        edges,
+      }));
+      set({
+        selection: { nodes: [node.id], edges: [] },
+        editingNodeId: opts.edit ? node.id : null,
+      });
       return node.id;
     },
 
@@ -283,7 +324,10 @@ export const useDocument = create<DocumentState>((set, get) => {
       commit('Toggle completion', ({ nodes, edges }) => {
         const node = nodes[id];
         if (!isTask(node)) return;
-        return { nodes: { ...nodes, [id]: touch(node, { task: toggleCompletion(node.task) }) }, edges };
+        return {
+          nodes: { ...nodes, [id]: touch(node, { task: toggleCompletion(node.task) }) },
+          edges,
+        };
       }),
 
     setPositions: (positions) => {
@@ -340,13 +384,21 @@ export const useDocument = create<DocumentState>((set, get) => {
       set({ selection: emptySelection, editingNodeId: null });
     },
 
-    connect: ({ source, target, sourceHandle = null, targetHandle = null, relationship = 'related' }) => {
+    connect: ({
+      source,
+      target,
+      sourceHandle = null,
+      targetHandle = null,
+      relationship = 'related',
+    }) => {
       const s = get();
       if (!s.project) return { ok: false, reason: 'No project open.' };
       if (source === target) return { ok: false, reason: 'A node cannot connect to itself.' };
       if (!s.nodes[source] || !s.nodes[target]) return { ok: false, reason: 'Node not found.' };
       const duplicate = Object.values(s.edges).some(
-        (e) => (e.source === source && e.target === target) || (e.source === target && e.target === source),
+        (e) =>
+          (e.source === source && e.target === target) ||
+          (e.source === target && e.target === source),
       );
       if (duplicate) return { ok: false, reason: 'These nodes are already connected.' };
       if (edgeCreatesCycle(relationship, source, target, Object.values(s.edges), s.nodes)) {
@@ -369,17 +421,34 @@ export const useDocument = create<DocumentState>((set, get) => {
       const next = { ...edge, ...patch, updatedAt: nowISO() };
       if (
         (patch.relationship || patch.source || patch.target) &&
-        edgeCreatesCycle(next.relationship, next.source, next.target, Object.values(s.edges), s.nodes, id)
+        edgeCreatesCycle(
+          next.relationship,
+          next.source,
+          next.target,
+          Object.values(s.edges),
+          s.nodes,
+          id,
+        )
       ) {
         return { ok: false, reason: 'That dependency would create a circular dependency.' };
       }
       if (next.kind === 'branch' && edge.kind !== 'branch') {
-        const forest = buildForest(Object.values(s.edges).filter((e) => e.id !== id), s.nodes);
-        if (forest.parentOf.has(next.target) || wouldCreateBranchCycle(forest, next.source, next.target)) {
+        const forest = buildForest(
+          Object.values(s.edges).filter((e) => e.id !== id),
+          s.nodes,
+        );
+        if (
+          forest.parentOf.has(next.target) ||
+          wouldCreateBranchCycle(forest, next.source, next.target)
+        ) {
           return { ok: false, reason: 'That node already has a parent branch.' };
         }
       }
-      commit('Edit connection', ({ nodes, edges }) => ({ nodes, edges: { ...edges, [id]: next } }), coalesceKey ? `${coalesceKey}:${id}` : undefined);
+      commit(
+        'Edit connection',
+        ({ nodes, edges }) => ({ nodes, edges: { ...edges, [id]: next } }),
+        coalesceKey ? `${coalesceKey}:${id}` : undefined,
+      );
       return { ok: true };
     },
 
@@ -388,13 +457,20 @@ export const useDocument = create<DocumentState>((set, get) => {
       const parent = s.nodes[parentId];
       if (!parent || !s.project) return null;
       const forest = buildForest(Object.values(s.edges), s.nodes);
-      const siblings = (forest.childrenOf.get(parentId) ?? []).map((id) => s.nodes[id]!).filter(Boolean);
+      const siblings = (forest.childrenOf.get(parentId) ?? [])
+        .map((id) => s.nodes[id]!)
+        .filter(Boolean);
       const childKind: NodeKind = parent.kind === 'task' ? 'task' : 'idea';
       const p = prefs();
       const child = createNode(s.project.id, childKind, {
         color: parent.kind === 'idea' ? parent.color : 'neutral',
         ...(childKind === 'task'
-          ? { task: defaultTaskFields({ status: p.defaultTaskStatus, priority: p.defaultTaskPriority }) }
+          ? {
+              task: defaultTaskFields({
+                status: p.defaultTaskStatus,
+                priority: p.defaultTaskPriority,
+              }),
+            }
           : {}),
       });
       child.position = nextChildPosition({
@@ -413,7 +489,11 @@ export const useDocument = create<DocumentState>((set, get) => {
       });
       commit('Add child', ({ nodes, edges }) => ({
         // Expanding a collapsed parent so the new child is visible.
-        nodes: { ...nodes, [parentId]: parent.collapsed ? { ...parent, collapsed: false } : parent, [child.id]: child },
+        nodes: {
+          ...nodes,
+          [parentId]: parent.collapsed ? { ...parent, collapsed: false } : parent,
+          [child.id]: child,
+        },
         edges: { ...edges, [edge.id]: edge },
       }));
       set({ selection: { nodes: [child.id], edges: [] }, editingNodeId: child.id });
@@ -443,7 +523,10 @@ export const useDocument = create<DocumentState>((set, get) => {
         for (const id of ids) {
           const node = next[id];
           if (!node || node.kind === 'task') continue;
-          next[id] = convertToTask(node, { status: p.defaultTaskStatus, priority: p.defaultTaskPriority });
+          next[id] = convertToTask(node, {
+            status: p.defaultTaskStatus,
+            priority: p.defaultTaskPriority,
+          });
           changed = true;
         }
         return changed ? { nodes: next, edges } : undefined;
@@ -473,11 +556,10 @@ export const useDocument = create<DocumentState>((set, get) => {
       const s = get();
       const picked = ids.map((id) => s.nodes[id]).filter((n): n is CanvasNode => !!n);
       if (!picked.length) return [];
-      return get().pasteSubgraph(
-        picked,
-        Object.values(s.edges),
-        { x: Math.min(...picked.map((n) => n.position.x)) + 40, y: Math.min(...picked.map((n) => n.position.y)) + 40 },
-      );
+      return get().pasteSubgraph(picked, Object.values(s.edges), {
+        x: Math.min(...picked.map((n) => n.position.x)) + 40,
+        y: Math.min(...picked.map((n) => n.position.y)) + 40,
+      });
     },
 
     pasteSubgraph: (srcNodes, srcEdges, at) => {
@@ -503,16 +585,20 @@ export const useDocument = create<DocumentState>((set, get) => {
       const s = get();
       const forest = buildForest(Object.values(s.edges), s.nodes);
       let roots = rootIds?.length
-        ? [...new Set(rootIds.map((id) => {
-            // Lay out the whole tree that each selected node belongs to.
-            let cur = id;
-            const seen = new Set<ID>();
-            while (forest.parentOf.has(cur) && !seen.has(cur)) {
-              seen.add(cur);
-              cur = forest.parentOf.get(cur)!;
-            }
-            return cur;
-          }))]
+        ? [
+            ...new Set(
+              rootIds.map((id) => {
+                // Lay out the whole tree that each selected node belongs to.
+                let cur = id;
+                const seen = new Set<ID>();
+                while (forest.parentOf.has(cur) && !seen.has(cur)) {
+                  seen.add(cur);
+                  cur = forest.parentOf.get(cur)!;
+                }
+                return cur;
+              }),
+            ),
+          ]
         : Object.keys(s.nodes).filter((id) => !forest.parentOf.has(id));
       roots = roots.filter((id) => forest.childrenOf.has(id));
       if (!roots.length) return 0;
@@ -524,7 +610,10 @@ export const useDocument = create<DocumentState>((set, get) => {
         sizeOf: (id) => sizeOfNode(s, s.nodes[id]!),
         isCollapsed: (id) => !!s.nodes[id]?.collapsed,
       });
-      const handles = direction === 'vertical' ? { sourceHandle: 'b', targetHandle: 't' } : { sourceHandle: 'r', targetHandle: 'l' };
+      const handles =
+        direction === 'vertical'
+          ? { sourceHandle: 'b', targetHandle: 't' }
+          : { sourceHandle: 'r', targetHandle: 'l' };
       commit(`Auto layout (${direction})`, ({ nodes, edges }) => {
         const nextNodes = { ...nodes };
         for (const [id, pos] of positions) {
@@ -535,7 +624,8 @@ export const useDocument = create<DocumentState>((set, get) => {
         const nextEdges = { ...edges };
         for (const e of Object.values(edges)) {
           if (e.kind !== 'branch' || !positions.has(e.target)) continue;
-          if (direction === 'radial') nextEdges[e.id] = { ...e, sourceHandle: null, targetHandle: null };
+          if (direction === 'radial')
+            nextEdges[e.id] = { ...e, sourceHandle: null, targetHandle: null };
           else nextEdges[e.id] = { ...e, ...handles };
         }
         return { nodes: nextNodes, edges: nextEdges };
@@ -586,7 +676,11 @@ export const useDocument = create<DocumentState>((set, get) => {
         const next = { ...nodes };
         let cursor = start;
         for (const { n, size } of items) {
-          next[n.id] = { ...n, position: { ...n.position, [axis]: Math.round(cursor) }, updatedAt: nowISO() };
+          next[n.id] = {
+            ...n,
+            position: { ...n.position, [axis]: Math.round(cursor) },
+            updatedAt: nowISO(),
+          };
           cursor += size[dim] + gap;
         }
         return { nodes: next, edges };
@@ -610,7 +704,10 @@ export const useDocument = create<DocumentState>((set, get) => {
         position: { x: Math.round(x), y: Math.round(y) },
         task: defaultTaskFields({ status, priority: p.defaultTaskPriority }),
       });
-      commit('Create task', ({ nodes, edges }) => ({ nodes: { ...nodes, [node.id]: node }, edges }));
+      commit('Create task', ({ nodes, edges }) => ({
+        nodes: { ...nodes, [node.id]: node },
+        edges,
+      }));
       return node.id;
     },
 
@@ -618,7 +715,11 @@ export const useDocument = create<DocumentState>((set, get) => {
       const s = get();
       const next = { nodes: sel.nodes ?? s.selection.nodes, edges: sel.edges ?? s.selection.edges };
       if (sameIds(next.nodes, s.selection.nodes) && sameIds(next.edges, s.selection.edges)) return;
-      set({ selection: next, editingNodeId: s.editingNodeId && next.nodes.includes(s.editingNodeId) ? s.editingNodeId : null });
+      set({
+        selection: next,
+        editingNodeId:
+          s.editingNodeId && next.nodes.includes(s.editingNodeId) ? s.editingNodeId : null,
+      });
     },
     selectAll: () => set({ selection: { nodes: Object.keys(get().nodes), edges: [] } }),
     clearSelection: () => set({ selection: emptySelection, editingNodeId: null }),

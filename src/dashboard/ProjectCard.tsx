@@ -16,7 +16,14 @@ import type { Folder, Project } from '@/types/domain';
 import { formatRelativeTime } from '@/domain/time';
 import { cn } from '@/utilities/cn';
 import { ProgressBar } from '@/components/ui/controls';
-import { Menu, MenuContent, MenuItem, MenuSeparator, MenuSub, MenuTrigger } from '@/components/ui/Menu';
+import {
+  Menu,
+  MenuContent,
+  MenuItem,
+  MenuSeparator,
+  MenuSub,
+  MenuTrigger,
+} from '@/components/ui/Menu';
 import { ConfirmDialog, PromptDialog } from '@/components/ui/Dialog';
 import { toast } from '@/components/ui/Toast';
 import * as library from '@/services/library';
@@ -38,9 +45,15 @@ export const ProjectCard = memo(function ProjectCard({
   const stats = summary?.stats;
 
   const exportProject = async () => {
-    const [doc, { serializeDocument }] = await Promise.all([loadDocument(project.id), import('@/services/projectFile')]);
+    const [doc, { serializeDocument }] = await Promise.all([
+      loadDocument(project.id),
+      import('@/services/projectFile'),
+    ]);
     if (!doc) return;
-    downloadText(serializeDocument(doc, __APP_VERSION__), library.projectFilename(project.name, '.foundycanvas'));
+    downloadText(
+      serializeDocument(doc, __APP_VERSION__),
+      library.projectFilename(project.name, '.foundycanvas'),
+    );
   };
 
   return (
@@ -57,24 +70,35 @@ export const ProjectCard = memo(function ProjectCard({
         <div className="flex items-start gap-2">
           <h3 className="min-w-0 flex-1 truncate text-sm font-semibold text-fg">{project.name}</h3>
           {project.isSample && (
-            <span className="rounded bg-info/15 px-1.5 py-0.5 text-2xs font-medium text-info">Sample</span>
+            <span className="rounded bg-info/15 px-1.5 py-0.5 text-2xs font-medium text-info">
+              Sample
+            </span>
           )}
         </div>
-        {project.description && <p className="line-clamp-2 text-xs text-muted">{project.description}</p>}
+        {project.description && (
+          <p className="line-clamp-2 text-xs text-muted">{project.description}</p>
+        )}
         <div className="mt-auto space-y-1.5 pt-1">
           {stats && stats.totalTasks > 0 ? (
             <>
               <div className="flex justify-between text-2xs text-muted">
                 <span>
                   {stats.completedTasks}/{stats.totalTasks} tasks
-                  {stats.overdueTasks > 0 && <span className="text-danger"> · {stats.overdueTasks} overdue</span>}
+                  {stats.overdueTasks > 0 && (
+                    <span className="text-danger"> · {stats.overdueTasks} overdue</span>
+                  )}
                 </span>
                 <span>{stats.completionPercent}%</span>
               </div>
-              <ProgressBar value={stats.completionPercent ?? 0} label={`${project.name} progress`} />
+              <ProgressBar
+                value={stats.completionPercent ?? 0}
+                label={`${project.name} progress`}
+              />
             </>
           ) : (
-            <p className="text-2xs text-subtle">{summary?.nodeCount ? `${summary.nodeCount} items · no tasks` : 'Empty canvas'}</p>
+            <p className="text-2xs text-subtle">
+              {summary?.nodeCount ? `${summary.nodeCount} items · no tasks` : 'Empty canvas'}
+            </p>
           )}
           <p className="text-2xs text-subtle">Edited {formatRelativeTime(project.updatedAt)}</p>
         </div>
@@ -87,7 +111,9 @@ export const ProjectCard = memo(function ProjectCard({
           onClick={() => void library.setFavorite(project.id, !project.favorite)}
           className={cn(
             'inline-flex h-7 w-7 items-center justify-center rounded-md border border-line bg-elevated/90 transition-opacity hover:text-fg',
-            project.favorite ? 'text-warning opacity-100' : 'text-muted opacity-0 focus-visible:opacity-100 group-hover:opacity-100',
+            project.favorite
+              ? 'text-warning opacity-100'
+              : 'text-muted opacity-0 focus-visible:opacity-100 group-hover:opacity-100',
           )}
         >
           <Star size={14} fill={project.favorite ? 'currentColor' : 'none'} />
@@ -115,7 +141,10 @@ export const ProjectCard = memo(function ProjectCard({
               Duplicate
             </MenuItem>
             <MenuSub label="Move to folder" icon={<FolderOutput />}>
-              <MenuItem onSelect={() => void library.moveToFolder(project.id, null)} disabled={!project.folderId}>
+              <MenuItem
+                onSelect={() => void library.moveToFolder(project.id, null)}
+                disabled={!project.folderId}
+              >
                 No folder
               </MenuItem>
               {folders.map((f) => (
@@ -195,7 +224,8 @@ function Thumbnail({ summary }: { summary?: ProjectSummary }) {
       <div
         className="h-full w-full opacity-60"
         style={{
-          backgroundImage: 'radial-gradient(rgb(var(--fc-grid) / var(--fc-grid-alpha)) 1px, transparent 1px)',
+          backgroundImage:
+            'radial-gradient(rgb(var(--fc-grid) / var(--fc-grid-alpha)) 1px, transparent 1px)',
           backgroundSize: '12px 12px',
         }}
       />

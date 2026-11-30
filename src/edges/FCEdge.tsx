@@ -42,7 +42,18 @@ export const RELATIONSHIP_LABELS: Record<CanvasEdge['relationship'], string> = {
 };
 
 export const FCEdge = memo(function FCEdge(props: EdgeProps<Edge<FCEdgeData>>) {
-  const { id, sourceX, sourceY, targetX, targetY, sourcePosition, targetPosition, markerEnd, markerStart, selected } = props;
+  const {
+    id,
+    sourceX,
+    sourceY,
+    targetX,
+    targetY,
+    sourcePosition,
+    targetPosition,
+    markerEnd,
+    markerStart,
+    selected,
+  } = props;
   const edge = useDocument((s) => s.edges[id]);
   if (!edge) return null;
   const args = { sourceX, sourceY, targetX, targetY, sourcePosition, targetPosition };
@@ -53,8 +64,12 @@ export const FCEdge = memo(function FCEdge(props: EdgeProps<Edge<FCEdgeData>>) {
         ? getSmoothStepPath({ ...args, borderRadius: 8 })
         : getBezierPath(args);
   const color = EDGE_COLORS[edge.color];
-  const showRelationship = edge.kind === 'relation' && !edge.label && (edge.relationship === 'depends_on' || edge.relationship === 'blocks');
-  const label = edge.label || (showRelationship ? RELATIONSHIP_LABELS[edge.relationship].toLowerCase() : '');
+  const showRelationship =
+    edge.kind === 'relation' &&
+    !edge.label &&
+    (edge.relationship === 'depends_on' || edge.relationship === 'blocks');
+  const label =
+    edge.label || (showRelationship ? RELATIONSHIP_LABELS[edge.relationship].toLowerCase() : '');
   return (
     <>
       <BaseEdge

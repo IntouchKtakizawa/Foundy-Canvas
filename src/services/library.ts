@@ -4,7 +4,11 @@ import { duplicateDocument } from '@/domain/subgraph';
 import * as repo from '@/storage/repository';
 import type { ParsedImport } from './projectFile';
 import { BUILT_IN_TEMPLATES } from '@/templates/builtins';
-import { documentToTemplate, instantiateCustomTemplate, instantiateTemplate } from '@/templates/instantiate';
+import {
+  documentToTemplate,
+  instantiateCustomTemplate,
+  instantiateTemplate,
+} from '@/templates/instantiate';
 import { downloadText, readFileAsText, safeFilename } from '@/utilities/download';
 
 /**
@@ -12,13 +16,19 @@ import { downloadText, readFileAsText, safeFilename } from '@/utilities/download
  * The open document itself is edited through the document store, not here.
  */
 
-export async function createBlankProject(name = 'Untitled project', folderId: ID | null = null): Promise<Project> {
+export async function createBlankProject(
+  name = 'Untitled project',
+  folderId: ID | null = null,
+): Promise<Project> {
   const project = createProject({ name, folderId });
   await repo.saveDocument({ project, nodes: [], edges: [] });
   return project;
 }
 
-export async function createFromBuiltInTemplate(templateId: string, name?: string): Promise<Project> {
+export async function createFromBuiltInTemplate(
+  templateId: string,
+  name?: string,
+): Promise<Project> {
   const tpl = BUILT_IN_TEMPLATES.find((t) => t.id === templateId);
   if (!tpl) throw new Error('Template not found.');
   const doc = instantiateTemplate(tpl, name);
@@ -42,7 +52,11 @@ export async function createSampleProject(): Promise<Project> {
   return doc.project;
 }
 
-export async function saveAsTemplate(doc: ProjectDocument, name: string, description = ''): Promise<CustomTemplate> {
+export async function saveAsTemplate(
+  doc: ProjectDocument,
+  name: string,
+  description = '',
+): Promise<CustomTemplate> {
   const tpl = documentToTemplate(doc, name, description);
   await repo.putTemplate(tpl);
   return tpl;
@@ -100,7 +114,8 @@ export interface ImportOutcome {
  * Imports always create new workspaces with fresh identifiers; nothing existing is overwritten.
  */
 export async function importFromFile(file: File): Promise<ImportOutcome> {
-  if (file.size > 50 * 1024 * 1024) throw new Error('This file is larger than 50 MB and cannot be imported.');
+  if (file.size > 50 * 1024 * 1024)
+    throw new Error('This file is larger than 50 MB and cannot be imported.');
   const text = await readFileAsText(file);
   const [{ asNewWorkspace, parseImport }, { markdownToDocument }] = await Promise.all([
     import('./projectFile'),
@@ -108,7 +123,8 @@ export async function importFromFile(file: File): Promise<ImportOutcome> {
   ]);
   if (/\.(md|markdown|txt)$/i.test(file.name)) {
     const doc = markdownToDocument(text, file.name.replace(/\.[^.]+$/, ''));
-    if (!doc.nodes.length) throw new Error('No headings or bullet points were found in this Markdown file.');
+    if (!doc.nodes.length)
+      throw new Error('No headings or bullet points were found in this Markdown file.');
     await repo.saveDocument(doc);
     return { projects: [doc.project], warnings: [] };
   }
@@ -126,7 +142,9 @@ export async function importFromFile(file: File): Promise<ImportOutcome> {
   for (const r of results) {
     const fresh = asNewWorkspace(r.doc, parsed.kind === 'project' ? ' (imported)' : '');
     if (parsed.kind === 'backup') {
-      fresh.project.folderId = r.doc.project.folderId ? folderMap.get(r.doc.project.folderId) ?? null : null;
+      fresh.project.folderId = r.doc.project.folderId
+        ? (folderMap.get(r.doc.project.folderId) ?? null)
+        : null;
       fresh.project.archived = r.doc.project.archived;
     }
     await repo.saveDocument(fresh);
@@ -137,7 +155,11 @@ export async function importFromFile(file: File): Promise<ImportOutcome> {
 }
 
 export async function exportBackup(): Promise<number> {
-  const [docs, folders, { serializeBackup }] = await Promise.all([repo.allDocuments(), repo.listFolders(), import('./projectFile')]);
+  const [docs, folders, { serializeBackup }] = await Promise.all([
+    repo.allDocuments(),
+    repo.listFolders(),
+    import('./projectFile'),
+  ]);
   const date = new Date().toISOString().slice(0, 10);
   downloadText(serializeBackup(docs, folders), `foundycanvas-backup-${date}.json`);
   return docs.length;

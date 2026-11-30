@@ -13,7 +13,13 @@ import {
   withStatus,
   type TaskNode,
 } from '@/domain/tasks';
-import { buildForest, descendantsOf, hiddenByCollapse, outline, wouldCreateBranchCycle } from '@/domain/tree';
+import {
+  buildForest,
+  descendantsOf,
+  hiddenByCollapse,
+  outline,
+  wouldCreateBranchCycle,
+} from '@/domain/tree';
 import { layoutTrees } from '@/domain/layout';
 import { edgeCreatesCycle, prerequisitesMap, unresolvedPrerequisites } from '@/domain/dependencies';
 import { fuzzyMatch, highlightSegments } from '@/domain/fuzzy';
@@ -70,12 +76,19 @@ describe('tasks', () => {
     const today = '2026-11-30';
     expect(isOverdue(defaultTaskFields({ dueDate: '2026-11-29' }), today)).toBe(true);
     expect(isOverdue(defaultTaskFields({ dueDate: '2026-11-30' }), today)).toBe(false);
-    expect(isOverdue(defaultTaskFields({ dueDate: '2026-11-29', status: 'completed' }), today)).toBe(false);
+    expect(
+      isOverdue(defaultTaskFields({ dueDate: '2026-11-29', status: 'completed' }), today),
+    ).toBe(false);
   });
 
   it('computes project stats and reports null completion with no tasks', () => {
     expect(computeStats([createNode(P, 'idea')]).completionPercent).toBeNull();
-    const nodes = [task('a', { status: 'completed' }), task('b'), task('c', { priority: 'high' }), createNode(P, 'idea')];
+    const nodes = [
+      task('a', { status: 'completed' }),
+      task('b'),
+      task('c', { priority: 'high' }),
+      createNode(P, 'idea'),
+    ];
     const stats = computeStats(nodes);
     expect(stats.totalTasks).toBe(3);
     expect(stats.completedTasks).toBe(1);
