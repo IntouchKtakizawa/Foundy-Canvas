@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef } from 'react';
+import '@xyflow/react/dist/base.css';
 import {
   Background,
   BackgroundVariant,

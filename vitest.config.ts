@@ -3,7 +3,7 @@ import { resolve } from 'node:path';
 
 export default defineConfig({
   define: { __APP_VERSION__: JSON.stringify('test') },
-  resolve: { alias: { '@': resolve(__dirname, 'src') } },
+  resolve: { alias: { '@': resolve(import.meta.dirname, 'src') } },
   test: {
     environment: 'jsdom',
     setupFiles: ['./tests/setup.ts'],

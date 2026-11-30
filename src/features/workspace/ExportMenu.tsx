@@ -3,10 +3,7 @@ import { IconButton } from '@/components/ui/Button';
 import { Menu, MenuContent, MenuItem, MenuLabel, MenuSeparator, MenuTrigger } from '@/components/ui/Menu';
 import { toast } from '@/components/ui/Toast';
 import { useDocument, currentDocument } from '@/stores/documentStore';
-import { serializeDocument } from '@/services/projectFile';
-import { documentToMarkdown, tasksToCsv } from '@/services/textFormats';
 import { projectFilename } from '@/services/library';
-import { exportCanvasImage } from '@/canvas/canvasActions';
 import { downloadDataUrl, downloadText } from '@/utilities/download';
 
 /** Byte-order mark so Excel opens UTF-8 CSV correctly. */
@@ -17,6 +14,11 @@ export async function runExport(kind: 'foundy' | 'json' | 'markdown' | 'csv' | '
   if (!doc) return;
   const name = doc.project.name;
   try {
+    // Exporters load on demand so they don't weigh down the initial app bundle.
+    const [{ serializeDocument }, { documentToMarkdown, tasksToCsv }] = await Promise.all([
+      import('@/services/projectFile'),
+      import('@/services/textFormats'),
+    ]);
     switch (kind) {
       case 'foundy':
         downloadText(serializeDocument(doc, __APP_VERSION__), projectFilename(name, '.foundycanvas'));
@@ -38,6 +40,7 @@ export async function runExport(kind: 'foundy' | 'json' | 'markdown' | 'csv' | '
       }
       case 'png':
       case 'svg': {
+        const { exportCanvasImage } = await import('@/canvas/exportImage');
         const url = await exportCanvasImage(kind, selectionOnly);
         if (!url) {
           toast.info('Nothing to export', 'Open the Canvas view with at least one item.');

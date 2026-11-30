@@ -109,7 +109,11 @@ export default function KanbanView() {
           {visible.length} of {all.length} tasks
         </span>
       </TaskToolbar>
-      <DndContext sensors={sensors} collisionDetection={closestCorners} onDragStart={onDragStart} onDragEnd={onDragEnd} onDragCancel={() => setActiveId(null)}>
+      <DndContext
+        sensors={sensors}
+        collisionDetection={closestCorners}
+        // A narrow edge zone: the default (20% of the board) scrolls away from the column you're aiming at.
+        autoScroll={{ threshold: { x: 0.06, y: 0.1 }, acceleration: 6 }} onDragStart={onDragStart} onDragEnd={onDragEnd} onDragCancel={() => setActiveId(null)}>
         <div className="scrollbar-thin flex min-h-0 flex-1 snap-x gap-3 overflow-x-auto p-3 md:p-4">
           {TASK_STATUSES.filter((s) => prefs.showCompleted || s !== 'completed').map((status) => (
             <Column key={status} status={status} tasks={columns[status]} locked={locked} prereqs={prereqs} />

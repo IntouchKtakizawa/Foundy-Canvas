@@ -47,6 +47,7 @@ export default {
       },
       keyframes: {
         'fade-in': { from: { opacity: '0' }, to: { opacity: '1' } },
+        'slide-in': { from: { transform: 'translateX(-100%)' }, to: { transform: 'translateX(0)' } },
         'pop-in': {
           from: { opacity: '0', transform: 'scale(0.96) translateY(4px)' },
           to: { opacity: '1', transform: 'scale(1) translateY(0)' },
@@ -54,6 +55,7 @@ export default {
       },
       animation: {
         'fade-in': 'fade-in 120ms ease-out',
+        'slide-in': 'slide-in 180ms ease-out',
         'pop-in': 'pop-in 140ms cubic-bezier(0.2, 0.9, 0.3, 1)',
       },
     },

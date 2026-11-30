@@ -21,7 +21,6 @@ import { ConfirmDialog, PromptDialog } from '@/components/ui/Dialog';
 import { toast } from '@/components/ui/Toast';
 import * as library from '@/services/library';
 import { loadDocument } from '@/storage/repository';
-import { serializeDocument } from '@/services/projectFile';
 import { downloadText } from '@/utilities/download';
 import type { ProjectSummary } from './useLibrary';
 
@@ -39,7 +38,7 @@ export const ProjectCard = memo(function ProjectCard({
   const stats = summary?.stats;
 
   const exportProject = async () => {
-    const doc = await loadDocument(project.id);
+    const [doc, { serializeDocument }] = await Promise.all([loadDocument(project.id), import('@/services/projectFile')]);
     if (!doc) return;
     downloadText(serializeDocument(doc, __APP_VERSION__), library.projectFilename(project.name, '.foundycanvas'));
   };

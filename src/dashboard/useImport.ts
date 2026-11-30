@@ -1,6 +1,5 @@
 import { useNavigate } from 'react-router';
 import { importFromFile } from '@/services/library';
-import { ImportError } from '@/services/projectFile';
 import { pickFile } from '@/utilities/download';
 import { toast } from '@/components/ui/Toast';
 
@@ -24,7 +23,7 @@ export function useImport() {
       }
       if (projects.length === 1) navigate(`/p/${projects[0]!.id}`);
     } catch (e) {
-      toast.error('Import failed', e instanceof ImportError || e instanceof Error ? e.message : 'Unknown error.');
+      toast.error('Import failed', e instanceof Error ? e.message : 'Unknown error.');
     }
   };
 }

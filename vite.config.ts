@@ -11,15 +11,15 @@ export default defineConfig({
     __APP_VERSION__: JSON.stringify(pkg.version),
   },
   resolve: {
-    alias: { '@': resolve(__dirname, 'src') },
+    alias: { '@': resolve(import.meta.dirname, 'src') },
   },
   build: {
     target: 'es2022',
     sourcemap: true,
     rollupOptions: {
       input: {
-        landing: resolve(__dirname, 'index.html'),
-        app: resolve(__dirname, 'app/index.html'),
+        landing: resolve(import.meta.dirname, 'index.html'),
+        app: resolve(import.meta.dirname, 'app/index.html'),
       },
     },
   },

@@ -1,4 +1,3 @@
-import { AnimatePresence, motion } from 'motion/react';
 import { AlertTriangle, CheckCircle2, Info, X } from 'lucide-react';
 import { create } from 'zustand';
 import { cn } from '@/utilities/cn';
@@ -50,19 +49,13 @@ export function Toaster() {
       role="region"
       aria-label="Notifications"
     >
-      <AnimatePresence initial={false}>
         {toasts.map((t) => {
           const Icon = ICONS[t.tone];
           return (
-            <motion.div
+            <div
               key={t.id}
-              layout
-              initial={{ opacity: 0, y: 8, scale: 0.98 }}
-              animate={{ opacity: 1, y: 0, scale: 1 }}
-              exit={{ opacity: 0, y: 4, scale: 0.98 }}
-              transition={{ duration: 0.14 }}
               role={t.tone === 'error' ? 'alert' : 'status'}
-              className="pointer-events-auto flex items-start gap-2.5 rounded-lg border border-line bg-elevated px-3 py-2.5 text-sm shadow-pop"
+              className="pointer-events-auto flex animate-pop-in items-start gap-2.5 rounded-lg border border-line bg-elevated px-3 py-2.5 text-sm shadow-pop"
             >
               <Icon
                 size={16}
@@ -94,10 +87,9 @@ export function Toaster() {
               >
                 <X size={14} />
               </button>
-            </motion.div>
+            </div>
           );
         })}
-      </AnimatePresence>
     </div>
   );
 }

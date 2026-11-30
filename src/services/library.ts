@@ -3,8 +3,7 @@ import { createFolder, createProject } from '@/domain/factories';
 import { duplicateDocument } from '@/domain/subgraph';
 import { nowISO } from '@/domain/time';
 import * as repo from '@/storage/repository';
-import { asNewWorkspace, parseImport, serializeBackup, type ParsedImport } from './projectFile';
-import { markdownToDocument } from './textFormats';
+import type { ParsedImport } from './projectFile';
 import { BUILT_IN_TEMPLATES } from '@/templates/builtins';
 import { documentToTemplate, instantiateCustomTemplate, instantiateTemplate } from '@/templates/instantiate';
 import { downloadText, readFileAsText, safeFilename } from '@/utilities/download';
@@ -108,6 +107,10 @@ export interface ImportOutcome {
 export async function importFromFile(file: File): Promise<ImportOutcome> {
   if (file.size > 50 * 1024 * 1024) throw new Error('This file is larger than 50 MB and cannot be imported.');
   const text = await readFileAsText(file);
+  const [{ asNewWorkspace, parseImport }, { markdownToDocument }] = await Promise.all([
+    import('./projectFile'),
+    import('./textFormats'),
+  ]);
   if (/\.(md|markdown|txt)$/i.test(file.name)) {
     const doc = markdownToDocument(text, file.name.replace(/\.[^.]+$/, ''));
     if (!doc.nodes.length) throw new Error('No headings or bullet points were found in this Markdown file.');
@@ -139,7 +142,7 @@ export async function importFromFile(file: File): Promise<ImportOutcome> {
 }
 
 export async function exportBackup(): Promise<number> {
-  const [docs, folders] = await Promise.all([repo.allDocuments(), repo.listFolders()]);
+  const [docs, folders, { serializeBackup }] = await Promise.all([repo.allDocuments(), repo.listFolders(), import('./projectFile')]);
   const date = new Date().toISOString().slice(0, 10);
   downloadText(serializeBackup(docs, folders), `foundycanvas-backup-${date}.json`);
   return docs.length;

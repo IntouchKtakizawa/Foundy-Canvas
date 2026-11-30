@@ -7,6 +7,7 @@ import { usePreferences } from '@/stores/preferencesStore';
 import { describeDue, formatDay, todayISODay } from '@/domain/time';
 import { isOverdue, isTask, taskProgress } from '@/domain/tasks';
 import { cn } from '@/utilities/cn';
+import { focusNodeElement } from '@/utilities/focus';
 import { InlineEditor } from './InlineEditor';
 import { AddChildButton, CollapseToggle, NodeHandles, type FCNodeData } from './NodeChrome';
 import { NodeIconGlyph } from './icons';
@@ -14,12 +15,6 @@ import { PriorityBadge, StatusBadge } from './taskVisuals';
 
 type FCNodeProps = NodeProps<Node<FCNodeData>>;
 
-export function focusNodeElement(id: ID) {
-  setTimeout(() => {
-    const el = document.querySelector<HTMLElement>(`.react-flow__node[data-id="${CSS.escape(id)}"]`);
-    el?.focus({ preventScroll: true });
-  }, 0);
-}
 
 /** Commit an inline edit as one undo step, then continue the mind-map flow if Tab was pressed. */
 function useCommit(id: ID, field: 'title' | 'description') {

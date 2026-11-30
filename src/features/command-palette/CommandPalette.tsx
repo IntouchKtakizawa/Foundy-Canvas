@@ -83,7 +83,7 @@ function saveRecent(q: string) {
   }
 }
 
-export function CommandPalette() {
+export default function CommandPalette() {
   const open = useUI((s) => s.paletteOpen);
   const setOpen = useUI((s) => s.setPaletteOpen);
   return (

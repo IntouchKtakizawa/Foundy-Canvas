@@ -5,7 +5,7 @@ import { useUI } from '@/stores/uiStore';
 import { usePreferences } from '@/stores/preferencesStore';
 import { buildForest, hiddenByCollapse } from '@/domain/tree';
 import { isEditableTarget, modKey } from '@/utilities/platform';
-import { focusNodeElement } from '@/nodes/nodeTypes';
+import { focusNodeElement } from '@/utilities/focus';
 import { addNodeAtCenter, fitView, revealNode, zoomBy, zoomTo } from './canvasActions';
 import { copySelection, pasteFromEvent } from './clipboard';
 import { toast } from '@/components/ui/Toast';
