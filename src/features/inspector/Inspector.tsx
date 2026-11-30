@@ -28,7 +28,7 @@ import {
 } from 'lucide-react';
 import type { CanvasEdge, CanvasNode, EdgeDirection, EdgeShape, ID, Relationship } from '@/types/domain';
 import { RELATIONSHIPS, TASK_PRIORITIES, TASK_STATUSES } from '@/types/domain';
-import { useDocument } from '@/stores/documentStore';
+import { useContentNodes, useDocument } from '@/stores/documentStore';
 import { useUI } from '@/stores/uiStore';
 import { usePreferences } from '@/stores/preferencesStore';
 import { buildForest, descendantsOf } from '@/domain/tree';
@@ -150,9 +150,9 @@ function Header({ node }: { node: CanvasNode }) {
 }
 
 function NodeInspector({ id }: { id: ID }) {
-  const node = useDocument((s) => s.nodes[id]);
+  const nodes = useContentNodes();
+  const node = nodes[id];
   const edges = useDocument((s) => s.edges);
-  const nodes = useDocument((s) => s.nodes);
   const s = useDocument.getState();
   const locked = useUI((st) => st.canvasLocked);
   const setFocusNode = useUI((st) => st.setFocusNode);
@@ -297,7 +297,7 @@ function NodeInspector({ id }: { id: ID }) {
 
 function TaskSection({ node, prereqs, dependents }: { node: CanvasNode; prereqs: ID[]; dependents: ID[] }) {
   const s = useDocument.getState();
-  const nodes = useDocument((st) => st.nodes);
+  const nodes = useContentNodes();
   if (!isTask(node)) return null;
   const t = node.task;
   const done = t.status === 'completed';
@@ -406,7 +406,7 @@ function TaskSection({ node, prereqs, dependents }: { node: CanvasNode; prereqs:
 }
 
 function DepList({ title, ids }: { title: string; ids: ID[] }) {
-  const nodes = useDocument((s) => s.nodes);
+  const nodes = useContentNodes();
   return (
     <div>
       <span className="fc-label">{title}</span>
@@ -430,7 +430,7 @@ function DepList({ title, ids }: { title: string; ids: ID[] }) {
 
 function EdgeInspector({ id }: { id: ID }) {
   const edge = useDocument((s) => s.edges[id]);
-  const nodes = useDocument((s) => s.nodes);
+  const nodes = useContentNodes();
   const locked = useUI((s) => s.canvasLocked);
   const s = useDocument.getState();
   if (!edge) return null;
@@ -528,7 +528,7 @@ function EdgeInspector({ id }: { id: ID }) {
 
 function MultiInspector({ ids }: { ids: ID[] }) {
   const s = useDocument.getState();
-  const nodes = useDocument((st) => st.nodes);
+  const nodes = useContentNodes();
   const locked = useUI((st) => st.canvasLocked);
   const layout = usePreferences((p) => p.prefs.defaultLayout);
   const items = ids.map((id) => nodes[id]).filter((n): n is CanvasNode => !!n);

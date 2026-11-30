@@ -51,12 +51,13 @@ export function AutoTextarea({
 
 export function TagInput({ tags, onChange }: { tags: string[]; onChange: (tags: string[]) => void }) {
   const [draft, setDraft] = useState('');
-  const allNodes = useDocument((s) => s.nodes);
-  const suggestions = useMemo(() => {
+  // Suggestions are gathered when the field gets focus instead of on every canvas change.
+  const [suggestions, setSuggestions] = useState<string[]>([]);
+  const loadSuggestions = () => {
     const set = new Set<string>();
-    for (const n of Object.values(allNodes)) for (const t of n.tags) set.add(t);
-    return [...set].filter((t) => !tags.includes(t)).sort();
-  }, [allNodes, tags]);
+    for (const n of Object.values(useDocument.getState().nodes)) for (const t of n.tags) set.add(t);
+    setSuggestions([...set].filter((t) => !tags.includes(t)).sort());
+  };
   const add = (raw: string) => {
     const tag = normalizeTag(raw);
     if (tag && !tags.includes(tag) && tags.length < 50) onChange([...tags, tag]);
@@ -91,6 +92,7 @@ export function TagInput({ tags, onChange }: { tags: string[]; onChange: (tags: 
             onChange(tags.slice(0, -1));
           }
         }}
+        onFocus={loadSuggestions}
         onBlur={() => draft.trim() && add(draft)}
         className="h-6 min-w-[80px] flex-1 bg-transparent px-1 text-sm outline-none placeholder:text-subtle focus-visible:outline-none"
       />

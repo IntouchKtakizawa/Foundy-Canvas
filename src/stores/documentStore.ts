@@ -1,3 +1,4 @@
+import { useMemo } from 'react';
 import { create } from 'zustand';
 import type {
   CanvasEdge,
@@ -50,6 +51,8 @@ export interface DocumentState {
   future: Snapshot[];
   /** Coalescing key of the most recent history entry (e.g. typing in one field). */
   lastCommit: { key: string; at: number } | null;
+  /** Bumps on content changes (edits, undo/redo, load) but not on drag/resize, so panels can skip per-frame renders. */
+  contentVersion: number;
 
   load: (doc: ProjectDocument) => void;
   unload: () => void;
@@ -130,6 +133,7 @@ export const useDocument = create<DocumentState>((set, get) => {
       past: coalesce ? s.past : [...s.past, { ...before, label }].slice(-HISTORY_LIMIT),
       future: [],
       lastCommit: coalesceKey ? { key: coalesceKey, at: now } : null,
+      contentVersion: s.contentVersion + 1,
     });
   };
 
@@ -146,6 +150,7 @@ export const useDocument = create<DocumentState>((set, get) => {
     past: [],
     future: [],
     lastCommit: null,
+    contentVersion: 0,
 
     load: (doc) =>
       set({
@@ -158,6 +163,7 @@ export const useDocument = create<DocumentState>((set, get) => {
         past: [],
         future: [],
         lastCommit: null,
+        contentVersion: get().contentVersion + 1,
       }),
 
     unload: () =>
@@ -171,6 +177,7 @@ export const useDocument = create<DocumentState>((set, get) => {
         past: [],
         future: [],
         lastCommit: null,
+        contentVersion: get().contentVersion + 1,
       }),
 
     commit,
@@ -197,6 +204,7 @@ export const useDocument = create<DocumentState>((set, get) => {
         selection: pruneSelection(s.selection, prev.nodes, prev.edges),
         editingNodeId: null,
         lastCommit: null,
+        contentVersion: s.contentVersion + 1,
       });
     },
 
@@ -212,6 +220,7 @@ export const useDocument = create<DocumentState>((set, get) => {
         selection: pruneSelection(s.selection, next.nodes, next.edges),
         editingNodeId: null,
         lastCommit: null,
+        contentVersion: s.contentVersion + 1,
       });
     },
 
@@ -625,6 +634,16 @@ function sameIds(a: ID[], b: ID[]): boolean {
 
 function pruneSelection(sel: Selection, nodes: NodeMap, edges: EdgeMap): Selection {
   return { nodes: sel.nodes.filter((id) => nodes[id]), edges: sel.edges.filter((id) => edges[id]) };
+}
+
+/**
+ * Node map that only changes identity when content changes — not on every drag frame.
+ * Positions inside may be momentarily stale, so use it for titles/statuses, never geometry.
+ */
+export function useContentNodes(): NodeMap {
+  const version = useDocument((s) => s.contentVersion);
+  // eslint-disable-next-line react-hooks/exhaustive-deps -- re-read only when content changes
+  return useMemo(() => useDocument.getState().nodes, [version]);
 }
 
 /** Current document as a plain ProjectDocument (for export, templates, autosave). */
