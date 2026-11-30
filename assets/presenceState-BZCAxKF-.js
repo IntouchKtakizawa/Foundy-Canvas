@@ -1,0 +1,2 @@
+import{In as e}from"./app-DTvAXQ8d.js";var t=e(()=>({projectId:null,selfKey:null,peers:[],cursors:{}})),n=[`#f97316`,`#3b82f6`,`#8b5cf6`,`#22c55e`,`#f43f5e`,`#14b8a6`,`#eab308`,`#ec4899`];function r(e){let t=0;for(let n of e)t=t*31+n.charCodeAt(0)>>>0;return n[t%n.length]}export{t as n,r as t};
+//# sourceMappingURL=presenceState-BZCAxKF-.js.map

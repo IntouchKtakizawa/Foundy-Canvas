@@ -1,0 +1,2 @@
+import{s as e}from"./config-BpI5IOKA.js";try{let e=JSON.parse(localStorage.getItem(`foundycanvas:theme`)||`{}`).theme??`system`,t=e===`dark`||e===`system`&&matchMedia(`(prefers-color-scheme: dark)`).matches;document.documentElement.classList.toggle(`dark`,t)}catch{}document.getElementById(`year`).textContent=String(new Date().getFullYear());for(let t of document.querySelectorAll(`[data-cloud]`))t.classList.toggle(`hidden`,t.dataset.cloud===`on`!==e);
+//# sourceMappingURL=landing-CVqbwHhI.js.map
