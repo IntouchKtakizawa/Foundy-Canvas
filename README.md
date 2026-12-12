@@ -7,7 +7,7 @@
 <p align="center"><strong>From thought to action.</strong><br/>
 A free, open-source, local-first visual workspace for ideas, mind maps and project plans — by DevFoundy.</p>
 
-<p align="center"><a href="https://intouchktakizawa.github.io/Foundy-Canvas/app/"><strong>Open FoundyCanvas →</strong></a> · <a href="https://intouchktakizawa.github.io/Foundy-Canvas/">Website</a></p>
+<p align="center"><a href="https://foundycanvas.is-a-fullstack.dev/app/"><strong>Open FoundyCanvas →</strong></a> · <a href="https://foundycanvas.is-a-fullstack.dev/">Website</a></p>
 
 <p align="center">
   <img src="docs/screenshots/canvas-dark.png" alt="FoundyCanvas canvas view with a product roadmap mind map, task nodes and the details panel" width="900" />
